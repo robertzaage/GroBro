@@ -18,3 +18,7 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    ignore:
+      # A new Python version is a deliberate change: add it to the CI matrix first
+      - dependency-name: python
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
