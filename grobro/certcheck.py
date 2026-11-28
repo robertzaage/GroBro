@@ -100,6 +100,8 @@ def parse_certificate(der: bytes) -> CertificateInfo:
 def fetch_chain(host: str, port: int, timeout: float = TIMEOUT) -> tuple[list[bytes], bool]:
     """DER certificates the broker sends, and whether that is the full chain (Python 3.13+)."""
     context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+    context.minimum_version = ssl.TLSVersion.TLSv1_2
+    # Only reads the certificate, verifying it is what the result reports on
     context.check_hostname = False
     context.verify_mode = ssl.CERT_NONE
     with socket.create_connection((host, port), timeout=timeout) as raw:
