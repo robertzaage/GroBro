@@ -49,6 +49,6 @@ If a device is absent from the Growatt portal, check account/installer associati
 
 ## What to include in a support request
 
-For problems with values or controls of a device, press `Create Support Bundle` on the GroBro device in Home Assistant and attach the file, see [Support bundle](HOME_ASSISTANT.md#support-bundle). It contains the last messages of your devices with masked serials. For connection problems the bundle doesn't help:
+For problems with values or controls of a device, press `Create Support Bundle` on the GroBro device in Home Assistant and attach the file, see [Support bundle](HOME_ASSISTANT.md#support-bundle). It contains the last messages of your devices and the last log lines, with masked serials, hosts and IP addresses. For connection problems also provide:
 
 Provide GroBro version/image digest, device model and firmware (if known), relevant redacted logs, source/target connectivity outcomes, certificate issuer and chain, and whether the device was online. Remove passwords, tokens, private keys, public IPs, serial numbers and personal hostnames. Describe whether the failure occurs at transport, TLS, MQTT authentication, decoding or discovery.

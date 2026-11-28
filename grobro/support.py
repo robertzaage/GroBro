@@ -24,7 +24,10 @@ from grobro.model.growatt_registers import (
 
 LOG = logging.getLogger(__name__)
 
-FRAMES_PER_DEVICE = 12
+FRAMES_PER_DEVICE = 50
+LOG_LINES = 300
+LOG_FORMAT = "%(asctime)s [%(levelname)s] %(message)s"
+IPV4 = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
 KEEP_PREFIX = 4
 # Serial-like ASCII runs in raw frames, e.g. battery serials the published state doesn't show
 SERIAL_RUN = re.compile(rb"[A-Za-z0-9]{8,}")
@@ -55,11 +58,45 @@ class FrameRecorder:
             return {device_id: list(frames) for device_id, frames in self._frames.items()}
 
 
+class LogRecorder(logging.Handler):
+    """The last log lines (INFO and above), kept in memory for the support bundle."""
+
+    def __init__(self, maxlen: int = LOG_LINES):
+        super().__init__(level=logging.INFO)
+        self._lines: deque[str] = deque(maxlen=maxlen)
+        self.setFormatter(logging.Formatter(LOG_FORMAT))
+
+    def emit(self, record: logging.LogRecord):
+        try:
+            self._lines.append(self.format(record))
+        except Exception:  # logging must never fail
+            self.handleError(record)
+
+    def lines(self) -> list[str]:
+        return list(self._lines)
+
+
+LOG_RECORDER = LogRecorder()
+
+
 class Anonymizer:
     """Replaces serials by masked values of the same length, so frames keep their layout."""
 
     def __init__(self):
         self._masks: dict[str, str] = {}
+        # Other identifying values (hosts, user names), replaced by a placeholder in texts
+        self._literals: dict[str, str] = {}
+
+    def add_literal(self, value, placeholder: str) -> None:
+        if isinstance(value, str) and len(value.strip()) > 2:
+            self._literals[value.strip()] = placeholder
+
+    def log_line(self, line: str) -> str:
+        """Mask a log line: serials, configured hosts and user names, IP addresses."""
+        line = self.text(line)
+        for value in sorted(self._literals, key=len, reverse=True):
+            line = line.replace(value, self._literals[value])
+        return IPV4.sub("<ip>", line)
 
     def add(self, serial) -> None:
         if not isinstance(serial, str):
@@ -165,6 +202,11 @@ def build_bundle(stats, last_states: dict[str, str], holding_values: dict[tuple[
             ],
         }
 
+    for prefix in ("SOURCE", "TARGET", "FORWARD"):
+        anonymizer.add_literal(os.getenv(f"{prefix}_MQTT_HOST"), f"<{prefix.lower()}-host>")
+        anonymizer.add_literal(os.getenv(f"{prefix}_MQTT_USER"), f"<{prefix.lower()}-user>")
+        anonymizer.add_literal(os.getenv(f"{prefix}_MQTT_PASS"), "<password>")
+
     return {
         "grobro_version": version.VERSION,
         "generated": datetime.now(UTC).isoformat(timespec="seconds"),
@@ -172,6 +214,7 @@ def build_bundle(stats, last_states: dict[str, str], holding_values: dict[tuple[
         "messages": stats.messages,
         "decode_errors": stats.decode_errors,
         "devices": bundle_devices,
+        "log": [anonymizer.log_line(line) for line in LOG_RECORDER.lines()],
     }
 
 

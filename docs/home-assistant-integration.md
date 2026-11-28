@@ -139,11 +139,13 @@ suffixed with `MQTT_CLIENT_SUFFIX`) on connect and after HA restarts, and its st
 device). The numbers come from the `BridgeStats` both clients share (wired in `ha_bridge.py`).
 Every Growatt device references it as `via_device`.
 
-The grobro client records the last 12 register frames of every device (also unknown ones) before
+The grobro client records the last 50 register frames of every device (also unknown ones) before
 identifying it. Config messages are never recorded. The `Create Support Bundle` button
 (`<base>/button/grobro/grobro_bridge/support_bundle/set`) builds a JSON file in
 `<CONFIG_DIR>/support` with the safe options (`SAFE_SETTINGS`), the last states, holding values and
-frames per device. `Anonymizer` masks device ids, inverter serials, serials in the frame headers and
+frames per device, and the last 300 log lines from `support.LOG_RECORDER` (INFO and above; the
+root logger runs at INFO at least, the console handler keeps `LOG_LEVEL`). `Anonymizer` masks device ids, inverter serials, serials in the frame headers and
 string values containing digits (battery serials) with same-length values, so the frames keep
-their layout. When adding options or values that may contain secrets or identifiers, check they
+their layout, plus serial-like ASCII runs in the frames. In log lines it also replaces the
+configured broker hosts, users and passwords and IPv4 addresses. When adding options or values that may contain secrets or identifiers, check they
 are not part of the bundle.

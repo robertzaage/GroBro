@@ -221,3 +221,45 @@ def test_masking_keeps_numbers():
     anon = support.Anonymizer()
     anon.add("12345678")
     assert support._mask({"a": 12345678, "b": "12345678", "c": [1, "x"]}, anon) == {"a": 12345678, "b": "1234XXX1", "c": [1, "x"]}
+
+
+class TestLogLines:
+    def test_recorder_keeps_info_and_above(self):
+        import logging
+        recorder = support.LogRecorder(maxlen=2)
+        logger = logging.getLogger("grobro.test.recorder")
+        logger.setLevel(logging.DEBUG)
+        logger.addHandler(recorder)
+        try:
+            logger.debug("hidden")
+            for i in range(3):
+                logger.info("line %s", i)
+        finally:
+            logger.removeHandler(recorder)
+        lines = recorder.lines()
+        assert len(lines) == 2 and lines[-1].endswith("[INFO] line 2")
+        assert not any("hidden" in line for line in lines)
+
+    def test_log_lines_are_masked(self, monkeypatch):
+        monkeypatch.setenv("SOURCE_MQTT_HOST", "mqtt.example.org")
+        monkeypatch.setenv("SOURCE_MQTT_USER", "grobro-user")
+        monkeypatch.setenv("SOURCE_MQTT_PASS", "s3cret-pass")
+        recorder = support.LogRecorder()
+        monkeypatch.setattr(support, "LOG_RECORDER", recorder)
+        import logging
+        record = logging.LogRecord(
+            "x", logging.WARNING, __file__, 1,
+            "Device QMN0000000000A at 192.168.1.20 via mqtt.example.org as grobro-user/s3cret-pass", None, None,
+        )
+        recorder.emit(record)
+        stats = BridgeStats()
+        stats.message_received("QMN0000000000A")
+        (line,) = support.build_bundle(stats, {}, {})["log"]
+        assert "QMN0000000000A" not in line and "QMN0" in line
+        for secret in ("192.168.1.20", "mqtt.example.org", "grobro-user", "s3cret-pass"):
+            assert secret not in line
+        assert "<ip>" in line and "<source-host>" in line
+
+
+def test_frame_history_is_larger():
+    assert support.FRAMES_PER_DEVICE >= 50

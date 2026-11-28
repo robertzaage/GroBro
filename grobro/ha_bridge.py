@@ -9,22 +9,22 @@ import logging
 import signal
 import time
 
-from grobro import grobro, ha, model, settings
+from grobro import grobro, ha, model, settings, support
 from grobro.stats import BridgeStats
 
 # Setup Logger
-LOG_LEVEL = settings.LOG_LEVEL
 try:
-    logging.basicConfig(
-        level=LOG_LEVEL,
-        format="%(asctime)s [%(levelname)s] %(message)s",
-    )
-except Exception as e:
-    logging.basicConfig(
-        level=logging.ERROR,
-        format="%(asctime)s [%(levelname)s] %(message)s",
-    )
+    logging.basicConfig(level=settings.LOG_LEVEL, format=support.LOG_FORMAT)
+except (TypeError, ValueError) as e:
+    logging.basicConfig(level=logging.ERROR, format=support.LOG_FORMAT)
     print(f"Failed to setup logger {e} USING DEFAULT LOG Level(Error)")
+# The support bundle keeps the last INFO lines, even when the console only shows errors
+_root = logging.getLogger()
+_console_level = _root.level
+for _handler in _root.handlers:
+    _handler.setLevel(_console_level)
+_root.setLevel(min(_console_level, logging.INFO))
+_root.addHandler(support.LOG_RECORDER)
 LOG = logging.getLogger(__name__)
 
 # Configuration from environment variables
