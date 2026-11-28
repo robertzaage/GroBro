@@ -162,8 +162,8 @@
         "type": "number",
         "unit_of_measurement": "A",
         "device_class": "current",
-        "min": 0,
-        "max": 400,
+        "min": 10,
+        "max": 100,
         "step": 1,
         "icon": "mdi:current-dc"
       }
@@ -186,9 +186,32 @@
         "unit_of_measurement": "A",
         "device_class": "current",
         "min": 0,
-        "max": 400,
+        "max": 80,
         "step": 1,
         "icon": "mdi:transmission-tower-import"
+      }
+    },
+    "generator_charge_current": {
+      "growatt": {
+        "position": {
+          "register_no": 83,
+          "offset": 0,
+          "size": 2
+        },
+        "data": {
+          "data_type": "INT"
+        }
+      },
+      "homeassistant": {
+        "publish": true,
+        "name": "Generator Charge Current",
+        "type": "number",
+        "unit_of_measurement": "A",
+        "device_class": "current",
+        "min": 0,
+        "max": 80,
+        "step": 1,
+        "icon": "mdi:engine"
       }
     },
     "buzzer": {
@@ -207,6 +230,78 @@
         "name": "Buzzer",
         "type": "switch",
         "icon": "mdi:volume-high",
+        "entity_category": "config"
+      }
+    },
+    "battery_to_grid_soc": {
+      "growatt": {
+        "position": {
+          "register_no": 37,
+          "offset": 0,
+          "size": 2
+        },
+        "data": {
+          "data_type": "INT"
+        }
+      },
+      "homeassistant": {
+        "publish": true,
+        "name": "Switch to Grid SoC",
+        "type": "number",
+        "unit_of_measurement": "%",
+        "device_class": "battery",
+        "min": 6,
+        "max": 95,
+        "step": 1,
+        "icon": "mdi:battery-arrow-down",
+        "entity_category": "config"
+      }
+    },
+    "grid_to_battery_soc": {
+      "growatt": {
+        "position": {
+          "register_no": 95,
+          "offset": 0,
+          "size": 2
+        },
+        "data": {
+          "data_type": "INT"
+        }
+      },
+      "homeassistant": {
+        "publish": true,
+        "name": "Switch to Battery SoC",
+        "type": "number",
+        "unit_of_measurement": "%",
+        "device_class": "battery",
+        "min": 10,
+        "max": 100,
+        "step": 1,
+        "icon": "mdi:battery-arrow-up",
+        "entity_category": "config"
+      }
+    },
+    "battery_cutoff_soc": {
+      "growatt": {
+        "position": {
+          "register_no": 82,
+          "offset": 0,
+          "size": 2
+        },
+        "data": {
+          "data_type": "INT"
+        }
+      },
+      "homeassistant": {
+        "publish": true,
+        "name": "Battery Cut-off SoC",
+        "type": "number",
+        "unit_of_measurement": "%",
+        "device_class": "battery",
+        "min": 5,
+        "max": 50,
+        "step": 1,
+        "icon": "mdi:battery-off-outline",
         "entity_category": "config"
       }
     }

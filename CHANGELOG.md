@@ -10,7 +10,7 @@
 + NOAH and NEXA can now use the readings of any meter in Home Assistant for their `Smart Mode` through the new `Smart Meter Reading` control, so no Growatt smart meter is needed. This is experimental, see the [guide](HOME_ASSISTANT.md#smart-meter-readings-for-noah-and-nexa) before using it
 + NEXA time slots can now be limited to weekdays with one switch per day. With all days off the slot is active every day. This is experimental
 + NEXA devices now expose the alarm and protection state of each battery pack, the battery faults and the smart plug connection and power
-+ Added experimental SPF controls for output priority, charge priority, max charge current, AC charge current and the buzzer
++ Added experimental SPF controls for output priority, charge priority, max charge current, AC charge current, generator charge current, the buzzer and the battery SoC to switch to grid, back to battery and to cut off. The SoC controls assume a lithium battery, the current ranges follow the SPF 6000 ES PLUS manual (#241)
 + SPH and SPA devices now expose the backup output (EPS) frequency, voltage, current, power and load
 + Sensors are now shown with the precision the device reports, e.g. `230.1 V` instead of `230.10000001 V`
 + Added a guide for the Energy dashboard, the smart meter readings and the support bundle, and the supported devices list now shows which values and controls are confirmed and which are experimental

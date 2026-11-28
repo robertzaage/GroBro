@@ -164,6 +164,10 @@ def test_sph_eps_registers(key, register_no, raw, expected):
         ("number", "max_charge_current", b"60", 34, 60),
         ("number", "ac_charge_current", b"30", 38, 30),
         ("switch", "buzzer", b"OFF", 22, 0),
+        ("number", "generator_charge_current", b"40", 83, 40),
+        ("number", "battery_to_grid_soc", b"30", 37, 30),
+        ("number", "grid_to_battery_soc", b"95", 95, 95),
+        ("number", "battery_cutoff_soc", b"20", 82, 20),
     ],
 )
 def test_spf_controls(ha_client, platform, name, payload, register_no, value):
@@ -171,3 +175,36 @@ def test_spf_controls(ha_client, platform, name, payload, register_no, value):
     command = ha_client.on_command.call_args_list[0].args[0]
     assert command.register_no == register_no
     assert command.value == value
+
+
+@pytest.mark.parametrize(
+    "name, minimum, maximum",
+    [
+        # SPF 6000 ES PLUS manual: P02 10-100 A, P11 0-80 A, Lithium P12 6-95 %, P13 10-100 %, P21 5-50 %
+        ("max_charge_current", 10, 100),
+        ("ac_charge_current", 0, 80),
+        ("generator_charge_current", 0, 80),
+        ("battery_to_grid_soc", 6, 95),
+        ("grid_to_battery_soc", 10, 100),
+        ("battery_cutoff_soc", 5, 50),
+    ],
+)
+def test_spf_control_ranges(name, minimum, maximum):
+    ha = regs.KNOWN_SPF_REGISTERS.holding_registers[name].homeassistant
+    assert (ha.min, ha.max) == (minimum, maximum)
+
+
+def test_unsupported_holding_register_is_not_published():
+    """Models without a register answer 0xFFFF, which isn't a value."""
+    from unittest.mock import MagicMock
+
+    from grobro import grobro
+    from grobro.model.mqtt_config import MQTTConfig
+    with patch("paho.mqtt.client.Client", return_value=MagicMock()):
+        gc = grobro.Client(MQTTConfig(host="localhost", port=1883), MQTTConfig(host="forward", port=7006))
+    gc.on_holding_register_input = MagicMock()
+    message = MagicMock()
+    message.get_data.side_effect = lambda pos: b"\xff\xff" if pos.register_no == 83 else (b"\x00\x1e" if pos.register_no == 38 else None)
+    gc._publish_holding_registers("HAQ0000TEST0001", regs.KNOWN_SPF_REGISTERS, message)
+    names = {value.name: value.value for value in gc.on_holding_register_input.call_args.args[0].payload}
+    assert names == {"ac_charge_current": 30}

@@ -37,7 +37,7 @@
 "device_id": "HAQ000SNAP00001",
 "function": 6,
 "register_no": 34,
-"value": 0
+"value": 10
 }
 ],
 [
@@ -68,6 +68,22 @@
 {
 "device_id": "HAQ000SNAP00001",
 "function": 6,
+"register_no": 83,
+"value": 0
+}
+],
+[
+{
+"device_id": "HAQ000SNAP00001",
+"function": 5,
+"register_no": 83,
+"value": 83
+}
+],
+[
+{
+"device_id": "HAQ000SNAP00001",
+"function": 6,
 "register_no": 22,
 "value": 1
 }
@@ -78,6 +94,54 @@
 "function": 5,
 "register_no": 22,
 "value": 22
+}
+],
+[
+{
+"device_id": "HAQ000SNAP00001",
+"function": 6,
+"register_no": 37,
+"value": 6
+}
+],
+[
+{
+"device_id": "HAQ000SNAP00001",
+"function": 5,
+"register_no": 37,
+"value": 37
+}
+],
+[
+{
+"device_id": "HAQ000SNAP00001",
+"function": 6,
+"register_no": 95,
+"value": 10
+}
+],
+[
+{
+"device_id": "HAQ000SNAP00001",
+"function": 5,
+"register_no": 95,
+"value": 95
+}
+],
+[
+{
+"device_id": "HAQ000SNAP00001",
+"function": 6,
+"register_no": 82,
+"value": 5
+}
+],
+[
+{
+"device_id": "HAQ000SNAP00001",
+"function": 5,
+"register_no": 82,
+"value": 82
 }
 ],
 [
@@ -174,12 +238,52 @@ true
 true
 ],
 [
+"homeassistant/number/grobro/HAQ000SNAP00001_generator_charge_current/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/number/grobro/HAQ000SNAP00001_generator_charge_current_read/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
 "homeassistant/switch/grobro/HAQ000SNAP00001_buzzer/config",
 "{\"migrate_discovery\": true}",
 true
 ],
 [
 "homeassistant/switch/grobro/HAQ000SNAP00001_buzzer_read/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/number/grobro/HAQ000SNAP00001_battery_to_grid_soc/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/number/grobro/HAQ000SNAP00001_battery_to_grid_soc_read/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/number/grobro/HAQ000SNAP00001_grid_to_battery_soc/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/number/grobro/HAQ000SNAP00001_grid_to_battery_soc_read/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/number/grobro/HAQ000SNAP00001_battery_cutoff_soc/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/number/grobro/HAQ000SNAP00001_battery_cutoff_soc_read/config",
 "{\"migrate_discovery\": true}",
 true
 ],
@@ -505,7 +609,7 @@ true
 ],
 [
 "homeassistant/device/HAQ000SNAP00001/config",
-"@7bec8951e911",
+"@b92c5aeed64a",
 true
 ],
 [
@@ -574,12 +678,52 @@ true
 true
 ],
 [
+"homeassistant/number/grobro/HAQ000SNAP00001_generator_charge_current/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/number/grobro/HAQ000SNAP00001_generator_charge_current_read/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
 "homeassistant/switch/grobro/HAQ000SNAP00001_buzzer/config",
 "{\"migrate_discovery\": true}",
 true
 ],
 [
 "homeassistant/switch/grobro/HAQ000SNAP00001_buzzer_read/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/number/grobro/HAQ000SNAP00001_battery_to_grid_soc/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/number/grobro/HAQ000SNAP00001_battery_to_grid_soc_read/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/number/grobro/HAQ000SNAP00001_grid_to_battery_soc/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/number/grobro/HAQ000SNAP00001_grid_to_battery_soc_read/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/number/grobro/HAQ000SNAP00001_battery_cutoff_soc/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/number/grobro/HAQ000SNAP00001_battery_cutoff_soc_read/config",
 "{\"migrate_discovery\": true}",
 true
 ],
@@ -944,8 +1088,28 @@ true
 true
 ],
 [
-"homeassistant/switch/grobro/HAQ000SNAP00001/buzzer/get",
+"homeassistant/number/grobro/HAQ000SNAP00001/generator_charge_current/get",
 28,
+true
+],
+[
+"homeassistant/switch/grobro/HAQ000SNAP00001/buzzer/get",
+35,
+true
+],
+[
+"homeassistant/number/grobro/HAQ000SNAP00001/battery_to_grid_soc/get",
+42,
+true
+],
+[
+"homeassistant/number/grobro/HAQ000SNAP00001/grid_to_battery_soc/get",
+49,
+true
+],
+[
+"homeassistant/number/grobro/HAQ000SNAP00001/battery_cutoff_soc/get",
+56,
 true
 ],
 [
@@ -1009,12 +1173,52 @@ true
 true
 ],
 [
+"homeassistant/number/grobro/HAQ000SNAP00001_generator_charge_current/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/number/grobro/HAQ000SNAP00001_generator_charge_current_read/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
 "homeassistant/switch/grobro/HAQ000SNAP00001_buzzer/config",
 "{\"migrate_discovery\": true}",
 true
 ],
 [
 "homeassistant/switch/grobro/HAQ000SNAP00001_buzzer_read/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/number/grobro/HAQ000SNAP00001_battery_to_grid_soc/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/number/grobro/HAQ000SNAP00001_battery_to_grid_soc_read/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/number/grobro/HAQ000SNAP00001_grid_to_battery_soc/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/number/grobro/HAQ000SNAP00001_grid_to_battery_soc_read/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/number/grobro/HAQ000SNAP00001_battery_cutoff_soc/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/number/grobro/HAQ000SNAP00001_battery_cutoff_soc_read/config",
 "{\"migrate_discovery\": true}",
 true
 ],
@@ -1340,7 +1544,7 @@ true
 ],
 [
 "homeassistant/device/HAQ000SNAP00001/config",
-"@7bec8951e911",
+"@b92c5aeed64a",
 true
 ],
 [
@@ -1524,7 +1728,11 @@ false
 "url": "https://github.com/robertzaage/GroBro"
 }
 },
-"@7bec8951e911": {
+"@83da8ca7f104": {
+"Status_Summary": "PV & Grid Supporting Loads – Battery voltage low (4) – Fan lock, Battery overcharged, Overload, Parallel version different, Host lost",
+"System_Status": "PV & Grid Supporting Loads"
+},
+"@b92c5aeed64a": {
 "avty": [
 {
 "t": "homeassistant/grobro/HAQ000SNAP00001/availability"
@@ -2253,7 +2461,7 @@ false
 "command_topic": "homeassistant/number/grobro/HAQ000SNAP00001/ac_charge_current/set",
 "device_class": "current",
 "icon": "mdi:transmission-tower-import",
-"max": 400,
+"max": 80,
 "min": 0,
 "name": "AC Charge Current",
 "platform": "number",
@@ -2263,6 +2471,38 @@ false
 "type": "number",
 "unique_id": "grobro_HAQ000SNAP00001_cmd_ac_charge_current",
 "unit_of_measurement": "A"
+},
+"grobro_HAQ000SNAP00001_cmd_battery_cutoff_soc": {
+"command_topic": "homeassistant/number/grobro/HAQ000SNAP00001/battery_cutoff_soc/set",
+"device_class": "battery",
+"entity_category": "config",
+"icon": "mdi:battery-off-outline",
+"max": 50,
+"min": 5,
+"name": "Battery Cut-off SoC",
+"platform": "number",
+"publish": true,
+"state_topic": "homeassistant/number/grobro/HAQ000SNAP00001/battery_cutoff_soc/get",
+"step": 1,
+"type": "number",
+"unique_id": "grobro_HAQ000SNAP00001_cmd_battery_cutoff_soc",
+"unit_of_measurement": "%"
+},
+"grobro_HAQ000SNAP00001_cmd_battery_to_grid_soc": {
+"command_topic": "homeassistant/number/grobro/HAQ000SNAP00001/battery_to_grid_soc/set",
+"device_class": "battery",
+"entity_category": "config",
+"icon": "mdi:battery-arrow-down",
+"max": 95,
+"min": 6,
+"name": "Switch to Grid SoC",
+"platform": "number",
+"publish": true,
+"state_topic": "homeassistant/number/grobro/HAQ000SNAP00001/battery_to_grid_soc/get",
+"step": 1,
+"type": "number",
+"unique_id": "grobro_HAQ000SNAP00001_cmd_battery_to_grid_soc",
+"unit_of_measurement": "%"
 },
 "grobro_HAQ000SNAP00001_cmd_buzzer": {
 "command_topic": "homeassistant/switch/grobro/HAQ000SNAP00001/buzzer/set",
@@ -2304,12 +2544,43 @@ false
 "unique_id": "grobro_HAQ000SNAP00001_cmd_data_interval",
 "unit_of_measurement": "min"
 },
+"grobro_HAQ000SNAP00001_cmd_generator_charge_current": {
+"command_topic": "homeassistant/number/grobro/HAQ000SNAP00001/generator_charge_current/set",
+"device_class": "current",
+"icon": "mdi:engine",
+"max": 80,
+"min": 0,
+"name": "Generator Charge Current",
+"platform": "number",
+"publish": true,
+"state_topic": "homeassistant/number/grobro/HAQ000SNAP00001/generator_charge_current/get",
+"step": 1,
+"type": "number",
+"unique_id": "grobro_HAQ000SNAP00001_cmd_generator_charge_current",
+"unit_of_measurement": "A"
+},
+"grobro_HAQ000SNAP00001_cmd_grid_to_battery_soc": {
+"command_topic": "homeassistant/number/grobro/HAQ000SNAP00001/grid_to_battery_soc/set",
+"device_class": "battery",
+"entity_category": "config",
+"icon": "mdi:battery-arrow-up",
+"max": 100,
+"min": 10,
+"name": "Switch to Battery SoC",
+"platform": "number",
+"publish": true,
+"state_topic": "homeassistant/number/grobro/HAQ000SNAP00001/grid_to_battery_soc/get",
+"step": 1,
+"type": "number",
+"unique_id": "grobro_HAQ000SNAP00001_cmd_grid_to_battery_soc",
+"unit_of_measurement": "%"
+},
 "grobro_HAQ000SNAP00001_cmd_max_charge_current": {
 "command_topic": "homeassistant/number/grobro/HAQ000SNAP00001/max_charge_current/set",
 "device_class": "current",
 "icon": "mdi:current-dc",
-"max": 400,
-"min": 0,
+"max": 100,
+"min": 10,
 "name": "Max Charge Current",
 "platform": "number",
 "publish": true,
@@ -2433,10 +2704,6 @@ false
 "sw": "0.0.0-test",
 "url": "https://github.com/robertzaage/GroBro"
 }
-},
-"@83da8ca7f104": {
-"Status_Summary": "PV & Grid Supporting Loads – Battery voltage low (4) – Fan lock, Battery overcharged, Overload, Parallel version different, Host lost",
-"System_Status": "PV & Grid Supporting Loads"
 },
 "@fd0a32f5570f": {
 "decode_errors": 0,

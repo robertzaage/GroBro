@@ -418,6 +418,10 @@ class Client(CloudForwardMixin):
             value = register.growatt.data.parse(data_raw)
             if value is None:
                 continue
+            ha = register.homeassistant
+            if value == 0xFFFF and ha.type == "number" and ha.max is not None and ha.max < 0xFFFF:
+                # Not supported by this model (e.g. the SPF generator charge current)
+                continue
             if modbus_device_id.startswith("QMN") and name == "output_power_limit":
                 value = _normalize_neo_output_power_limit(value)
             if register.homeassistant.type == "switch":
