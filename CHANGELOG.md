@@ -1,3 +1,6 @@
+### Breaking Changes
++ The add-on now only runs on 64-bit systems (`aarch64`, `amd64`), like Home Assistant itself since 2025.12. The container image is still built for 32-bit ARM as well
+
 ### New Features
 + The `Status` sensor now shows readable fault texts for SPH and SPA inverters and fault and warning texts for SPF devices, e.g. `Fault – PV isolation low (26)`
 + SPF devices now get the combined `Status` sensor too
@@ -12,6 +15,9 @@
 + Sensors are now shown with the precision the device reports, e.g. `230.1 V` instead of `230.10000001 V`
 + Added a guide for the Energy dashboard, the smart meter readings and the support bundle, and the supported devices list now shows which values and controls are confirmed and which are experimental
 + Added the `READ_ALL_INTERVAL` option. It reads all settings of your devices every given number of minutes, like the `Read All Values` button, and once shortly after a device sends its first data, so your controls always show the current values without an automation
++ NOAH and NEXA can take the meter readings for their `Smart Mode` straight from an MQTT topic, e.g. of a Shelly or Tasmota, with the new `METER_TOPIC`, `METER_JSON_PATH`, `METER_DEVICE` and `METER_INVERT` options. No automation needed, GroBro stops passing old readings when the meter goes silent. This is experimental
++ The GroBro device shows the certificate of the device broker: whether the root certificate is included, the key type and when it expires, so a broken renewal shows up before your devices disconnect
++ The support bundle now contains the last 300 log lines and the last 50 messages per device. Broker hosts, user names and IP addresses in the log lines are masked
 
 ### Bug Fixes
 + Fixed `GROWATT_CLOUD=True` (capitalized) not forwarding anything in the container image
