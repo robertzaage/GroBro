@@ -25,9 +25,9 @@ There are many guides available on how to do this. I use a DuckDNS address and t
 
 ### 2. Open the port in your router
 If you completed step 1, you should already know how to do this. Open port **7006** and redirect it to your Home Assistant instance. Example on a FritzBox:
+![Step 2](assets/example_setup_1.png)
 
 An open port makes your broker reachable from the internet, so only allow the logins from step 3. If your devices reach the broker through a local DNS rewrite (step 5), you don't need the open port at all.
-![Step 2](assets/example_setup_1.png)
 
 (It might also be possible to use the default MQTT TLS port **8883**. In that case, you must also change the port on your device as described in [Point your device to the broker](#point-your-device-to-the-broker). Alternatively, you can open external port **7006** and redirect it internally to **8883** — there are many ways to set it up 😉.)
 
