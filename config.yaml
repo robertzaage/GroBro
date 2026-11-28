@@ -1,10 +1,10 @@
 name: "GroBro"
 description: "Growatt MQTT Message Broker"
-version: "3.0.0"
+version: "3.1.0"
 slug: "grobro"
 init: false
 url: https://github.com/robertzaage/GroBro
-# image: ghcr.io/robertzaage/grobro (enabled by the release workflow once the first image with a plain version tag exists)
+image: ghcr.io/robertzaage/grobro
 # Home Assistant doesn't update automatically across these versions
 breaking_versions:
   - "3.0.0"
