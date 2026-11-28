@@ -50,6 +50,7 @@ Devices behind other dataloggers are identified by the serial of their inverter.
 - Output power, charge and discharge limits, time slots, export limit, the inverter power switch and more. Battery controls for TL-XH, MOD, SPH and SPF are experimental
 - Reads all settings periodically if you like, so controls always show the current value
 - Optional automatic clock sync
+- Blueprints for zero export, smart meter readings and fault notifications, and dashboard examples
 - Smart Mode of NOAH and NEXA with the meter you already have: straight from MQTT (e.g. Shelly, Tasmota) or from Home Assistant (experimental)
 
 **Diagnostics**

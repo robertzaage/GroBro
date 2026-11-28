@@ -1,0 +1,56 @@
+blueprint:
+  name: GroBro fault notification
+  description: >-
+    Sends a notification when a Growatt device reports a fault or a new warning, and when it is
+    cleared again. Uses the Fault event entity of the device.
+    See https://github.com/robertzaage/GroBro/blob/main/HOME_ASSISTANT.md
+  domain: automation
+  source_url: https://github.com/robertzaage/GroBro/blob/main/blueprints/automation/grobro/fault_notification.yaml
+  input:
+    fault_event:
+      name: Fault event
+      description: The Fault entity of your device
+      selector:
+        entity:
+          domain: event
+          integration: mqtt
+    notify_on:
+      name: Notify on
+      default: [fault, warning, cleared]
+      selector:
+        select:
+          multiple: true
+          options:
+            - label: Faults
+              value: fault
+            - label: Warnings
+              value: warning
+            - label: Cleared
+              value: cleared
+    actions:
+      name: Notification
+      description: >-
+        What to do, e.g. a notify action. The text is available as {{ message }}.
+      selector:
+        action: {}
+
+mode: queued
+
+triggers:
+  - trigger: state
+    entity_id: !input fault_event
+    not_from: unavailable
+
+variables:
+  notify_on: !input notify_on
+  event_type: "{{ trigger.to_state.attributes.event_type }}"
+  device: "{{ device_attr(device_id(trigger.entity_id), 'name') or trigger.to_state.name }}"
+  message: >-
+    {% if event_type == 'cleared' %}{{ device }}: fault cleared
+    {% else %}{{ device }}: {{ trigger.to_state.attributes.text }}{% endif %}
+
+conditions:
+  - condition: template
+    value_template: "{{ event_type in notify_on }}"
+
+actions: !input actions

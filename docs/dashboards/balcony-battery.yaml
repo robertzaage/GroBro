@@ -1,0 +1,52 @@
+# Dashboard view for a NOAH or NEXA.
+# Replace <serial> with the serial of your device in lower case (e.g. 0hvr1234567890ab),
+# then paste it in a dashboard: Edit dashboard > three dots > Raw configuration editor > views.
+title: Balcony battery
+path: balcony-battery
+type: sections
+sections:
+  - type: grid
+    cards:
+      - type: heading
+        heading: Now
+      - type: tile
+        entity: sensor.growatt_<serial>_pv_total_power
+        name: Solar
+      - type: tile
+        entity: sensor.growatt_<serial>_output_power
+        name: To the house
+      - type: tile
+        entity: sensor.growatt_<serial>_charging_power
+        name: Battery
+      - type: gauge
+        entity: sensor.growatt_<serial>_total_battery_soc
+        name: Charge
+        severity:
+          red: 0
+          yellow: 20
+          green: 50
+  - type: grid
+    cards:
+      - type: heading
+        heading: Today
+      - type: history-graph
+        hours_to_show: 24
+        entities:
+          - entity: sensor.growatt_<serial>_pv_total_power
+            name: Solar
+          - entity: sensor.growatt_<serial>_output_power
+            name: To the house
+      - type: tile
+        entity: sensor.growatt_<serial>_pv_energy_today
+        name: Solar energy today
+  - type: grid
+    cards:
+      - type: heading
+        heading: Control
+      - type: entities
+        entities:
+          - entity: select.growatt_<serial>_slot_1_mode
+          - entity: number.growatt_<serial>_slot_1_power
+          - entity: number.growatt_<serial>_charge_limit
+          - entity: number.growatt_<serial>_discharge_limit
+          - entity: button.growatt_<serial>_read_all_values

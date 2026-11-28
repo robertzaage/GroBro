@@ -6,6 +6,8 @@ GroBro creates its devices in Home Assistant through MQTT discovery, there is no
 - [Controls without a value](#controls-without-a-value)
 - [Energy dashboard](#energy-dashboard)
 - [Smart meter readings for NOAH and NEXA](#smart-meter-readings-for-noah-and-nexa)
+- [Blueprints](#blueprints)
+- [Dashboard examples](#dashboard-examples)
 - [Support bundle](#support-bundle)
 
 ## The GroBro device
@@ -71,7 +73,7 @@ GroBro passes each new value (at most every 2 seconds) and repeats it every 30 s
 
 ### Option B: with an automation
 
-GroBro adds two entities for this:
+Import the blueprint [![Import blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Frobertzaage%2FGroBro%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fgrobro%2Fmeter_reading.yaml) or set up the automation yourself. GroBro adds two entities for this:
 
 - `Smart Meter Reading`: the power at your grid connection in W, **positive for import, negative for export**
 - `Clear Smart Meter Reading`: withdraws the reading
@@ -108,6 +110,22 @@ Good to know:
 - If the readings stop, the device keeps its output for about two minutes and then falls back to `Default Out Power`, not to zero. `Smart Meter Connected` shows whether the device currently has a reading.
 - To stop, switch the slot back to `Load First` and press `Clear Smart Meter Reading`.
 - If you only want to set a fixed output, use `Load First` and the slot power instead, see [Zero export](CONFIGURATION.md#2-recommended-zero-export-setup-via-home-assistant).
+
+## Blueprints
+
+Ready-made automations you can import with one click. Home Assistant asks for the entities when you create an automation from them.
+
+| Blueprint | What it does | |
+|---|---|---|
+| Zero export (NOAH, NEXA) | Adjusts `Slot 1 Power` to the power at your grid connection, so the battery covers your consumption without exporting. Set slot 1 to `Load First`, 00:00 to 23:59 and enabled once | [![Import blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Frobertzaage%2FGroBro%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fgrobro%2Fzero_export.yaml) |
+| Smart meter reading (NOAH, NEXA) | Passes your meter to the `Smart Meter Reading` control, see [above](#option-b-with-an-automation). Experimental | [![Import blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Frobertzaage%2FGroBro%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fgrobro%2Fmeter_reading.yaml) |
+| Fault notification | Notifies you when a device reports a fault or a new warning and when it's cleared, based on the `Fault` event entity of the device | [![Import blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Frobertzaage%2FGroBro%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fgrobro%2Ffault_notification.yaml) |
+
+Devices with fault codes (inverters, SPF) have a `Fault` event entity: it fires `fault` with the code and text, `warning` with new warnings and `cleared`. You can also use it as a trigger in your own automations.
+
+## Dashboard examples
+
+Two dashboard views to start from: [balcony battery](docs/dashboards/balcony-battery.yaml) (NOAH, NEXA) and [inverter](docs/dashboards/inverter.yaml) (TL-XH, MIN, MOD, SPH). Replace `<serial>` with the serial of your device in lower case and paste the view in a dashboard (**Edit dashboard → three dots → Raw configuration editor**, under `views:`). If you renamed entities, adjust their IDs.
 
 ## Support bundle
 

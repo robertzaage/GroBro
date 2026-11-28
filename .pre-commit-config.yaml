@@ -8,6 +8,8 @@ repos:
     rev: v6.0.0
     hooks:
       - id: check-yaml
+        # Home Assistant blueprints use the !input tag, tests/test_blueprints.py checks them
+        exclude: ^blueprints/
       - id: check-json
       - id: end-of-file-fixer
         exclude: ^tests/(snapshots|model/data)/

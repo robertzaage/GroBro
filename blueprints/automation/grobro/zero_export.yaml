@@ -1,0 +1,85 @@
+blueprint:
+  name: GroBro zero export (NOAH, NEXA)
+  description: >-
+    Adjusts the slot power of a NOAH or NEXA to the power at your grid connection, so the battery
+    covers your consumption without exporting. Set the slot to Load First, 00:00 to 23:59 and
+    enabled once, the automation only changes its power.
+    See https://github.com/robertzaage/GroBro/blob/main/HOME_ASSISTANT.md
+  domain: automation
+  source_url: https://github.com/robertzaage/GroBro/blob/main/blueprints/automation/grobro/zero_export.yaml
+  input:
+    grid_power:
+      name: Grid power
+      description: Power at your grid connection in W, positive for import, negative for export
+      selector:
+        entity:
+          domain: sensor
+          device_class: power
+    slot_power:
+      name: Slot power
+      description: The slot power of your device, e.g. Slot 1 Power
+      selector:
+        entity:
+          domain: number
+          integration: mqtt
+    target:
+      name: Target grid power
+      description: A small import (e.g. 20 W) keeps the device from exporting when your consumption drops
+      default: 20
+      selector:
+        number:
+          min: 0
+          max: 200
+          unit_of_measurement: W
+    max_power:
+      name: Maximum output
+      description: NOAH 800 W, NEXA up to 1000 W with Power+ on
+      default: 800
+      selector:
+        number:
+          min: 100
+          max: 2000
+          step: 10
+          unit_of_measurement: W
+    deadband:
+      name: Deadband
+      description: Smaller changes are skipped, so the device isn't adjusted for every flicker
+      default: 15
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: W
+
+mode: single
+max_exceeded: silent
+
+triggers:
+  - trigger: state
+    entity_id: !input grid_power
+  - trigger: time_pattern
+    seconds: "/30"
+
+variables:
+  grid_power: !input grid_power
+  slot_power: !input slot_power
+  target: !input target
+  max_power: !input max_power
+  deadband: !input deadband
+  current: "{{ states(slot_power) | float(0) }}"
+  wanted: "{{ [[current + states(grid_power) | float(0) - target, 0] | max, max_power] | min | round(0) }}"
+
+conditions:
+  - condition: template
+    value_template: "{{ states(grid_power) | is_number and states(slot_power) | is_number }}"
+  - condition: template
+    value_template: "{{ (wanted - current) | abs >= deadband }}"
+
+actions:
+  - action: number.set_value
+    target:
+      entity_id: !input slot_power
+    data:
+      value: "{{ wanted }}"
+  # Give the device a moment to follow before the next adjustment
+  - delay: 5

@@ -1,0 +1,51 @@
+blueprint:
+  name: GroBro smart meter reading (NOAH, NEXA)
+  description: >-
+    Passes the power at your grid connection to a NOAH or NEXA, so its Smart Mode follows your
+    meter without a Growatt smart meter. Experimental. If your meter publishes to MQTT, the
+    METER_TOPIC option of GroBro does the same without an automation.
+    See https://github.com/robertzaage/GroBro/blob/main/HOME_ASSISTANT.md#smart-meter-readings-for-noah-and-nexa
+  domain: automation
+  source_url: https://github.com/robertzaage/GroBro/blob/main/blueprints/automation/grobro/meter_reading.yaml
+  input:
+    grid_power:
+      name: Grid power
+      description: Power at your grid connection in W, positive for import, negative for export
+      selector:
+        entity:
+          domain: sensor
+          device_class: power
+    meter_reading:
+      name: Smart Meter Reading
+      description: The Smart Meter Reading control of your device
+      selector:
+        entity:
+          domain: number
+          integration: mqtt
+
+mode: single
+max_exceeded: silent
+
+triggers:
+  - trigger: state
+    entity_id: !input grid_power
+  # The device drops a reading after about two minutes
+  - trigger: time_pattern
+    seconds: "/30"
+
+variables:
+  grid_power: !input grid_power
+
+conditions:
+  - condition: template
+    value_template: "{{ states(grid_power) | is_number }}"
+  # Never pass an old reading
+  - condition: template
+    value_template: "{{ (now() - states[grid_power].last_updated).total_seconds() < 60 }}"
+
+actions:
+  - action: number.set_value
+    target:
+      entity_id: !input meter_reading
+    data:
+      value: "{{ states(grid_power) | float | round(0) }}"

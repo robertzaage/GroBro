@@ -1,0 +1,48 @@
+# Dashboard view for a hybrid inverter with battery (TL-XH, MIN, MOD, SPH).
+# Replace <serial> with the serial GroBro shows for your device in lower case,
+# then paste it in a dashboard: Edit dashboard > three dots > Raw configuration editor > views.
+title: Inverter
+path: inverter
+type: sections
+sections:
+  - type: grid
+    cards:
+      - type: heading
+        heading: Now
+      - type: tile
+        entity: sensor.growatt_<serial>_status
+      - type: tile
+        entity: sensor.growatt_<serial>_pv_total_power
+        name: Solar
+      - type: tile
+        entity: sensor.growatt_<serial>_load_power
+        name: House
+      - type: tile
+        entity: sensor.growatt_<serial>_grid_import_power
+        name: From the grid
+      - type: tile
+        entity: sensor.growatt_<serial>_grid_export_power
+        name: To the grid
+      - type: gauge
+        entity: sensor.growatt_<serial>_battery_soc
+        name: Battery
+        severity:
+          red: 0
+          yellow: 20
+          green: 50
+  - type: grid
+    cards:
+      - type: heading
+        heading: Battery
+      - type: history-graph
+        hours_to_show: 24
+        entities:
+          - entity: sensor.growatt_<serial>_battery_charge_power
+            name: Charging
+          - entity: sensor.growatt_<serial>_battery_discharge_power
+            name: Discharging
+      - type: entities
+        entities:
+          - entity: number.growatt_<serial>_charge_stop_soc
+          - entity: number.growatt_<serial>_discharge_stop_soc
+          - entity: button.growatt_<serial>_read_all_values
