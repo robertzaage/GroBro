@@ -45,6 +45,10 @@ options:
   PUBLISH_SENSORS_RETAINED: false
   AUTO_TIME_SYNC: false
   READ_ALL_INTERVAL: 0
+  METER_TOPIC: ""
+  METER_JSON_PATH: ""
+  METER_DEVICE: ""
+  METER_INVERT: false
   KEEP_LAST_VALUES: false
 
 schema:
@@ -74,4 +78,8 @@ schema:
   PUBLISH_SENSORS_RETAINED: bool
   AUTO_TIME_SYNC: bool
   READ_ALL_INTERVAL: int(0,)?
+  METER_TOPIC: str?
+  METER_JSON_PATH: str?
+  METER_DEVICE: str?
+  METER_INVERT: bool
   KEEP_LAST_VALUES: bool

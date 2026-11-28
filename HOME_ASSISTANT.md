@@ -49,6 +49,23 @@ Balcony devices (NEO, NOAH, NEXA) don't measure the grid connection. Use the sen
 
 NOAH and NEXA have a **Smart Mode** (slot mode `Smart Mode`), in which they follow the power at your grid connection by themselves. Normally that needs a Growatt smart meter. With GroBro you can pass the readings of any meter you already have in Home Assistant instead, e.g. a Shelly, a Tibber Pulse or a P1 reader.
 
+There are two ways: GroBro reads the meter from MQTT itself, or a Home Assistant automation passes the value.
+
+### Option A: from MQTT, without an automation
+
+If your meter publishes to the Home Assistant broker (e.g. a Shelly with MQTT enabled, Tasmota or a P1 reader), set these options:
+
+| Option | Example | Meaning |
+|---|---|---|
+| `METER_TOPIC` | `shellypro3em/status/em:0` | Topic with the power at your grid connection |
+| `METER_JSON_PATH` | `total_act_power` | Path to the value in a JSON payload (Tasmota: e.g. `ENERGY.Power`), empty for a plain number |
+| `METER_DEVICE` | `0HVRXXXXXXXXXXXX` | Serial of the NOAH or NEXA, only one device |
+| `METER_INVERT` | `false` | `true` if your meter reports export as positive |
+
+GroBro passes each new value (at most every 2 seconds) and repeats it every 30 seconds. When the meter stops publishing for a minute, GroBro stops repeating the last value, so the device falls back after about two minutes instead of acting on an old reading. When GroBro stops, it withdraws the reading. Don't use the automation below at the same time.
+
+### Option B: with an automation
+
 GroBro adds two entities for this:
 
 - `Smart Meter Reading`: the power at your grid connection in W, **positive for import, negative for export**

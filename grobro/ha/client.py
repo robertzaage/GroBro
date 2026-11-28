@@ -24,6 +24,7 @@ from grobro import detection, settings
 from grobro.ha.bridge import BridgeMixin
 from grobro.ha.commands import COMMAND_PLATFORMS, CommandsMixin
 from grobro.ha.discovery import DiscoveryMixin
+from grobro.ha.meter import MeterMixin
 from grobro.ha.state import StateMixin
 from grobro.ha.value_cache import ValueCacheMixin
 from grobro.model.modbus_function import GrowattModbusFunctionSingle
@@ -32,7 +33,7 @@ from grobro.stats import BridgeStats
 LOG = logging.getLogger(__name__)
 
 
-class Client(DiscoveryMixin, StateMixin, ValueCacheMixin, CommandsMixin, BridgeMixin):
+class Client(DiscoveryMixin, StateMixin, ValueCacheMixin, CommandsMixin, BridgeMixin, MeterMixin):
     on_command: Callable[[GrowattModbusFunctionSingle], None] | None = None
     on_config_command: Callable[[str, int, str], None] | None = None
     on_config_read: Callable[[str, int], None] | None = None
@@ -47,6 +48,7 @@ class Client(DiscoveryMixin, StateMixin, ValueCacheMixin, CommandsMixin, BridgeM
         self._read_all_timer: Timer | None = None
         # Devices whose values were read once after they first sent data (READ_ALL_INTERVAL)
         self._read_all_seen: set[str] = set()
+        self._init_meter()
         self._config_cache: dict[str, model.DeviceConfig] = {}
         self._discovery_cache: list[str] = []
         self._device_timers: dict[str, Timer] = {}
@@ -121,12 +123,14 @@ class Client(DiscoveryMixin, StateMixin, ValueCacheMixin, CommandsMixin, BridgeM
         self._client.loop_start()
         self._schedule_bridge_state()
         self._schedule_read_all()
+        self._schedule_meter_tick()
 
     def stop(self):
         self._stopped = True
         for timer in (self._bridge_timer, self._time_sync_timer, self._read_all_timer):
             if timer:
                 timer.cancel()
+        self._stop_meter()
         for device_id in list(self._value_cache_dirty):
             self._save_value_cache(device_id)
         # The broker doesn't send the last will on a clean disconnect
@@ -166,6 +170,7 @@ class Client(DiscoveryMixin, StateMixin, ValueCacheMixin, CommandsMixin, BridgeM
         self._client.publish(settings.BRIDGE_AVAILABILITY_TOPIC, "online", retain=True)
         self._client.subscribe(settings.HA_STATUS_TOPIC)
         self._subscribe_commands()
+        self._subscribe_meter()
         self._publish_bridge_discovery()
         self._publish_bridge_state()
         self._republish_cached_values()
@@ -179,6 +184,9 @@ class Client(DiscoveryMixin, StateMixin, ValueCacheMixin, CommandsMixin, BridgeM
     def _on_message(self, client, userdata, msg: mqtt.MQTTMessage):
         # paho stops its network loop on an exception in a callback, so nothing may escape
         try:
+            if self._is_meter_topic(msg.topic):
+                self._handle_meter_message(msg.payload)
+                return
             if msg.topic == settings.HA_STATUS_TOPIC:
                 if msg.payload.decode(errors="ignore").strip() == "online":
                     self._republish_after_ha_restart()

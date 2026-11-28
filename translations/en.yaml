@@ -77,6 +77,18 @@ configuration:
   READ_ALL_INTERVAL:
     name: READ_ALL_INTERVAL
     description: "Reads all settings of your devices every given number of minutes, like the Read All Values button, so your controls always show the current values. Each device is also read once shortly after it sends its first data. 0 turns it off, the minimum is 5. Default is 0."
+  METER_TOPIC:
+    name: METER_TOPIC
+    description: "Optional. MQTT topic on the Home Assistant broker where your meter publishes the power at the grid connection, e.g. from a Shelly or Tasmota. GroBro passes it to the Smart Mode of a NOAH or NEXA, no automation needed. Experimental."
+  METER_JSON_PATH:
+    name: METER_JSON_PATH
+    description: "Optional. Path to the power value if the meter publishes JSON, e.g. total_act_power or ENERGY.Power. Leave empty for a plain number."
+  METER_DEVICE:
+    name: METER_DEVICE
+    description: "Serial of the NOAH or NEXA that receives the meter readings. Only one device, two devices would both react to the same reading."
+  METER_INVERT:
+    name: METER_INVERT
+    description: "Enable if your meter reports export as positive and import as negative. GroBro expects positive values for import."
   KEEP_LAST_VALUES:
     name: KEEP_LAST_VALUES
     description: When enabled, values missing from a device's data (e.g. a disconnected battery) keep their last known value instead of showing "unknown", and state-like values such as SoC and status are restored after a restart. Live readings like power drop to 0 when the device stops reporting and are not restored after a restart. Absent temperature sensors show "unknown". Default is false.

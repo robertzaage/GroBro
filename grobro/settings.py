@@ -82,4 +82,9 @@ if 0 < READ_ALL_INTERVAL < READ_ALL_MIN_INTERVAL:
     READ_ALL_INTERVAL = READ_ALL_MIN_INTERVAL
 # Delay of the first read after a device sent its first values
 READ_ALL_FIRST_DELAY = 30
+# Meter readings for the Smart Mode of a NOAH or NEXA, from a topic on the Home Assistant broker
+METER_TOPIC = os.getenv("METER_TOPIC", "").strip()
+METER_JSON_PATH = os.getenv("METER_JSON_PATH", "").strip()
+METER_DEVICE = os.getenv("METER_DEVICE", "").strip()
+METER_INVERT = env_bool("METER_INVERT")
 TIME_SYNC_HOURS = (0, 12)

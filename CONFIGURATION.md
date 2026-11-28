@@ -142,6 +142,10 @@ The container is configured via environment variables. The Home Assistant add-on
 | `KEEP_LAST_VALUES` | | `false` | Set to `true` to keep the last known value of a sensor that is missing from a device's data (e.g. a disconnected battery) instead of showing "unknown". State-like values (SoC, battery voltages, status) are also restored after a restart. Live readings (power, current, voltage, frequency, load) drop to 0 after 3 messages without them or on `DEVICE_TIMEOUT`, and are not restored after a restart. Absent temperature sensors show "unknown". Energy counters are never affected |
 | `AUTO_TIME_SYNC` | | `false` | Set to `true` to synchronize the clock of your devices at 00:00 and 12:00 |
 | `READ_ALL_INTERVAL` | | `0` | Read all settings of your devices every given number of minutes, like the `Read All Values` button, so your controls always show the current values. Each device is also read once shortly after it sends its first data. `0` turns it off, the minimum is `5` |
+| `METER_TOPIC` | | | MQTT topic on the Home Assistant broker where your meter publishes the power at the grid connection in W (positive import). GroBro passes it to the `Smart Mode` of `METER_DEVICE`, see [Smart meter readings](HOME_ASSISTANT.md#smart-meter-readings-for-noah-and-nexa). Experimental |
+| `METER_JSON_PATH` | | | Path to the power value in a JSON payload, e.g. `total_act_power` (Shelly Pro 3EM) or `ENERGY.Power` (Tasmota). Empty for a plain number |
+| `METER_DEVICE` | | | Serial of the NOAH or NEXA that receives the readings |
+| `METER_INVERT` | | `false` | Set to `true` if your meter reports export as positive |
 | `TZ` | | | Time zone (e.g. `Europe/Berlin`) used by the `Sync Time` button and `AUTO_TIME_SYNC` |
 | `LOG_LEVEL` | | `ERROR` | `ERROR`, `INFO` or `DEBUG` |
 | `DUMP_MESSAGES` | | `false` | Set to `true` to save every received message to `/config/dump` for in-depth inspection |

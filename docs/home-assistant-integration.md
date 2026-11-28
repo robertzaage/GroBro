@@ -129,7 +129,16 @@ The `Smart Meter Reading` number writes holding registers 310-312 with one `0x10
 for a valid reading. All zero withdraws it (`Clear Smart Meter Reading`). The commands are handled
 before the holding register lookup in `_handle_command`, they have no state topic and no read-back.
 The device drops a reading after about 120 s and reports in input register 6 whether it holds one.
-GroBro never repeats a reading by itself: only the sender of the measurement knows it is current.
+The `Smart Meter Reading` control never repeats a reading by itself: only the sender of the
+measurement knows it is current.
+
+With `METER_TOPIC`, `MeterMixin` (`grobro/ha/meter.py`) subscribes to the meter topic on the Home
+Assistant broker and is that sender itself. It parses a plain number or a JSON value
+(`METER_JSON_PATH`, dot path with list indices), sends a new reading at most every
+`METER_MIN_INTERVAL` (2 s, the latest wins), repeats it every `METER_KEEPALIVE` (30 s) and stops
+repeating once the last meter message is older than `METER_MAX_AGE` (60 s). On stop it withdraws
+the reading. Only one device (`METER_DEVICE`) receives the readings: two devices following the same
+reading would both correct the same difference and overshoot.
 
 ### The GroBro device and the support bundle
 

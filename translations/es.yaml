@@ -77,6 +77,18 @@ configuration:
   READ_ALL_INTERVAL:
     name: READ_ALL_INTERVAL
     description: "Lee todos los ajustes de tus dispositivos cada cierto número de minutos, como el botón Read All Values, para que los controles muestren siempre los valores actuales. Cada dispositivo también se lee una vez poco después de enviar sus primeros datos. 0 lo desactiva, el mínimo es 5. Por defecto 0."
+  METER_TOPIC:
+    name: METER_TOPIC
+    description: "Opcional. Topic MQTT en el broker de Home Assistant donde tu contador publica la potencia en la conexión a la red, p. ej. de un Shelly o Tasmota. GroBro la pasa al Smart Mode de un NOAH o NEXA, sin automatización. Experimental."
+  METER_JSON_PATH:
+    name: METER_JSON_PATH
+    description: "Opcional. Ruta al valor de potencia si el contador publica JSON, p. ej. total_act_power o ENERGY.Power. Vacío para un número simple."
+  METER_DEVICE:
+    name: METER_DEVICE
+    description: "Número de serie del NOAH o NEXA que recibe las lecturas. Solo un dispositivo, dos reaccionarían ambos a la misma lectura."
+  METER_INVERT:
+    name: METER_INVERT
+    description: "Actívalo si tu contador indica la exportación como positiva y la importación como negativa. GroBro espera valores positivos para la importación."
   KEEP_LAST_VALUES:
     name: KEEP_LAST_VALUES
     description: "Si está activado, los valores que faltan en los datos del dispositivo (p. ej. con una batería desconectada) conservan su último valor conocido en lugar de mostrar \"desconocido\", y los valores de estado como el SoC y el estado se restauran tras un reinicio. Las lecturas en vivo como la potencia bajan a 0 cuando el dispositivo deja de informar y no se restauran tras un reinicio. Los sensores de temperatura ausentes muestran \"desconocido\". Desactivado por defecto."
