@@ -14,6 +14,8 @@ jobs:
     permissions:
       contents: write
       packages: write
+      # Keyless signing of the images with cosign
+      id-token: write
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -43,6 +45,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build and push the images
+        id: build
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
@@ -55,6 +58,12 @@ jobs:
             ghcr.io/robertzaage/grobro:v${{ env.VERSION }}
             ghcr.io/robertzaage/grobro:latest
           provenance: false
+
+      - name: Install cosign
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+
+      - name: Sign the images
+        run: cosign sign --yes "ghcr.io/robertzaage/grobro@${{ steps.build.outputs.digest }}"
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
