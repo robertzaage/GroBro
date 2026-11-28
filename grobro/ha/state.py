@@ -20,6 +20,8 @@ LOG = logging.getLogger(__name__)
 
 # Highest detected battery count per device (persisted with the value cache)
 _MAX_BAT_CACHE: dict[str, int] = {}
+# Devices whose payloads don't tell the battery count, all four are kept for them
+_BAT_COUNT_UNKNOWN: set[str] = set()
 # Battery serials per position, for KEEP_BATTERY_POSITION
 _LAST_BAT_SERIALS: dict[str, dict[int, str]] = {}
 
@@ -67,10 +69,16 @@ def _resolve_max_bat(device_id: str, payload: dict | None = None) -> int:
         # keeps its entities and last known values. Set MAX_BAT to drop it.
         c = max(_detect_bat_count(payload), _MAX_BAT_CACHE.get(device_id, 0))
         _MAX_BAT_CACHE[device_id] = c
+        _BAT_COUNT_UNKNOWN.discard(device_id)
         return c
     if device_id in _MAX_BAT_CACHE:
         return _MAX_BAT_CACHE[device_id]
-    if payload is not None or not _can_detect_bat_count(device_id):
+    if payload is not None:
+        # Remembered, so a discovery without payload (config message, HA restart)
+        # uses the same count and doesn't recreate the device
+        _BAT_COUNT_UNKNOWN.add(device_id)
+        return 4
+    if device_id in _BAT_COUNT_UNKNOWN or not _can_detect_bat_count(device_id):
         return 4
     # No payload seen yet and no persisted count: assume a single battery.
     # Entities of further batteries are added once a payload reports them,

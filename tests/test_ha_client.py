@@ -1023,6 +1023,15 @@ class TestMaxBat:
         with patch("grobro.settings.MAX_BAT", "auto"):
             assert _resolve_max_bat("unknown") == 4
 
+    def test_battery_count_stays_the_same_without_payload(self):
+        """A discovery without payload uses the count of the last payload, so the device isn't recreated."""
+        with patch("grobro.settings.MAX_BAT", "auto"):
+            assert _resolve_max_bat("0PVP0000TEST0003") == 1
+            assert _resolve_max_bat("0PVP0000TEST0003", {"bat_cnt": 0}) == 4
+            assert _resolve_max_bat("0PVP0000TEST0003") == 4
+            assert _resolve_max_bat("0PVP0000TEST0003", {"bat_cnt": 2}) == 2
+            assert _resolve_max_bat("0PVP0000TEST0003") == 2
+
     def test_auto_mode_keeps_all_when_serials_empty(self, ha_client):
         from grobro.model.growatt_registers import HomeAssistantInputRegister
         payload = {"bat1_temp": 24, "bat2_temp": 25, "bat3_temp": 26, "bat4_temp": 27}
