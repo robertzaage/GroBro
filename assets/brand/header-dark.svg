@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320">
+<rect width="1280" height="320" fill="#1F2A36"/>
+<circle cx="1092" cy="144" r="108" fill="#E8935A"/>
+<rect x="980" y="147" width="224" height="4" fill="#1F2A36"/>
+<rect x="980" y="161" width="224" height="6" fill="#1F2A36"/>
+<rect x="980" y="175" width="224" height="8" fill="#1F2A36"/>
+<rect x="980" y="189" width="224" height="75" fill="#1F2A36"/>
+<g fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+<path d="M700 116 H882 L962 196" stroke="#B08BB0"/>
+<path d="M700 196 H962" stroke="#5FA8A3"/>
+<path d="M882 276 L962 196" stroke="#D4BE5A"/>
+<path d="M962 196 H1092" stroke="#F4EBDD"/>
+</g>
+<g fill="#1F2A36" stroke="#F4EBDD" stroke-width="4">
+<circle cx="700" cy="116" r="8"/><circle cx="700" cy="196" r="8"/><circle cx="882" cy="276" r="8"/><circle cx="1092" cy="196" r="11"/>
+</g>
+<circle cx="962" cy="196" r="20" fill="#1F2A36" stroke="#F4EBDD" stroke-width="6"/>
+<g fill="#F4EBDD" font-family="Jost" font-weight="600" font-size="15" letter-spacing="2">
+<text x="1092" y="232" text-anchor="middle">HOME ASSISTANT</text>
+<text x="700" y="94" text-anchor="middle">NEO</text>
+<text x="700" y="174" text-anchor="middle">NOAH</text>
+<text x="860" y="281" text-anchor="end">NEXA</text>
+</g>
+<text x="76" y="170" font-family="Jost" font-weight="500" font-size="92" letter-spacing="-2" fill="#F4EBDD">GroBro</text>
+<text x="80" y="220" font-family="Jost" font-weight="400" font-size="26" fill="#C9BFAE">Growatt devices in Home Assistant, local first.</text>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+<rect width="1280" height="320" filter="url(#grain)" opacity="0.09"/>
+</svg>

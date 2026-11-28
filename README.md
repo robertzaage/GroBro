@@ -1,4 +1,7 @@
-# GroBro - Growatt MQTT Message Broker
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/robertzaage/GroBro/main/assets/grobro-header-dark.png">
+  <img alt="GroBro: Growatt devices in Home Assistant, local first" src="https://raw.githubusercontent.com/robertzaage/GroBro/main/assets/grobro-header.png">
+</picture>
 
 [![CI](https://github.com/robertzaage/GroBro/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/robertzaage/GroBro/actions/workflows/tests.yml)
 [![codecov](https://codecov.io/gh/robertzaage/GroBro/branch/main/graph/badge.svg)](https://codecov.io/gh/robertzaage/GroBro)
@@ -8,8 +11,6 @@
 
 GroBro is a bridge service that decodes the encrypted MQTT packets of Growatt inverters, batteries and dataloggers and republishes them in a format compatible with Home Assistant.
 It works local-only or alongside the Growatt Cloud.
-
-![GroBro Logo](https://raw.githubusercontent.com/robertzaage/GroBro/refs/heads/main/assets/grobro_logo.png)
 
 Join us at [#grobro:matrix.org](https://matrix.to/#/#grobro:matrix.org)
 
