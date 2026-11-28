@@ -197,7 +197,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 342,
-"value": 2
+"value": 3
 }
 ],
 [
@@ -213,7 +213,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 342,
-"value": 4
+"value": 7
 }
 ],
 [
@@ -229,7 +229,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 342,
-"value": 8
+"value": 15
 }
 ],
 [
@@ -245,7 +245,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 342,
-"value": 16
+"value": 31
 }
 ],
 [
@@ -261,7 +261,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 342,
-"value": 32
+"value": 63
 }
 ],
 [
@@ -277,7 +277,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 342,
-"value": 64
+"value": 127
 }
 ],
 [
@@ -389,7 +389,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 344,
-"value": 2
+"value": 3
 }
 ],
 [
@@ -405,7 +405,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 344,
-"value": 4
+"value": 7
 }
 ],
 [
@@ -421,7 +421,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 344,
-"value": 8
+"value": 15
 }
 ],
 [
@@ -437,7 +437,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 344,
-"value": 16
+"value": 31
 }
 ],
 [
@@ -453,7 +453,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 344,
-"value": 32
+"value": 63
 }
 ],
 [
@@ -469,7 +469,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 344,
-"value": 64
+"value": 127
 }
 ],
 [
@@ -581,7 +581,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 346,
-"value": 2
+"value": 3
 }
 ],
 [
@@ -597,7 +597,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 346,
-"value": 4
+"value": 7
 }
 ],
 [
@@ -613,7 +613,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 346,
-"value": 8
+"value": 15
 }
 ],
 [
@@ -629,7 +629,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 346,
-"value": 16
+"value": 31
 }
 ],
 [
@@ -645,7 +645,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 346,
-"value": 32
+"value": 63
 }
 ],
 [
@@ -661,7 +661,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 346,
-"value": 64
+"value": 127
 }
 ],
 [
@@ -773,7 +773,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 348,
-"value": 2
+"value": 3
 }
 ],
 [
@@ -789,7 +789,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 348,
-"value": 4
+"value": 7
 }
 ],
 [
@@ -805,7 +805,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 348,
-"value": 8
+"value": 15
 }
 ],
 [
@@ -821,7 +821,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 348,
-"value": 16
+"value": 31
 }
 ],
 [
@@ -837,7 +837,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 348,
-"value": 32
+"value": 63
 }
 ],
 [
@@ -853,7 +853,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 348,
-"value": 64
+"value": 127
 }
 ],
 [
@@ -965,7 +965,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 350,
-"value": 2
+"value": 3
 }
 ],
 [
@@ -981,7 +981,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 350,
-"value": 4
+"value": 7
 }
 ],
 [
@@ -997,7 +997,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 350,
-"value": 8
+"value": 15
 }
 ],
 [
@@ -1013,7 +1013,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 350,
-"value": 16
+"value": 31
 }
 ],
 [
@@ -1029,7 +1029,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 350,
-"value": 32
+"value": 63
 }
 ],
 [
@@ -1045,7 +1045,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 350,
-"value": 64
+"value": 127
 }
 ],
 [
@@ -1157,7 +1157,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 352,
-"value": 2
+"value": 3
 }
 ],
 [
@@ -1173,7 +1173,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 352,
-"value": 4
+"value": 7
 }
 ],
 [
@@ -1189,7 +1189,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 352,
-"value": 8
+"value": 15
 }
 ],
 [
@@ -1205,7 +1205,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 352,
-"value": 16
+"value": 31
 }
 ],
 [
@@ -1221,7 +1221,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 352,
-"value": 32
+"value": 63
 }
 ],
 [
@@ -1237,7 +1237,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 352,
-"value": 64
+"value": 127
 }
 ],
 [
@@ -1349,7 +1349,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 354,
-"value": 2
+"value": 3
 }
 ],
 [
@@ -1365,7 +1365,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 354,
-"value": 4
+"value": 7
 }
 ],
 [
@@ -1381,7 +1381,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 354,
-"value": 8
+"value": 15
 }
 ],
 [
@@ -1397,7 +1397,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 354,
-"value": 16
+"value": 31
 }
 ],
 [
@@ -1413,7 +1413,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 354,
-"value": 32
+"value": 63
 }
 ],
 [
@@ -1429,7 +1429,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 354,
-"value": 64
+"value": 127
 }
 ],
 [
@@ -1541,7 +1541,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 356,
-"value": 2
+"value": 3
 }
 ],
 [
@@ -1557,7 +1557,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 356,
-"value": 4
+"value": 7
 }
 ],
 [
@@ -1573,7 +1573,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 356,
-"value": 8
+"value": 15
 }
 ],
 [
@@ -1589,7 +1589,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 356,
-"value": 16
+"value": 31
 }
 ],
 [
@@ -1605,7 +1605,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 356,
-"value": 32
+"value": 63
 }
 ],
 [
@@ -1621,7 +1621,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 356,
-"value": 64
+"value": 127
 }
 ],
 [
@@ -1733,7 +1733,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 358,
-"value": 2
+"value": 3
 }
 ],
 [
@@ -1749,7 +1749,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 358,
-"value": 4
+"value": 7
 }
 ],
 [
@@ -1765,7 +1765,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 358,
-"value": 8
+"value": 15
 }
 ],
 [
@@ -1781,7 +1781,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 358,
-"value": 16
+"value": 31
 }
 ],
 [
@@ -1797,7 +1797,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 358,
-"value": 32
+"value": 63
 }
 ],
 [
@@ -1813,7 +1813,7 @@
 "device_id": "0HVR000SNAP0001",
 "function": 6,
 "register_no": 358,
-"value": 64
+"value": 127
 }
 ],
 [

@@ -293,7 +293,7 @@
 "device_id": "ZGQ000SNAP00001",
 "function": 6,
 "register_no": 3038,
-"value": 19486
+"value": 52254
 }
 ],
 [
@@ -309,7 +309,7 @@
 "device_id": "ZGQ000SNAP00001",
 "function": 6,
 "register_no": 3038,
-"value": 3102
+"value": 52254
 }
 ],
 [
@@ -357,7 +357,7 @@
 "device_id": "ZGQ000SNAP00001",
 "function": 6,
 "register_no": 3040,
-"value": 19486
+"value": 52254
 }
 ],
 [
@@ -373,7 +373,7 @@
 "device_id": "ZGQ000SNAP00001",
 "function": 6,
 "register_no": 3040,
-"value": 3102
+"value": 52254
 }
 ],
 [
@@ -421,7 +421,7 @@
 "device_id": "ZGQ000SNAP00001",
 "function": 6,
 "register_no": 3042,
-"value": 19486
+"value": 52254
 }
 ],
 [
@@ -437,7 +437,7 @@
 "device_id": "ZGQ000SNAP00001",
 "function": 6,
 "register_no": 3042,
-"value": 3102
+"value": 52254
 }
 ],
 [
@@ -485,7 +485,7 @@
 "device_id": "ZGQ000SNAP00001",
 "function": 6,
 "register_no": 3044,
-"value": 19486
+"value": 52254
 }
 ],
 [
@@ -501,7 +501,7 @@
 "device_id": "ZGQ000SNAP00001",
 "function": 6,
 "register_no": 3044,
-"value": 3102
+"value": 52254
 }
 ],
 [
@@ -549,7 +549,7 @@
 "device_id": "ZGQ000SNAP00001",
 "function": 6,
 "register_no": 3050,
-"value": 19486
+"value": 52254
 }
 ],
 [
@@ -565,7 +565,7 @@
 "device_id": "ZGQ000SNAP00001",
 "function": 6,
 "register_no": 3050,
-"value": 3102
+"value": 52254
 }
 ],
 [
@@ -613,7 +613,7 @@
 "device_id": "ZGQ000SNAP00001",
 "function": 6,
 "register_no": 3052,
-"value": 19486
+"value": 52254
 }
 ],
 [
@@ -629,7 +629,7 @@
 "device_id": "ZGQ000SNAP00001",
 "function": 6,
 "register_no": 3052,
-"value": 3102
+"value": 52254
 }
 ],
 [
@@ -677,7 +677,7 @@
 "device_id": "ZGQ000SNAP00001",
 "function": 6,
 "register_no": 3054,
-"value": 19486
+"value": 52254
 }
 ],
 [
@@ -693,7 +693,7 @@
 "device_id": "ZGQ000SNAP00001",
 "function": 6,
 "register_no": 3054,
-"value": 3102
+"value": 52254
 }
 ],
 [
@@ -741,7 +741,7 @@
 "device_id": "ZGQ000SNAP00001",
 "function": 6,
 "register_no": 3056,
-"value": 19486
+"value": 52254
 }
 ],
 [
@@ -757,7 +757,7 @@
 "device_id": "ZGQ000SNAP00001",
 "function": 6,
 "register_no": 3056,
-"value": 3102
+"value": 52254
 }
 ],
 [
@@ -805,7 +805,7 @@
 "device_id": "ZGQ000SNAP00001",
 "function": 6,
 "register_no": 3058,
-"value": 19486
+"value": 52254
 }
 ],
 [
@@ -821,7 +821,7 @@
 "device_id": "ZGQ000SNAP00001",
 "function": 6,
 "register_no": 3058,
-"value": 3102
+"value": 52254
 }
 ],
 [

@@ -82,6 +82,15 @@ def test_packed_write_keeps_other_fields(ha_client, platform, name, payload, exp
     assert command.value == expected
 
 
+def test_quick_packed_writes_build_on_each_other(ha_client):
+    """A second change before the read-after-write arrived keeps the first one."""
+    _known_slot1(ha_client)
+    ha_client._client.on_message(None, None, _msg(f"homeassistant/select/grobro/{XH2_ID}/slot1_mode/set", b"Grid First"))
+    ha_client._client.on_message(None, None, _msg(f"homeassistant/switch/grobro/{XH2_ID}/slot1_enabled/set", b"OFF"))
+    writes = [c.args[0] for c in ha_client.on_command.call_args_list if c.args[0].function == GrowattModbusFunction.PRESET_SINGLE_REGISTER]
+    assert writes[-1].value == (2 << 13) | (5 * 256 + 30)
+
+
 def test_packed_write_with_unknown_fields_reads_first(ha_client):
     ha_client._client.on_message(None, None, _msg(f"homeassistant/select/grobro/{XH2_ID}/slot1_mode/set", b"Grid First"))
     command = ha_client.on_command.call_args_list[0].args[0]

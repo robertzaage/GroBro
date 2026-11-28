@@ -192,6 +192,9 @@ class CommandsMixin:
             parsed_value = self._pack_register_value(device_id, known_registers, cmd_name, parsed_value)
             if parsed_value is None:
                 return
+            # The next change of another field in this register builds on this value,
+            # even before the read-after-write confirms it
+            self._holding_values[(device_id, cmd_name)] = raw_value
 
         pos = reg.growatt.position
         LOG.debug("Setting %s register %s to value %s", cmd_name, pos.register_no, parsed_value)
