@@ -1,5 +1,5 @@
 # Home Assistant builds the add-on from this Dockerfile, the container image uses it as well
-FROM python:3.13-alpine
+FROM python:3.15-alpine
 
 RUN apk add --no-cache jq
 
