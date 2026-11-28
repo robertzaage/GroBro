@@ -446,10 +446,10 @@ GroBro follows **semantic versioning** (`MAJOR.MINOR.PATCH`). The version lives 
    author. On the first release it also enables `image:`, until then Home Assistant builds the
    add-on from the Dockerfile.
 
-The release images are signed keyless with cosign. To verify one:
+Release images from 3.2.0 on are signed keyless with cosign. To verify one:
 
 ```bash
-cosign verify ghcr.io/robertzaage/grobro:3.1.0 \
+cosign verify ghcr.io/robertzaage/grobro:<version> \
   --certificate-identity-regexp 'https://github.com/robertzaage/GroBro/.github/workflows/release.yml@.*' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
