@@ -1262,7 +1262,7 @@
         }
       },
       "homeassistant": {
-        "name": "Inverter run state. Indicate the machine status (web page display)",
+        "name": "Inverter state",
         "publish": true,
         "icon": "mdi:alert-circle"
       }
@@ -1674,7 +1674,7 @@
         }
       },
       "homeassistant": {
-        "name": "Three or single phase grid voltage",
+        "name": "Grid voltage L1",
         "publish": true,
         "state_class": "measurement",
         "device_class": "voltage",
@@ -1698,7 +1698,7 @@
         }
       },
       "homeassistant": {
-        "name": "Three or single phase grid output current",
+        "name": "Grid current L1",
         "publish": true,
         "state_class": "measurement",
         "device_class": "current",
@@ -1722,7 +1722,7 @@
         }
       },
       "homeassistant": {
-        "name": "Three or single phase grid output power",
+        "name": "Grid power L1",
         "publish": true,
         "state_class": "measurement",
         "device_class": "power",
@@ -1746,7 +1746,7 @@
         }
       },
       "homeassistant": {
-        "name": "Three phase grid voltage",
+        "name": "Grid voltage L2",
         "publish": true,
         "state_class": "measurement",
         "device_class": "voltage",
@@ -1770,7 +1770,7 @@
         }
       },
       "homeassistant": {
-        "name": "Three phase grid output current",
+        "name": "Grid current L2",
         "publish": true,
         "state_class": "measurement",
         "device_class": "current",
@@ -1794,7 +1794,7 @@
         }
       },
       "homeassistant": {
-        "name": "Three phase grid output power",
+        "name": "Grid power L2",
         "publish": true,
         "state_class": "measurement",
         "device_class": "power",
@@ -1818,7 +1818,7 @@
         }
       },
       "homeassistant": {
-        "name": "Three phase grid voltage",
+        "name": "Grid voltage L3",
         "publish": true,
         "state_class": "measurement",
         "device_class": "voltage",
@@ -1842,7 +1842,7 @@
         }
       },
       "homeassistant": {
-        "name": "Three phase grid output current",
+        "name": "Grid current L3",
         "publish": true,
         "state_class": "measurement",
         "device_class": "current",
@@ -1866,7 +1866,7 @@
         }
       },
       "homeassistant": {
-        "name": "Three phase grid output power",
+        "name": "Grid power L3",
         "publish": true,
         "state_class": "measurement",
         "device_class": "power",
@@ -1890,7 +1890,7 @@
         }
       },
       "homeassistant": {
-        "name": "Three phase grid voltage",
+        "name": "Grid voltage L1-L2",
         "publish": true,
         "state_class": "measurement",
         "device_class": "voltage",
@@ -1914,7 +1914,7 @@
         }
       },
       "homeassistant": {
-        "name": "Three phase grid voltage",
+        "name": "Grid voltage L2-L3",
         "publish": true,
         "state_class": "measurement",
         "device_class": "voltage",
@@ -1938,7 +1938,7 @@
         }
       },
       "homeassistant": {
-        "name": "Three phase grid voltage",
+        "name": "Grid voltage L3-L1",
         "publish": true,
         "state_class": "measurement",
         "device_class": "voltage",
@@ -2620,7 +2620,7 @@
         }
       },
       "homeassistant": {
-        "name": "The inside IPM in inverter temperature",
+        "name": "IPM temperature",
         "publish": true,
         "state_class": "measurement",
         "device_class": "temperature",
@@ -2668,12 +2668,13 @@
         }
       },
       "homeassistant": {
-        "name": "Reserved",
+        "name": "Temperature 4",
         "publish": true,
         "state_class": "measurement",
         "device_class": "temperature",
         "unit_of_measurement": "°C",
-        "icon": "mdi:thermometer"
+        "icon": "mdi:thermometer",
+        "enabled_by_default": false
       }
     },
     "Temp5": {
@@ -2716,12 +2717,13 @@
         }
       },
       "homeassistant": {
-        "name": "P Bus inside Voltage",
+        "name": "P bus voltage",
         "publish": true,
         "state_class": "measurement",
         "device_class": "voltage",
         "unit_of_measurement": "V",
-        "icon": "mdi:flash"
+        "icon": "mdi:flash",
+        "enabled_by_default": false
       }
     },
     "N_Bus_Voltage": {
@@ -2745,7 +2747,8 @@
         "state_class": "measurement",
         "device_class": "voltage",
         "unit_of_measurement": "V",
-        "icon": "mdi:flash"
+        "icon": "mdi:flash",
+        "enabled_by_default": false
       }
     },
     "IPF": {
@@ -2764,7 +2767,7 @@
         }
       },
       "homeassistant": {
-        "name": "Inverter output PF now",
+        "name": "Power factor",
         "publish": true,
         "state_class": "measurement",
         "icon": "mdi:information-outline"
@@ -2786,7 +2789,7 @@
         }
       },
       "homeassistant": {
-        "name": "Real Output power",
+        "name": "Real output power",
         "publish": true,
         "state_class": "measurement",
         "unit_of_measurement": "%",
@@ -2865,7 +2868,7 @@
         }
       },
       "homeassistant": {
-        "name": "Inverter fault code",
+        "name": "Fault code",
         "publish": true,
         "icon": "mdi:alert-circle"
       }
@@ -2886,7 +2889,7 @@
         }
       },
       "homeassistant": {
-        "name": "Inverter warning code",
+        "name": "Warning code",
         "publish": true,
         "state_class": "measurement",
         "icon": "mdi:information-outline"

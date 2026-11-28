@@ -3,6 +3,7 @@
 
 ### New Features
 + GroBro has a new logo: your devices as metro lines that meet at GroBro and run on to Home Assistant, under a lofi sunset
++ Tidier device pages: unclear entity names are fixed (e.g. `Grid voltage L1`) and technical values like bus voltages are hidden for new installs. Existing installs keep their entities
 + The `Status` sensor now shows readable fault texts for SPH and SPA inverters and fault and warning texts for SPF devices, e.g. `Fault – PV isolation low (26)`
 + SPF devices now get the combined `Status` sensor too
 + Devices behind a datalogger now show the serial of their inverter in Home Assistant, detected inverters show their exact family (e.g. `MOD TL3-XH`) as model

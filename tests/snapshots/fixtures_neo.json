@@ -703,7 +703,7 @@ true
 ],
 [
 "homeassistant/device/QMN000ABC1D2E3FG/config",
-"@289fffa77856",
+"@a0529e833219",
 true
 ],
 [
@@ -3603,528 +3603,6 @@ true
 ]
 ],
 "payloads": {
-"@289fffa77856": {
-"avty": [
-{
-"t": "homeassistant/grobro/QMN000ABC1D2E3FG/availability"
-},
-{
-"t": "homeassistant/grobro/bridge/availability"
-}
-],
-"avty_mode": "all",
-"cmps": {
-"grobro_QMN000ABC1D2E3FG_AFCI_Status": {
-"device_class": null,
-"entity_category": "diagnostic",
-"icon": "mdi:flash-alert",
-"name": "AFCI status",
-"platform": "sensor",
-"state_class": null,
-"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
-"unique_id": "grobro_QMN000ABC1D2E3FG_AFCI_Status",
-"unit_of_measurement": null,
-"value_template": "{{ value_json['AFCI_Status'] }}"
-},
-"grobro_QMN000ABC1D2E3FG_Eac_today": {
-"device_class": "energy",
-"icon": "mdi:solar-power",
-"name": "Today generate energy",
-"platform": "sensor",
-"state_class": "total_increasing",
-"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
-"suggested_display_precision": 1,
-"unique_id": "grobro_QMN000ABC1D2E3FG_Eac_today",
-"unit_of_measurement": "kWh",
-"value_template": "{{ value_json['Eac_today'] }}"
-},
-"grobro_QMN000ABC1D2E3FG_Eac_total": {
-"device_class": "energy",
-"icon": "mdi:solar-power",
-"name": "Total generate energy",
-"platform": "sensor",
-"state_class": "total_increasing",
-"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
-"suggested_display_precision": 1,
-"unique_id": "grobro_QMN000ABC1D2E3FG_Eac_total",
-"unit_of_measurement": "kWh",
-"value_template": "{{ value_json['Eac_total'] }}"
-},
-"grobro_QMN000ABC1D2E3FG_Epv1_today": {
-"device_class": "energy",
-"icon": "mdi:solar-power",
-"name": "PV1 energy today",
-"platform": "sensor",
-"state_class": "total_increasing",
-"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
-"suggested_display_precision": 1,
-"unique_id": "grobro_QMN000ABC1D2E3FG_Epv1_today",
-"unit_of_measurement": "kWh",
-"value_template": "{{ value_json['Epv1_today'] }}"
-},
-"grobro_QMN000ABC1D2E3FG_Epv1_total": {
-"device_class": "energy",
-"icon": "mdi:solar-power",
-"name": "PV1 energy total",
-"platform": "sensor",
-"state_class": "total_increasing",
-"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
-"suggested_display_precision": 1,
-"unique_id": "grobro_QMN000ABC1D2E3FG_Epv1_total",
-"unit_of_measurement": "kWh",
-"value_template": "{{ value_json['Epv1_total'] }}"
-},
-"grobro_QMN000ABC1D2E3FG_Epv2_today": {
-"device_class": "energy",
-"icon": "mdi:solar-power",
-"name": "PV2 energy today",
-"platform": "sensor",
-"state_class": "total_increasing",
-"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
-"suggested_display_precision": 1,
-"unique_id": "grobro_QMN000ABC1D2E3FG_Epv2_today",
-"unit_of_measurement": "kWh",
-"value_template": "{{ value_json['Epv2_today'] }}"
-},
-"grobro_QMN000ABC1D2E3FG_Epv2_total": {
-"device_class": "energy",
-"icon": "mdi:solar-power",
-"name": "PV2 energy total",
-"platform": "sensor",
-"state_class": "total_increasing",
-"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
-"suggested_display_precision": 1,
-"unique_id": "grobro_QMN000ABC1D2E3FG_Epv2_total",
-"unit_of_measurement": "kWh",
-"value_template": "{{ value_json['Epv2_total'] }}"
-},
-"grobro_QMN000ABC1D2E3FG_Epv_total": {
-"device_class": "energy",
-"icon": "mdi:solar-power",
-"name": "PV energy total",
-"platform": "sensor",
-"state_class": "total_increasing",
-"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
-"suggested_display_precision": 1,
-"unique_id": "grobro_QMN000ABC1D2E3FG_Epv_total",
-"unit_of_measurement": "kWh",
-"value_template": "{{ value_json['Epv_total'] }}"
-},
-"grobro_QMN000ABC1D2E3FG_Fac": {
-"device_class": "frequency",
-"icon": "mdi:sine-wave",
-"name": "Grid frequency",
-"platform": "sensor",
-"state_class": "measurement",
-"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
-"suggested_display_precision": 2,
-"unique_id": "grobro_QMN000ABC1D2E3FG_Fac",
-"unit_of_measurement": "Hz",
-"value_template": "{{ value_json['Fac'] }}"
-},
-"grobro_QMN000ABC1D2E3FG_IPF": {
-"device_class": null,
-"icon": "mdi:information-outline",
-"name": "Inverter output PF now",
-"platform": "sensor",
-"state_class": "measurement",
-"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
-"unique_id": "grobro_QMN000ABC1D2E3FG_IPF",
-"unit_of_measurement": null,
-"value_template": "{{ value_json['IPF'] }}"
-},
-"grobro_QMN000ABC1D2E3FG_Iac1": {
-"device_class": "current",
-"icon": "mdi:current-ac",
-"name": "Three or single phase grid output current",
-"platform": "sensor",
-"state_class": "measurement",
-"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
-"suggested_display_precision": 1,
-"unique_id": "grobro_QMN000ABC1D2E3FG_Iac1",
-"unit_of_measurement": "A",
-"value_template": "{{ value_json['Iac1'] }}"
-},
-"grobro_QMN000ABC1D2E3FG_Ipv1": {
-"device_class": "current",
-"icon": "mdi:current-ac",
-"name": "PV1 input current",
-"platform": "sensor",
-"state_class": "measurement",
-"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
-"suggested_display_precision": 1,
-"unique_id": "grobro_QMN000ABC1D2E3FG_Ipv1",
-"unit_of_measurement": "A",
-"value_template": "{{ value_json['Ipv1'] }}"
-},
-"grobro_QMN000ABC1D2E3FG_Ipv2": {
-"device_class": "current",
-"icon": "mdi:current-ac",
-"name": "PV2 input current",
-"platform": "sensor",
-"state_class": "measurement",
-"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
-"suggested_display_precision": 1,
-"unique_id": "grobro_QMN000ABC1D2E3FG_Ipv2",
-"unit_of_measurement": "A",
-"value_template": "{{ value_json['Ipv2'] }}"
-},
-"grobro_QMN000ABC1D2E3FG_PV_ISO_value": {
-"device_class": null,
-"icon": "mdi:omega",
-"name": "PV ISO value",
-"platform": "sensor",
-"state_class": "measurement",
-"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
-"suggested_display_precision": 0,
-"unique_id": "grobro_QMN000ABC1D2E3FG_PV_ISO_value",
-"unit_of_measurement": "kΩ",
-"value_template": "{{ value_json['PV_ISO_value'] }}"
-},
-"grobro_QMN000ABC1D2E3FG_P_Bus_Voltage": {
-"device_class": "voltage",
-"icon": "mdi:flash",
-"name": "P Bus inside Voltage",
-"platform": "sensor",
-"state_class": "measurement",
-"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
-"suggested_display_precision": 1,
-"unique_id": "grobro_QMN000ABC1D2E3FG_P_Bus_Voltage",
-"unit_of_measurement": "V",
-"value_template": "{{ value_json['P_Bus_Voltage'] }}"
-},
-"grobro_QMN000ABC1D2E3FG_Pac": {
-"device_class": "power",
-"icon": "mdi:flash",
-"name": "Output power",
-"platform": "sensor",
-"state_class": "measurement",
-"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
-"suggested_display_precision": 1,
-"unique_id": "grobro_QMN000ABC1D2E3FG_Pac",
-"unit_of_measurement": "W",
-"value_template": "{{ value_json['Pac'] }}"
-},
-"grobro_QMN000ABC1D2E3FG_Pac1": {
-"device_class": "power",
-"icon": "mdi:flash",
-"name": "Three or single phase grid output power",
-"platform": "sensor",
-"state_class": "measurement",
-"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
-"suggested_display_precision": 1,
-"unique_id": "grobro_QMN000ABC1D2E3FG_Pac1",
-"unit_of_measurement": "W",
-"value_template": "{{ value_json['Pac1'] }}"
-},
-"grobro_QMN000ABC1D2E3FG_Ppv": {
-"device_class": "power",
-"icon": "mdi:flash",
-"name": "PV total power",
-"platform": "sensor",
-"state_class": "measurement",
-"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
-"suggested_display_precision": 1,
-"unique_id": "grobro_QMN000ABC1D2E3FG_Ppv",
-"unit_of_measurement": "W",
-"value_template": "{{ value_json['Ppv'] }}"
-},
-"grobro_QMN000ABC1D2E3FG_Ppv1": {
-"device_class": "power",
-"icon": "mdi:flash",
-"name": "PV1 power",
-"platform": "sensor",
-"state_class": "measurement",
-"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
-"suggested_display_precision": 1,
-"unique_id": "grobro_QMN000ABC1D2E3FG_Ppv1",
-"unit_of_measurement": "W",
-"value_template": "{{ value_json['Ppv1'] }}"
-},
-"grobro_QMN000ABC1D2E3FG_Ppv2": {
-"device_class": "power",
-"icon": "mdi:flash",
-"name": "PV2 power",
-"platform": "sensor",
-"state_class": "measurement",
-"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
-"suggested_display_precision": 1,
-"unique_id": "grobro_QMN000ABC1D2E3FG_Ppv2",
-"unit_of_measurement": "W",
-"value_template": "{{ value_json['Ppv2'] }}"
-},
-"grobro_QMN000ABC1D2E3FG_RealOPPercent": {
-"device_class": null,
-"icon": "mdi:percent",
-"name": "Real Output power",
-"platform": "sensor",
-"state_class": "measurement",
-"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
-"suggested_display_precision": 0,
-"unique_id": "grobro_QMN000ABC1D2E3FG_RealOPPercent",
-"unit_of_measurement": "%",
-"value_template": "{{ value_json['RealOPPercent'] }}"
-},
-"grobro_QMN000ABC1D2E3FG_Status_Summary": {
-"icon": "mdi:information-outline",
-"name": "Status",
-"platform": "sensor",
-"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
-"unique_id": "grobro_QMN000ABC1D2E3FG_Status_Summary",
-"value_template": "{{ value_json['Status_Summary'] | default('unknown') }}"
-},
-"grobro_QMN000ABC1D2E3FG_Temp1": {
-"device_class": "temperature",
-"icon": "mdi:thermometer",
-"name": "Inverter temperature",
-"platform": "sensor",
-"state_class": "measurement",
-"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
-"suggested_display_precision": 1,
-"unique_id": "grobro_QMN000ABC1D2E3FG_Temp1",
-"unit_of_measurement": "°C",
-"value_template": "{{ value_json['Temp1'] }}"
-},
-"grobro_QMN000ABC1D2E3FG_Temp2": {
-"device_class": "temperature",
-"icon": "mdi:thermometer",
-"name": "The inside IPM in inverter temperature",
-"platform": "sensor",
-"state_class": "measurement",
-"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
-"suggested_display_precision": 1,
-"unique_id": "grobro_QMN000ABC1D2E3FG_Temp2",
-"unit_of_measurement": "°C",
-"value_template": "{{ value_json['Temp2'] }}"
-},
-"grobro_QMN000ABC1D2E3FG_Temp3": {
-"device_class": "temperature",
-"icon": "mdi:thermometer",
-"name": "Boost temperature",
-"platform": "sensor",
-"state_class": "measurement",
-"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
-"suggested_display_precision": 1,
-"unique_id": "grobro_QMN000ABC1D2E3FG_Temp3",
-"unit_of_measurement": "°C",
-"value_template": "{{ value_json['Temp3'] }}"
-},
-"grobro_QMN000ABC1D2E3FG_Temp4": {
-"device_class": "temperature",
-"icon": "mdi:thermometer",
-"name": "Reserved",
-"platform": "sensor",
-"state_class": "measurement",
-"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
-"suggested_display_precision": 1,
-"unique_id": "grobro_QMN000ABC1D2E3FG_Temp4",
-"unit_of_measurement": "°C",
-"value_template": "{{ value_json['Temp4'] }}"
-},
-"grobro_QMN000ABC1D2E3FG_Vac1": {
-"device_class": "voltage",
-"icon": "mdi:flash",
-"name": "Three or single phase grid voltage",
-"platform": "sensor",
-"state_class": "measurement",
-"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
-"suggested_display_precision": 1,
-"unique_id": "grobro_QMN000ABC1D2E3FG_Vac1",
-"unit_of_measurement": "V",
-"value_template": "{{ value_json['Vac1'] }}"
-},
-"grobro_QMN000ABC1D2E3FG_Vac_RS": {
-"device_class": "voltage",
-"icon": "mdi:flash",
-"name": "Three phase grid voltage",
-"platform": "sensor",
-"state_class": "measurement",
-"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
-"suggested_display_precision": 1,
-"unique_id": "grobro_QMN000ABC1D2E3FG_Vac_RS",
-"unit_of_measurement": "V",
-"value_template": "{{ value_json['Vac_RS'] }}"
-},
-"grobro_QMN000ABC1D2E3FG_Vpv1": {
-"device_class": "voltage",
-"icon": "mdi:flash",
-"name": "PV1 voltage",
-"platform": "sensor",
-"state_class": "measurement",
-"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
-"suggested_display_precision": 1,
-"unique_id": "grobro_QMN000ABC1D2E3FG_Vpv1",
-"unit_of_measurement": "V",
-"value_template": "{{ value_json['Vpv1'] }}"
-},
-"grobro_QMN000ABC1D2E3FG_Vpv2": {
-"device_class": "voltage",
-"icon": "mdi:flash",
-"name": "PV2 voltage",
-"platform": "sensor",
-"state_class": "measurement",
-"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
-"suggested_display_precision": 1,
-"unique_id": "grobro_QMN000ABC1D2E3FG_Vpv2",
-"unit_of_measurement": "V",
-"value_template": "{{ value_json['Vpv2'] }}"
-},
-"grobro_QMN000ABC1D2E3FG_cmd_data_interval": {
-"command_topic": "homeassistant/config/grobro/QMN000ABC1D2E3FG/4/set",
-"entity_category": "config",
-"max": 60,
-"min": 0,
-"name": "Update Interval",
-"platform": "number",
-"publish": true,
-"state_topic": "homeassistant/config/grobro/QMN000ABC1D2E3FG/4/get",
-"step": 1,
-"type": "number",
-"unique_id": "grobro_QMN000ABC1D2E3FG_cmd_data_interval",
-"unit_of_measurement": "min"
-},
-"grobro_QMN000ABC1D2E3FG_cmd_inverter_power": {
-"command_topic": "homeassistant/switch/grobro/QMN000ABC1D2E3FG/inverter_power/set",
-"icon": "mdi:power",
-"name": "Inverter Power",
-"platform": "switch",
-"publish": true,
-"state_topic": "homeassistant/switch/grobro/QMN000ABC1D2E3FG/inverter_power/get",
-"type": "switch",
-"unique_id": "grobro_QMN000ABC1D2E3FG_cmd_inverter_power"
-},
-"grobro_QMN000ABC1D2E3FG_cmd_mqtt_broker": {
-"command_topic": "homeassistant/config/grobro/QMN000ABC1D2E3FG/19/set",
-"entity_category": "config",
-"icon": "mdi:server-network",
-"name": "MQTT Broker",
-"platform": "text",
-"publish": true,
-"state_topic": "homeassistant/config/grobro/QMN000ABC1D2E3FG/19/get",
-"type": "text",
-"unique_id": "grobro_QMN000ABC1D2E3FG_cmd_mqtt_broker"
-},
-"grobro_QMN000ABC1D2E3FG_cmd_mqtt_ip": {
-"command_topic": "homeassistant/config/grobro/QMN000ABC1D2E3FG/17/set",
-"entity_category": "config",
-"icon": "mdi:ip-network",
-"name": "MQTT IP",
-"platform": "text",
-"publish": true,
-"state_topic": "homeassistant/config/grobro/QMN000ABC1D2E3FG/17/get",
-"type": "text",
-"unique_id": "grobro_QMN000ABC1D2E3FG_cmd_mqtt_ip"
-},
-"grobro_QMN000ABC1D2E3FG_cmd_mqtt_port": {
-"command_topic": "homeassistant/config/grobro/QMN000ABC1D2E3FG/18/set",
-"entity_category": "config",
-"max": 65535,
-"min": 1,
-"name": "MQTT Port",
-"platform": "number",
-"publish": true,
-"state_topic": "homeassistant/config/grobro/QMN000ABC1D2E3FG/18/get",
-"type": "number",
-"unique_id": "grobro_QMN000ABC1D2E3FG_cmd_mqtt_port"
-},
-"grobro_QMN000ABC1D2E3FG_cmd_output_power_limit": {
-"command_topic": "homeassistant/number/grobro/QMN000ABC1D2E3FG/output_power_limit/set",
-"max": 100,
-"min": 0,
-"name": "Output Power Limit",
-"platform": "number",
-"publish": true,
-"state_topic": "homeassistant/number/grobro/QMN000ABC1D2E3FG/output_power_limit/get",
-"step": 1,
-"type": "number",
-"unique_id": "grobro_QMN000ABC1D2E3FG_cmd_output_power_limit",
-"unit_of_measurement": "%"
-},
-"grobro_QMN000ABC1D2E3FG_cmd_read_all": {
-"command_topic": "homeassistant/button/grobro/QMN000ABC1D2E3FG/read_all/read",
-"name": "Read All Values",
-"platform": "button",
-"unique_id": "grobro_QMN000ABC1D2E3FG_cmd_read_all"
-},
-"grobro_QMN000ABC1D2E3FG_cmd_system_time": {
-"command_topic": "homeassistant/config/grobro/QMN000ABC1D2E3FG/31/set",
-"entity_category": "config",
-"icon": "mdi:clock-outline",
-"name": "System Time",
-"platform": "text",
-"publish": true,
-"state_topic": "homeassistant/config/grobro/QMN000ABC1D2E3FG/31/get",
-"type": "text",
-"unique_id": "grobro_QMN000ABC1D2E3FG_cmd_system_time"
-},
-"grobro_QMN000ABC1D2E3FG_cmd_wifi_signal_strength": {
-"command_topic": "homeassistant/config/grobro/QMN000ABC1D2E3FG/76/set",
-"device_class": "signal_strength",
-"entity_category": "diagnostic",
-"icon": "mdi:wifi",
-"name": "Wi-Fi Signal Strength",
-"platform": "sensor",
-"publish": true,
-"state_class": "measurement",
-"state_topic": "homeassistant/config/grobro/QMN000ABC1D2E3FG/76/get",
-"type": "sensor",
-"unique_id": "grobro_QMN000ABC1D2E3FG_cmd_wifi_signal_strength",
-"unit_of_measurement": "dBm"
-},
-"grobro_QMN000ABC1D2E3FG_restart_datalogger": {
-"command_topic": "homeassistant/config/grobro/QMN000ABC1D2E3FG/32/set",
-"icon": "mdi:restart",
-"name": "Restart Datalogger",
-"payload_press": "1",
-"platform": "button",
-"unique_id": "grobro_QMN000ABC1D2E3FG_restart_datalogger"
-},
-"grobro_QMN000ABC1D2E3FG_serial": {
-"entity_category": "diagnostic",
-"icon": "mdi:identifier",
-"name": "Device SN",
-"platform": "sensor",
-"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/serial",
-"unique_id": "grobro_QMN000ABC1D2E3FG_serial"
-},
-"grobro_QMN000ABC1D2E3FG_sync_time": {
-"command_topic": "homeassistant/config/grobro/QMN000ABC1D2E3FG/31/set",
-"icon": "mdi:clock-outline",
-"name": "Sync Time",
-"platform": "button",
-"unique_id": "grobro_QMN000ABC1D2E3FG_sync_time"
-},
-"grobro_QMN000ABC1D2E3FG_type": {
-"entity_category": "diagnostic",
-"icon": "mdi:chip",
-"name": "Device Type",
-"platform": "sensor",
-"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/type",
-"unique_id": "grobro_QMN000ABC1D2E3FG_type"
-}
-},
-"dev": {
-"connections": [
-[
-"mac",
-"aa:bb:cc:dd:ee:ff"
-]
-],
-"identifiers": [
-"QMN000ABC1D2E3FG"
-],
-"manufacturer": "Growatt",
-"model": "NEO-series",
-"name": "Growatt QMN000ABC1D2E3FG",
-"serial_number": "QMN000ABC1D2E3FG",
-"via_device": "grobro_bridge"
-},
-"o": {
-"name": "grobro",
-"sw": "0.0.0-test",
-"url": "https://github.com/robertzaage/GroBro"
-}
-},
 "@41bca66527c9": {
 "AFCI_Status": "Waiting",
 "BDC1_Flag": null,
@@ -4400,6 +3878,531 @@ true
 "WarnCode": 0.0,
 "Warning_code": 0.0,
 "inv_start_delay_time": "A"
+},
+"@a0529e833219": {
+"avty": [
+{
+"t": "homeassistant/grobro/QMN000ABC1D2E3FG/availability"
+},
+{
+"t": "homeassistant/grobro/bridge/availability"
+}
+],
+"avty_mode": "all",
+"cmps": {
+"grobro_QMN000ABC1D2E3FG_AFCI_Status": {
+"device_class": null,
+"entity_category": "diagnostic",
+"icon": "mdi:flash-alert",
+"name": "AFCI status",
+"platform": "sensor",
+"state_class": null,
+"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
+"unique_id": "grobro_QMN000ABC1D2E3FG_AFCI_Status",
+"unit_of_measurement": null,
+"value_template": "{{ value_json['AFCI_Status'] }}"
+},
+"grobro_QMN000ABC1D2E3FG_Eac_today": {
+"device_class": "energy",
+"icon": "mdi:solar-power",
+"name": "Today generate energy",
+"platform": "sensor",
+"state_class": "total_increasing",
+"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
+"suggested_display_precision": 1,
+"unique_id": "grobro_QMN000ABC1D2E3FG_Eac_today",
+"unit_of_measurement": "kWh",
+"value_template": "{{ value_json['Eac_today'] }}"
+},
+"grobro_QMN000ABC1D2E3FG_Eac_total": {
+"device_class": "energy",
+"icon": "mdi:solar-power",
+"name": "Total generate energy",
+"platform": "sensor",
+"state_class": "total_increasing",
+"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
+"suggested_display_precision": 1,
+"unique_id": "grobro_QMN000ABC1D2E3FG_Eac_total",
+"unit_of_measurement": "kWh",
+"value_template": "{{ value_json['Eac_total'] }}"
+},
+"grobro_QMN000ABC1D2E3FG_Epv1_today": {
+"device_class": "energy",
+"icon": "mdi:solar-power",
+"name": "PV1 energy today",
+"platform": "sensor",
+"state_class": "total_increasing",
+"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
+"suggested_display_precision": 1,
+"unique_id": "grobro_QMN000ABC1D2E3FG_Epv1_today",
+"unit_of_measurement": "kWh",
+"value_template": "{{ value_json['Epv1_today'] }}"
+},
+"grobro_QMN000ABC1D2E3FG_Epv1_total": {
+"device_class": "energy",
+"icon": "mdi:solar-power",
+"name": "PV1 energy total",
+"platform": "sensor",
+"state_class": "total_increasing",
+"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
+"suggested_display_precision": 1,
+"unique_id": "grobro_QMN000ABC1D2E3FG_Epv1_total",
+"unit_of_measurement": "kWh",
+"value_template": "{{ value_json['Epv1_total'] }}"
+},
+"grobro_QMN000ABC1D2E3FG_Epv2_today": {
+"device_class": "energy",
+"icon": "mdi:solar-power",
+"name": "PV2 energy today",
+"platform": "sensor",
+"state_class": "total_increasing",
+"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
+"suggested_display_precision": 1,
+"unique_id": "grobro_QMN000ABC1D2E3FG_Epv2_today",
+"unit_of_measurement": "kWh",
+"value_template": "{{ value_json['Epv2_today'] }}"
+},
+"grobro_QMN000ABC1D2E3FG_Epv2_total": {
+"device_class": "energy",
+"icon": "mdi:solar-power",
+"name": "PV2 energy total",
+"platform": "sensor",
+"state_class": "total_increasing",
+"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
+"suggested_display_precision": 1,
+"unique_id": "grobro_QMN000ABC1D2E3FG_Epv2_total",
+"unit_of_measurement": "kWh",
+"value_template": "{{ value_json['Epv2_total'] }}"
+},
+"grobro_QMN000ABC1D2E3FG_Epv_total": {
+"device_class": "energy",
+"icon": "mdi:solar-power",
+"name": "PV energy total",
+"platform": "sensor",
+"state_class": "total_increasing",
+"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
+"suggested_display_precision": 1,
+"unique_id": "grobro_QMN000ABC1D2E3FG_Epv_total",
+"unit_of_measurement": "kWh",
+"value_template": "{{ value_json['Epv_total'] }}"
+},
+"grobro_QMN000ABC1D2E3FG_Fac": {
+"device_class": "frequency",
+"icon": "mdi:sine-wave",
+"name": "Grid frequency",
+"platform": "sensor",
+"state_class": "measurement",
+"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
+"suggested_display_precision": 2,
+"unique_id": "grobro_QMN000ABC1D2E3FG_Fac",
+"unit_of_measurement": "Hz",
+"value_template": "{{ value_json['Fac'] }}"
+},
+"grobro_QMN000ABC1D2E3FG_IPF": {
+"device_class": null,
+"icon": "mdi:information-outline",
+"name": "Power factor",
+"platform": "sensor",
+"state_class": "measurement",
+"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
+"unique_id": "grobro_QMN000ABC1D2E3FG_IPF",
+"unit_of_measurement": null,
+"value_template": "{{ value_json['IPF'] }}"
+},
+"grobro_QMN000ABC1D2E3FG_Iac1": {
+"device_class": "current",
+"icon": "mdi:current-ac",
+"name": "Grid current",
+"platform": "sensor",
+"state_class": "measurement",
+"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
+"suggested_display_precision": 1,
+"unique_id": "grobro_QMN000ABC1D2E3FG_Iac1",
+"unit_of_measurement": "A",
+"value_template": "{{ value_json['Iac1'] }}"
+},
+"grobro_QMN000ABC1D2E3FG_Ipv1": {
+"device_class": "current",
+"icon": "mdi:current-ac",
+"name": "PV1 input current",
+"platform": "sensor",
+"state_class": "measurement",
+"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
+"suggested_display_precision": 1,
+"unique_id": "grobro_QMN000ABC1D2E3FG_Ipv1",
+"unit_of_measurement": "A",
+"value_template": "{{ value_json['Ipv1'] }}"
+},
+"grobro_QMN000ABC1D2E3FG_Ipv2": {
+"device_class": "current",
+"icon": "mdi:current-ac",
+"name": "PV2 input current",
+"platform": "sensor",
+"state_class": "measurement",
+"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
+"suggested_display_precision": 1,
+"unique_id": "grobro_QMN000ABC1D2E3FG_Ipv2",
+"unit_of_measurement": "A",
+"value_template": "{{ value_json['Ipv2'] }}"
+},
+"grobro_QMN000ABC1D2E3FG_PV_ISO_value": {
+"device_class": null,
+"icon": "mdi:omega",
+"name": "PV ISO value",
+"platform": "sensor",
+"state_class": "measurement",
+"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
+"suggested_display_precision": 0,
+"unique_id": "grobro_QMN000ABC1D2E3FG_PV_ISO_value",
+"unit_of_measurement": "kΩ",
+"value_template": "{{ value_json['PV_ISO_value'] }}"
+},
+"grobro_QMN000ABC1D2E3FG_P_Bus_Voltage": {
+"device_class": "voltage",
+"enabled_by_default": false,
+"icon": "mdi:flash",
+"name": "P bus voltage",
+"platform": "sensor",
+"state_class": "measurement",
+"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
+"suggested_display_precision": 1,
+"unique_id": "grobro_QMN000ABC1D2E3FG_P_Bus_Voltage",
+"unit_of_measurement": "V",
+"value_template": "{{ value_json['P_Bus_Voltage'] }}"
+},
+"grobro_QMN000ABC1D2E3FG_Pac": {
+"device_class": "power",
+"icon": "mdi:flash",
+"name": "Output power",
+"platform": "sensor",
+"state_class": "measurement",
+"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
+"suggested_display_precision": 1,
+"unique_id": "grobro_QMN000ABC1D2E3FG_Pac",
+"unit_of_measurement": "W",
+"value_template": "{{ value_json['Pac'] }}"
+},
+"grobro_QMN000ABC1D2E3FG_Pac1": {
+"device_class": "power",
+"icon": "mdi:flash",
+"name": "Grid power",
+"platform": "sensor",
+"state_class": "measurement",
+"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
+"suggested_display_precision": 1,
+"unique_id": "grobro_QMN000ABC1D2E3FG_Pac1",
+"unit_of_measurement": "W",
+"value_template": "{{ value_json['Pac1'] }}"
+},
+"grobro_QMN000ABC1D2E3FG_Ppv": {
+"device_class": "power",
+"icon": "mdi:flash",
+"name": "PV total power",
+"platform": "sensor",
+"state_class": "measurement",
+"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
+"suggested_display_precision": 1,
+"unique_id": "grobro_QMN000ABC1D2E3FG_Ppv",
+"unit_of_measurement": "W",
+"value_template": "{{ value_json['Ppv'] }}"
+},
+"grobro_QMN000ABC1D2E3FG_Ppv1": {
+"device_class": "power",
+"icon": "mdi:flash",
+"name": "PV1 power",
+"platform": "sensor",
+"state_class": "measurement",
+"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
+"suggested_display_precision": 1,
+"unique_id": "grobro_QMN000ABC1D2E3FG_Ppv1",
+"unit_of_measurement": "W",
+"value_template": "{{ value_json['Ppv1'] }}"
+},
+"grobro_QMN000ABC1D2E3FG_Ppv2": {
+"device_class": "power",
+"icon": "mdi:flash",
+"name": "PV2 power",
+"platform": "sensor",
+"state_class": "measurement",
+"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
+"suggested_display_precision": 1,
+"unique_id": "grobro_QMN000ABC1D2E3FG_Ppv2",
+"unit_of_measurement": "W",
+"value_template": "{{ value_json['Ppv2'] }}"
+},
+"grobro_QMN000ABC1D2E3FG_RealOPPercent": {
+"device_class": null,
+"icon": "mdi:percent",
+"name": "Real output power",
+"platform": "sensor",
+"state_class": "measurement",
+"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
+"suggested_display_precision": 0,
+"unique_id": "grobro_QMN000ABC1D2E3FG_RealOPPercent",
+"unit_of_measurement": "%",
+"value_template": "{{ value_json['RealOPPercent'] }}"
+},
+"grobro_QMN000ABC1D2E3FG_Status_Summary": {
+"icon": "mdi:information-outline",
+"name": "Status",
+"platform": "sensor",
+"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
+"unique_id": "grobro_QMN000ABC1D2E3FG_Status_Summary",
+"value_template": "{{ value_json['Status_Summary'] | default('unknown') }}"
+},
+"grobro_QMN000ABC1D2E3FG_Temp1": {
+"device_class": "temperature",
+"icon": "mdi:thermometer",
+"name": "Inverter temperature",
+"platform": "sensor",
+"state_class": "measurement",
+"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
+"suggested_display_precision": 1,
+"unique_id": "grobro_QMN000ABC1D2E3FG_Temp1",
+"unit_of_measurement": "°C",
+"value_template": "{{ value_json['Temp1'] }}"
+},
+"grobro_QMN000ABC1D2E3FG_Temp2": {
+"device_class": "temperature",
+"icon": "mdi:thermometer",
+"name": "IPM temperature",
+"platform": "sensor",
+"state_class": "measurement",
+"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
+"suggested_display_precision": 1,
+"unique_id": "grobro_QMN000ABC1D2E3FG_Temp2",
+"unit_of_measurement": "°C",
+"value_template": "{{ value_json['Temp2'] }}"
+},
+"grobro_QMN000ABC1D2E3FG_Temp3": {
+"device_class": "temperature",
+"icon": "mdi:thermometer",
+"name": "Boost temperature",
+"platform": "sensor",
+"state_class": "measurement",
+"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
+"suggested_display_precision": 1,
+"unique_id": "grobro_QMN000ABC1D2E3FG_Temp3",
+"unit_of_measurement": "°C",
+"value_template": "{{ value_json['Temp3'] }}"
+},
+"grobro_QMN000ABC1D2E3FG_Temp4": {
+"device_class": "temperature",
+"enabled_by_default": false,
+"icon": "mdi:thermometer",
+"name": "Temperature 4",
+"platform": "sensor",
+"state_class": "measurement",
+"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
+"suggested_display_precision": 1,
+"unique_id": "grobro_QMN000ABC1D2E3FG_Temp4",
+"unit_of_measurement": "°C",
+"value_template": "{{ value_json['Temp4'] }}"
+},
+"grobro_QMN000ABC1D2E3FG_Vac1": {
+"device_class": "voltage",
+"icon": "mdi:flash",
+"name": "Grid voltage",
+"platform": "sensor",
+"state_class": "measurement",
+"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
+"suggested_display_precision": 1,
+"unique_id": "grobro_QMN000ABC1D2E3FG_Vac1",
+"unit_of_measurement": "V",
+"value_template": "{{ value_json['Vac1'] }}"
+},
+"grobro_QMN000ABC1D2E3FG_Vac_RS": {
+"device_class": "voltage",
+"enabled_by_default": false,
+"icon": "mdi:flash",
+"name": "Grid voltage L1-L2",
+"platform": "sensor",
+"state_class": "measurement",
+"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
+"suggested_display_precision": 1,
+"unique_id": "grobro_QMN000ABC1D2E3FG_Vac_RS",
+"unit_of_measurement": "V",
+"value_template": "{{ value_json['Vac_RS'] }}"
+},
+"grobro_QMN000ABC1D2E3FG_Vpv1": {
+"device_class": "voltage",
+"icon": "mdi:flash",
+"name": "PV1 voltage",
+"platform": "sensor",
+"state_class": "measurement",
+"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
+"suggested_display_precision": 1,
+"unique_id": "grobro_QMN000ABC1D2E3FG_Vpv1",
+"unit_of_measurement": "V",
+"value_template": "{{ value_json['Vpv1'] }}"
+},
+"grobro_QMN000ABC1D2E3FG_Vpv2": {
+"device_class": "voltage",
+"icon": "mdi:flash",
+"name": "PV2 voltage",
+"platform": "sensor",
+"state_class": "measurement",
+"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
+"suggested_display_precision": 1,
+"unique_id": "grobro_QMN000ABC1D2E3FG_Vpv2",
+"unit_of_measurement": "V",
+"value_template": "{{ value_json['Vpv2'] }}"
+},
+"grobro_QMN000ABC1D2E3FG_cmd_data_interval": {
+"command_topic": "homeassistant/config/grobro/QMN000ABC1D2E3FG/4/set",
+"entity_category": "config",
+"max": 60,
+"min": 0,
+"name": "Update Interval",
+"platform": "number",
+"publish": true,
+"state_topic": "homeassistant/config/grobro/QMN000ABC1D2E3FG/4/get",
+"step": 1,
+"type": "number",
+"unique_id": "grobro_QMN000ABC1D2E3FG_cmd_data_interval",
+"unit_of_measurement": "min"
+},
+"grobro_QMN000ABC1D2E3FG_cmd_inverter_power": {
+"command_topic": "homeassistant/switch/grobro/QMN000ABC1D2E3FG/inverter_power/set",
+"icon": "mdi:power",
+"name": "Inverter Power",
+"platform": "switch",
+"publish": true,
+"state_topic": "homeassistant/switch/grobro/QMN000ABC1D2E3FG/inverter_power/get",
+"type": "switch",
+"unique_id": "grobro_QMN000ABC1D2E3FG_cmd_inverter_power"
+},
+"grobro_QMN000ABC1D2E3FG_cmd_mqtt_broker": {
+"command_topic": "homeassistant/config/grobro/QMN000ABC1D2E3FG/19/set",
+"entity_category": "config",
+"icon": "mdi:server-network",
+"name": "MQTT Broker",
+"platform": "text",
+"publish": true,
+"state_topic": "homeassistant/config/grobro/QMN000ABC1D2E3FG/19/get",
+"type": "text",
+"unique_id": "grobro_QMN000ABC1D2E3FG_cmd_mqtt_broker"
+},
+"grobro_QMN000ABC1D2E3FG_cmd_mqtt_ip": {
+"command_topic": "homeassistant/config/grobro/QMN000ABC1D2E3FG/17/set",
+"entity_category": "config",
+"icon": "mdi:ip-network",
+"name": "MQTT IP",
+"platform": "text",
+"publish": true,
+"state_topic": "homeassistant/config/grobro/QMN000ABC1D2E3FG/17/get",
+"type": "text",
+"unique_id": "grobro_QMN000ABC1D2E3FG_cmd_mqtt_ip"
+},
+"grobro_QMN000ABC1D2E3FG_cmd_mqtt_port": {
+"command_topic": "homeassistant/config/grobro/QMN000ABC1D2E3FG/18/set",
+"entity_category": "config",
+"max": 65535,
+"min": 1,
+"name": "MQTT Port",
+"platform": "number",
+"publish": true,
+"state_topic": "homeassistant/config/grobro/QMN000ABC1D2E3FG/18/get",
+"type": "number",
+"unique_id": "grobro_QMN000ABC1D2E3FG_cmd_mqtt_port"
+},
+"grobro_QMN000ABC1D2E3FG_cmd_output_power_limit": {
+"command_topic": "homeassistant/number/grobro/QMN000ABC1D2E3FG/output_power_limit/set",
+"max": 100,
+"min": 0,
+"name": "Output Power Limit",
+"platform": "number",
+"publish": true,
+"state_topic": "homeassistant/number/grobro/QMN000ABC1D2E3FG/output_power_limit/get",
+"step": 1,
+"type": "number",
+"unique_id": "grobro_QMN000ABC1D2E3FG_cmd_output_power_limit",
+"unit_of_measurement": "%"
+},
+"grobro_QMN000ABC1D2E3FG_cmd_read_all": {
+"command_topic": "homeassistant/button/grobro/QMN000ABC1D2E3FG/read_all/read",
+"name": "Read All Values",
+"platform": "button",
+"unique_id": "grobro_QMN000ABC1D2E3FG_cmd_read_all"
+},
+"grobro_QMN000ABC1D2E3FG_cmd_system_time": {
+"command_topic": "homeassistant/config/grobro/QMN000ABC1D2E3FG/31/set",
+"entity_category": "config",
+"icon": "mdi:clock-outline",
+"name": "System Time",
+"platform": "text",
+"publish": true,
+"state_topic": "homeassistant/config/grobro/QMN000ABC1D2E3FG/31/get",
+"type": "text",
+"unique_id": "grobro_QMN000ABC1D2E3FG_cmd_system_time"
+},
+"grobro_QMN000ABC1D2E3FG_cmd_wifi_signal_strength": {
+"command_topic": "homeassistant/config/grobro/QMN000ABC1D2E3FG/76/set",
+"device_class": "signal_strength",
+"entity_category": "diagnostic",
+"icon": "mdi:wifi",
+"name": "Wi-Fi Signal Strength",
+"platform": "sensor",
+"publish": true,
+"state_class": "measurement",
+"state_topic": "homeassistant/config/grobro/QMN000ABC1D2E3FG/76/get",
+"type": "sensor",
+"unique_id": "grobro_QMN000ABC1D2E3FG_cmd_wifi_signal_strength",
+"unit_of_measurement": "dBm"
+},
+"grobro_QMN000ABC1D2E3FG_restart_datalogger": {
+"command_topic": "homeassistant/config/grobro/QMN000ABC1D2E3FG/32/set",
+"icon": "mdi:restart",
+"name": "Restart Datalogger",
+"payload_press": "1",
+"platform": "button",
+"unique_id": "grobro_QMN000ABC1D2E3FG_restart_datalogger"
+},
+"grobro_QMN000ABC1D2E3FG_serial": {
+"entity_category": "diagnostic",
+"icon": "mdi:identifier",
+"name": "Device SN",
+"platform": "sensor",
+"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/serial",
+"unique_id": "grobro_QMN000ABC1D2E3FG_serial"
+},
+"grobro_QMN000ABC1D2E3FG_sync_time": {
+"command_topic": "homeassistant/config/grobro/QMN000ABC1D2E3FG/31/set",
+"icon": "mdi:clock-outline",
+"name": "Sync Time",
+"platform": "button",
+"unique_id": "grobro_QMN000ABC1D2E3FG_sync_time"
+},
+"grobro_QMN000ABC1D2E3FG_type": {
+"entity_category": "diagnostic",
+"icon": "mdi:chip",
+"name": "Device Type",
+"platform": "sensor",
+"state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/type",
+"unique_id": "grobro_QMN000ABC1D2E3FG_type"
+}
+},
+"dev": {
+"connections": [
+[
+"mac",
+"aa:bb:cc:dd:ee:ff"
+]
+],
+"identifiers": [
+"QMN000ABC1D2E3FG"
+],
+"manufacturer": "Growatt",
+"model": "NEO-series",
+"name": "Growatt QMN000ABC1D2E3FG",
+"serial_number": "QMN000ABC1D2E3FG",
+"via_device": "grobro_bridge"
+},
+"o": {
+"name": "grobro",
+"sw": "0.0.0-test",
+"url": "https://github.com/robertzaage/GroBro"
+}
 },
 "@dd6473d0cd19": {
 "AFCI_Status": "Waiting",

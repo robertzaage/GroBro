@@ -1398,7 +1398,7 @@
         }
       },
       "homeassistant": {
-        "name": "Inverter fault code",
+        "name": "Fault code",
         "publish": true,
         "icon": "mdi:alert-circle",
         "entity_category": "diagnostic"

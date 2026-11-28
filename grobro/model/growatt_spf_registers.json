@@ -472,7 +472,7 @@
         }
       },
       "homeassistant": {
-        "name": "PV1 current ",
+        "name": "PV1 current",
         "publish": true,
         "state_class": "measurement",
         "device_class": "current",
@@ -549,7 +549,8 @@
         "state_class": "measurement",
         "device_class": "apparent_power",
         "unit_of_measurement": "VA",
-        "icon": "mdi:flash"
+        "icon": "mdi:flash",
+        "enabled_by_default": false
       }
     },
     "AC_Charge_Power": {
@@ -597,7 +598,8 @@
         "state_class": "measurement",
         "device_class": "apparent_power",
         "unit_of_measurement": "VA",
-        "icon": "mdi:flash"
+        "icon": "mdi:flash",
+        "enabled_by_default": false
       }
     },
     "Battery_Voltage": {
@@ -666,7 +668,8 @@
         "state_class": "measurement",
         "device_class": "voltage",
         "unit_of_measurement": "V",
-        "icon": "mdi:sine-wave"
+        "icon": "mdi:sine-wave",
+        "enabled_by_default": false
       }
     },
     "AC_In_Voltage": {
@@ -925,7 +928,7 @@
         }
       },
       "homeassistant": {
-        "name": "Output current ",
+        "name": "Output current",
         "publish": true,
         "state_class": "measurement",
         "device_class": "current",
@@ -949,7 +952,7 @@
         }
       },
       "homeassistant": {
-        "name": "Inverter current ",
+        "name": "Inverter current",
         "publish": true,
         "state_class": "measurement",
         "device_class": "current",
@@ -1002,7 +1005,8 @@
         "state_class": "measurement",
         "device_class": "apparent_power",
         "unit_of_measurement": "VA",
-        "icon": "mdi:flash"
+        "icon": "mdi:flash",
+        "enabled_by_default": false
       }
     },
     "Device_Type_Code": {
@@ -1020,7 +1024,8 @@
         "name": "Device type code",
         "publish": true,
         "icon": "mdi:chip",
-        "entity_category": "diagnostic"
+        "entity_category": "diagnostic",
+        "enabled_by_default": false
       }
     },
     "Export_Today": {
@@ -1380,7 +1385,8 @@
         "state_class": "measurement",
         "device_class": "apparent_power",
         "unit_of_measurement": "VA",
-        "icon": "mdi:flash"
+        "icon": "mdi:flash",
+        "enabled_by_default": false
       }
     },
     "Battery_Discharge_Watts": {
@@ -1428,7 +1434,8 @@
         "state_class": "measurement",
         "device_class": "apparent_power",
         "unit_of_measurement": "VA",
-        "icon": "mdi:flash"
+        "icon": "mdi:flash",
+        "enabled_by_default": false
       }
     },
     "Battery_Power": {

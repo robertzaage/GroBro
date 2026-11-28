@@ -223,6 +223,8 @@ class DiscoveryMixin:
                 cmps[unique_id]["suggested_display_precision"] = precision
             if state.homeassistant.entity_category:
                 cmps[unique_id]["entity_category"] = state.homeassistant.entity_category
+            if not state.homeassistant.enabled_by_default:
+                cmps[unique_id]["enabled_by_default"] = False
 
         # Combined status text (status, derating reason and fault code)
         if _has_status_summary(known_registers):

@@ -2108,7 +2108,7 @@ true
 ],
 [
 "homeassistant/device/ZGQ000SNAP00001/config",
-"@3879f7ca887e",
+"@884f99d31073",
 true
 ],
 [
@@ -4853,7 +4853,7 @@ true
 ],
 [
 "homeassistant/device/ZGQ000SNAP00001/config",
-"@3879f7ca887e",
+"@884f99d31073",
 true
 ],
 [
@@ -4873,7 +4873,7 @@ false
 ]
 ],
 "payloads": {
-"@3879f7ca887e": {
+"@884f99d31073": {
 "avty": [
 {
 "t": "homeassistant/grobro/ZGQ000SNAP00001/availability"
@@ -5231,7 +5231,7 @@ false
 "grobro_ZGQ000SNAP00001_Fault_code": {
 "device_class": null,
 "icon": "mdi:alert-circle",
-"name": "Inverter fault code",
+"name": "Fault code",
 "platform": "sensor",
 "state_class": null,
 "state_topic": "homeassistant/grobro/ZGQ000SNAP00001/state",
@@ -5242,7 +5242,7 @@ false
 "grobro_ZGQ000SNAP00001_IPF": {
 "device_class": null,
 "icon": "mdi:information-outline",
-"name": "Inverter output PF now",
+"name": "Power factor",
 "platform": "sensor",
 "state_class": "measurement",
 "state_topic": "homeassistant/grobro/ZGQ000SNAP00001/state",
@@ -5253,7 +5253,7 @@ false
 "grobro_ZGQ000SNAP00001_Iac1": {
 "device_class": "current",
 "icon": "mdi:current-ac",
-"name": "Three or single phase grid output current",
+"name": "Grid current",
 "platform": "sensor",
 "state_class": "measurement",
 "state_topic": "homeassistant/grobro/ZGQ000SNAP00001/state",
@@ -5277,7 +5277,7 @@ false
 "grobro_ZGQ000SNAP00001_Inverter_Status": {
 "device_class": null,
 "icon": "mdi:alert-circle",
-"name": "Inverter run state. Indicate the machine status (web page display)",
+"name": "Inverter state",
 "platform": "sensor",
 "state_class": null,
 "state_topic": "homeassistant/grobro/ZGQ000SNAP00001/state",
@@ -5311,6 +5311,7 @@ false
 },
 "grobro_ZGQ000SNAP00001_N_Bus_Voltage": {
 "device_class": "voltage",
+"enabled_by_default": false,
 "icon": "mdi:flash",
 "name": "N bus voltage",
 "platform": "sensor",
@@ -5335,8 +5336,9 @@ false
 },
 "grobro_ZGQ000SNAP00001_P_Bus_Voltage": {
 "device_class": "voltage",
+"enabled_by_default": false,
 "icon": "mdi:flash",
-"name": "P Bus inside Voltage",
+"name": "P bus voltage",
 "platform": "sensor",
 "state_class": "measurement",
 "state_topic": "homeassistant/grobro/ZGQ000SNAP00001/state",
@@ -5360,7 +5362,7 @@ false
 "grobro_ZGQ000SNAP00001_Pac1": {
 "device_class": "power",
 "icon": "mdi:flash",
-"name": "Three or single phase grid output power",
+"name": "Grid power",
 "platform": "sensor",
 "state_class": "measurement",
 "state_topic": "homeassistant/grobro/ZGQ000SNAP00001/state",
@@ -5468,7 +5470,7 @@ false
 "grobro_ZGQ000SNAP00001_RealOPPercent": {
 "device_class": null,
 "icon": "mdi:percent",
-"name": "Real Output power",
+"name": "Real output power",
 "platform": "sensor",
 "state_class": "measurement",
 "state_topic": "homeassistant/grobro/ZGQ000SNAP00001/state",
@@ -5512,7 +5514,7 @@ false
 "grobro_ZGQ000SNAP00001_Temp2": {
 "device_class": "temperature",
 "icon": "mdi:thermometer",
-"name": "The inside IPM in inverter temperature",
+"name": "IPM temperature",
 "platform": "sensor",
 "state_class": "measurement",
 "state_topic": "homeassistant/grobro/ZGQ000SNAP00001/state",
@@ -5535,8 +5537,9 @@ false
 },
 "grobro_ZGQ000SNAP00001_Temp4": {
 "device_class": "temperature",
+"enabled_by_default": false,
 "icon": "mdi:thermometer",
-"name": "Reserved",
+"name": "Temperature 4",
 "platform": "sensor",
 "state_class": "measurement",
 "state_topic": "homeassistant/grobro/ZGQ000SNAP00001/state",
@@ -5559,7 +5562,7 @@ false
 "grobro_ZGQ000SNAP00001_Vac1": {
 "device_class": "voltage",
 "icon": "mdi:flash",
-"name": "Three or single phase grid voltage",
+"name": "Grid voltage",
 "platform": "sensor",
 "state_class": "measurement",
 "state_topic": "homeassistant/grobro/ZGQ000SNAP00001/state",
@@ -5570,8 +5573,9 @@ false
 },
 "grobro_ZGQ000SNAP00001_Vac_RS": {
 "device_class": "voltage",
+"enabled_by_default": false,
 "icon": "mdi:flash",
-"name": "Three phase grid voltage",
+"name": "Grid voltage L1-L2",
 "platform": "sensor",
 "state_class": "measurement",
 "state_topic": "homeassistant/grobro/ZGQ000SNAP00001/state",
@@ -5619,7 +5623,7 @@ false
 "grobro_ZGQ000SNAP00001_Warning_code": {
 "device_class": null,
 "icon": "mdi:information-outline",
-"name": "Inverter warning code",
+"name": "Warning code",
 "platform": "sensor",
 "state_class": "measurement",
 "state_topic": "homeassistant/grobro/ZGQ000SNAP00001/state",

@@ -3105,10 +3105,11 @@
         }
       },
       "homeassistant": {
-        "name": "Register No 71",
+        "name": "Register 71",
         "publish": true,
         "icon": "mdi:flash",
-        "entity_category": "diagnostic"
+        "entity_category": "diagnostic",
+        "enabled_by_default": false
       }
     },
     "eacToday": {
@@ -3959,12 +3960,13 @@
         }
       },
       "homeassistant": {
-        "name": "Inverter Bus Voltage",
+        "name": "Inverter bus voltage",
         "publish": true,
         "state_class": "measurement",
         "icon": "mdi:flash",
         "unit_of_measurement": "V",
-        "device_class": "voltage"
+        "device_class": "voltage",
+        "enabled_by_default": false
       }
     },
     "onGridVoltage": {

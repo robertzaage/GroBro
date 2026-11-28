@@ -1312,7 +1312,7 @@ true
 ],
 [
 "homeassistant/device/XYZ000SNAP00001/config",
-"@07d23163456e",
+"@2764a6fef030",
 true
 ],
 [
@@ -2897,7 +2897,7 @@ true
 ],
 [
 "homeassistant/device/XYZ000SNAP00001/config",
-"@07d23163456e",
+"@2764a6fef030",
 true
 ],
 [
@@ -2917,7 +2917,7 @@ false
 ]
 ],
 "payloads": {
-"@07d23163456e": {
+"@2764a6fef030": {
 "avty": [
 {
 "t": "homeassistant/grobro/XYZ000SNAP00001/availability"
@@ -3328,7 +3328,7 @@ false
 "device_class": null,
 "entity_category": "diagnostic",
 "icon": "mdi:alert-circle",
-"name": "Inverter fault code",
+"name": "Fault code",
 "platform": "sensor",
 "state_class": null,
 "state_topic": "homeassistant/grobro/XYZ000SNAP00001/state",

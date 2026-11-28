@@ -120,6 +120,9 @@ class HomeassistantInputRegister(BaseModel):
     # Value while missing from the payload: "zero" or "hold" the last known
     # value. Derived from device_class/unit_of_measurement if unset.
     offline: Literal["zero", "hold"] | None = None
+    # Technical values new installs don't show by default. Home Assistant only applies it
+    # when it first creates the entity, existing installs keep their entities as they are.
+    enabled_by_default: bool = True
 
 
 class HomeAssistantHoldingRegisterValue(BaseModel):
