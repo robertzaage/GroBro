@@ -31,6 +31,9 @@ jobs:
       - name: Lint with ruff
         run: ruff check grobro/ tests/
 
+      - name: Type check with mypy
+        run: mypy
+
       - name: Run tests
         run: python -m pytest tests/ -v --cov=grobro --cov-report=term-missing --cov-report=xml
 

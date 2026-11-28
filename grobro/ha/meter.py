@@ -17,6 +17,7 @@ from threading import Lock, Timer
 import paho.mqtt.client as mqtt
 
 from grobro import settings
+from grobro.ha.base import ClientState
 from grobro.ha.commands import make_meter_reading_command, supports_meter_reading
 from grobro.model.growatt_registers import get_known_registers
 
@@ -56,7 +57,7 @@ def parse_meter_payload(payload: bytes, json_path: str = "") -> float | None:
     return float(value)
 
 
-class MeterMixin:
+class MeterMixin(ClientState):
     """Forwards meter readings from METER_TOPIC to METER_DEVICE."""
 
     def _init_meter(self):
@@ -117,7 +118,7 @@ class MeterMixin:
             return
         LOG.debug("Passing meter reading %s W to %s", watts, device_id)
         self._meter_active = True
-        self.on_command(make_meter_reading_command(device_id, watts))
+        self._send_command(make_meter_reading_command(device_id, watts))
 
     def _schedule_meter_tick(self):
         if not self._meter_enabled() or getattr(self, "_stopped", False):
@@ -140,7 +141,7 @@ class MeterMixin:
         if self._meter_active and self.on_command:
             # Hand control back to the device right away instead of after two minutes
             try:
-                self.on_command(make_meter_reading_command(settings.METER_DEVICE, None))
+                self._send_command(make_meter_reading_command(settings.METER_DEVICE, None))
             except Exception:
                 LOG.exception("Withdrawing the meter reading failed")
             self._meter_active = False

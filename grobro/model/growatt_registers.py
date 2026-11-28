@@ -72,6 +72,8 @@ class GrowattRegisterDataType(BaseModel):
             return self.extract_bits(struct.unpack(unpack_type, data_raw)[0])
         elif self.data_type == GrowattRegisterDataTypes.ENUM:
             opts = self.enum_options
+            if opts is None:
+                return None
             value = self.extract_bits(struct.unpack(unpack_type, data_raw)[0])
 
             if opts.enum_type == GrowattRegisterEnumTypes.BITFIELD:
@@ -149,7 +151,7 @@ class GroBroInputRegister(BaseModel):
 
 
 class GroBroHoldingRegister(BaseModel):
-    growatt: GrowattInputRegister | None = None
+    growatt: GrowattInputRegister
     homeassistant: HomeAssistantHoldingRegister
 
 class GroBroConfigRegister(BaseModel):

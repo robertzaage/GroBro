@@ -14,10 +14,11 @@ python -m venv .venv && . .venv/bin/activate
 pip install -r requirements-dev.txt
 pytest                                   # must pass
 ruff check grobro tests                  # must pass
+mypy                                     # must pass
 GROBRO_UPDATE_SNAPSHOTS=1 pytest tests/test_snapshots.py   # only after intended output changes
 ```
 
-Run both checks before finishing a change. Review every snapshot diff: the snapshots pin all
+Run all three checks before finishing a change. Review every snapshot diff: the snapshots pin all
 MQTT output (discovery, states, commands), so an unexpected diff is a regression.
 
 ## Layout

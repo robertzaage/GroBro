@@ -2,7 +2,7 @@ import struct
 
 import crc
 
-crc16 = crc.Calculator(crc.Crc16.MODBUS)
+crc16 = crc.Calculator(crc.Crc16.MODBUS.value)
 
 
 def scramble(pkt: bytes) -> bytes:

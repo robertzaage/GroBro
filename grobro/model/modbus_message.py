@@ -37,10 +37,13 @@ class GrowattModbusBlock(BaseModel):
             result = GrowattModbusBlock(
                 start=start, end=end, values=buffer[4 : 4 + num_blocks * 2]
             )
-            assert len(result.values) == num_blocks * 2
+            if len(result.values) != num_blocks * 2:
+                LOG.debug("Register block %s-%s has %s instead of %s bytes", start, end, len(result.values), num_blocks * 2)
+                return None
             return result
-        except Exception as e:
-            LOG.warning("Parsing GrowattModbusBlock: %s", e)
+        except (struct.error, ValueError) as e:
+            LOG.debug("Unreadable register block: %s", e)
+            return None
 
     def build_grobro(self) -> bytes:
         result = struct.pack(">HH", self.start, self.end) + self.values
@@ -93,16 +96,18 @@ class GrowattMetadata(BaseModel):
         return GrowattMetadata(device_sn=device_serial, timestamp=timestamp)
 
     def build_grobro(self) -> bytes:
+        # A message without a readable timestamp is rebuilt with all zero time fields
+        ts = self.timestamp
         result = struct.pack(
             ">30s7B",
             self.device_sn.encode("ascii").ljust(30, b"\x00"),  # device_id
-            self.timestamp.year - 2000,
-            self.timestamp.month,
-            self.timestamp.day,
-            self.timestamp.hour,
-            self.timestamp.minute,
-            self.timestamp.second,
-            int(self.timestamp.microsecond / 1000),
+            ts.year - 2000 if ts else 0,
+            ts.month if ts else 0,
+            ts.day if ts else 0,
+            ts.hour if ts else 0,
+            ts.minute if ts else 0,
+            ts.second if ts else 0,
+            int(ts.microsecond / 1000) if ts else 0,
         )
         return result
 
@@ -170,6 +175,9 @@ class GrowattModbusMessage(BaseModel):
                 GrowattModbusFunction.READ_HOLDING_REGISTER,
             ):
                 metadata = GrowattMetadata.parse_grobro(buffer[offset:])
+                if metadata is None:
+                    LOG.debug("Message of %s without readable metadata, skipping it", device_id)
+                    return None
                 offset += metadata.size()
 
             while len(buffer) > offset + 6:
@@ -186,8 +194,9 @@ class GrowattModbusMessage(BaseModel):
                 function=function,
                 register_blocks=register_blocks,
             )
-        except Exception as e:
-            LOG.warning("parsing GrowattModbusMessage: %s", e)
+        except (struct.error, ValueError) as e:
+            LOG.warning("Unreadable Modbus message: %s", e)
+            return None
 
     def build_grobro(self) -> bytes:
         result = struct.pack(

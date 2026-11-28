@@ -61,12 +61,13 @@ class Client(CloudForwardMixin):
     on_config: Callable[[str, model.DeviceConfig], None]
     on_input_register: Callable[[HomeAssistantInputRegister], None]
     on_holding_register_input: Callable[[HomeAssistantHoldingRegisterInput], None]
+    on_config_read_response: Callable[[str, int, str | int], None] | None = None
 
     _client: mqtt.Client
     _forward_mqtt_config: model.MQTTConfig
 
     def __init__(self, grobro_mqtt: MQTTConfig, forward_mqtt: MQTTConfig, stats: BridgeStats | None = None):
-        self._forward_clients = {}
+        self._forward_clients: dict[str, mqtt.Client] = {}
         self._stats = stats or BridgeStats()
         LOG.info(
             f"Connecting to GroBro broker at '{grobro_mqtt.host}:{grobro_mqtt.port}'"
@@ -213,7 +214,7 @@ class Client(CloudForwardMixin):
             self._stats.message_received(device_id)
             self._forward_to_cloud(msg, device_id)
 
-            unscrambled = parser.unscramble(msg.payload)
+            unscrambled = parser.unscramble(bytes(msg.payload))
             LOG.debug("Received: %s %s", msg.topic, unscrambled.hex(" "))
 
             # Read msg_type from both possible offsets
@@ -343,7 +344,7 @@ class Client(CloudForwardMixin):
                     HomeAssistantHoldingRegisterValue(
                         name=name,
                         value=value,
-                        register=register.homeassistant,
+                        register_def=register.homeassistant,
                     )
                 )
             break
@@ -430,7 +431,7 @@ class Client(CloudForwardMixin):
                 HomeAssistantHoldingRegisterValue(
                     name=name,
                     value=value,
-                    register=register.homeassistant,
+                    register_def=register.homeassistant,
                 )
             )
         self._deliver(self.on_holding_register_input, state)
@@ -459,7 +460,7 @@ class Client(CloudForwardMixin):
             GrowattModbusFunctionSingle(
                 device_id=device_id,
                 function=GrowattModbusFunction.READ_SINGLE_REGISTER,
-                register=DEVICE_TYPE_CODE_REGISTERS[0],
+                register_no=DEVICE_TYPE_CODE_REGISTERS[0],
                 value=DEVICE_TYPE_CODE_REGISTERS[0],
             )
         )
@@ -499,7 +500,7 @@ def _device_type_code(modbus_message: GrowattModbusMessage):
     return None
 
 
-def get_property(msg, prop) -> str:
+def get_property(msg, prop) -> str | None:
     props = msg.properties.json().get("UserProperty", [])
     for key, value in props:
         if key == prop:

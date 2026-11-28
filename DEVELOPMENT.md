@@ -21,6 +21,7 @@ pip install -r requirements-dev.txt
 pre-commit install          # ruff and basic checks before each commit
 pytest                      # all tests
 ruff check grobro tests     # lint
+mypy                        # type check (settings in pyproject.toml)
 GROBRO_UPDATE_SNAPSHOTS=1 pytest tests/test_snapshots.py   # after intended MQTT output changes
 ```
 

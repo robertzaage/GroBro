@@ -10,6 +10,7 @@ from datetime import datetime
 from threading import Timer
 
 from grobro import settings
+from grobro.ha.base import ClientState
 from grobro.ha.bridge import bridge_id
 from grobro.model.growatt_registers import (
     KNOWN_NEXA_REGISTERS,
@@ -27,7 +28,7 @@ def make_modbus_command(device_id: str, func: GrowattModbusFunction, register_no
     return GrowattModbusFunctionSingle(
         device_id=device_id,
         function=func,
-        register=register_no,
+        register_no=register_no,
         value=value if value is not None else register_no,
     )
 
@@ -91,7 +92,7 @@ def make_meter_reading_command(device_id: str, watts: int | None) -> GrowattModb
 COMMAND_PLATFORMS = ("number", "time", "button", "switch", "select", "config")
 
 
-class CommandsMixin:
+class CommandsMixin(ClientState):
     """Turns Home Assistant commands into Modbus and config messages."""
 
     def _handle_command(self, msg):
@@ -135,7 +136,7 @@ class CommandsMixin:
             if not reg:
                 LOG.error("Unknown read command %s for device %s", cmd_name, device_id)
                 return
-            self.on_command(
+            self._send_command(
                 make_modbus_command(
                     device_id,
                     GrowattModbusFunction.READ_SINGLE_REGISTER,
@@ -159,7 +160,7 @@ class CommandsMixin:
             if pos.register_no in read_registers:
                 continue
             read_registers.add(pos.register_no)
-            self.on_command(
+            self._send_command(
                 make_modbus_command(
                     device_id,
                     GrowattModbusFunction.READ_SINGLE_REGISTER,
@@ -230,16 +231,17 @@ class CommandsMixin:
 
         # Packed registers hold several fields, keep the other fields unchanged
         if reg.growatt.data.bit_width is not None:
-            parsed_value = self._pack_register_value(device_id, known_registers, cmd_name, parsed_value)
-            if parsed_value is None:
+            packed = self._pack_register_value(device_id, known_registers, cmd_name, parsed_value)
+            if packed is None:
                 return
+            parsed_value = packed
             # The next change of another field in this register builds on this value,
             # even before the read-after-write confirms it
             self._holding_values[(device_id, cmd_name)] = raw_value
 
         pos = reg.growatt.position
         LOG.debug("Setting %s register %s to value %s", cmd_name, pos.register_no, parsed_value)
-        self.on_command(
+        self._send_command(
             make_modbus_command(
                 device_id,
                 GrowattModbusFunction.PRESET_SINGLE_REGISTER,
@@ -249,7 +251,7 @@ class CommandsMixin:
         )
 
         LOG.debug("Triggering read-after-write for Command %s register %s", cmd_name, pos.register_no)
-        self.on_command(
+        self._send_command(
             make_modbus_command(
                 device_id,
                 GrowattModbusFunction.READ_SINGLE_REGISTER,
@@ -275,7 +277,7 @@ class CommandsMixin:
         elif cmd_type != "button":
             return
         LOG.debug("Supplying smart meter reading %s W to %s", watts, device_id)
-        self.on_command(make_meter_reading_command(device_id, watts))
+        self._send_command(make_meter_reading_command(device_id, watts))
 
     def _handle_config(self, device_id: str, register_no: int, raw_value: str):
         # Special case: Sync Time (register 31) sends the current time
@@ -306,7 +308,7 @@ class CommandsMixin:
                         "Unknown value of %s for %s, reading register %s first. Please try again.",
                         name, device_id, register_no,
                     )
-                    self.on_command(
+                    self._send_command(
                         make_modbus_command(device_id, GrowattModbusFunction.READ_SINGLE_REGISTER, register_no)
                     )
                     return None

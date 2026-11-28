@@ -9,6 +9,7 @@ from datetime import UTC, datetime
 from threading import Timer
 
 from grobro import settings, support, version
+from grobro.ha.base import ClientState
 from grobro.model.growatt_registers import INVERTER_SERIALS, get_device_type_name
 
 LOG = logging.getLogger(__name__)
@@ -28,7 +29,7 @@ def _iso(ts: float | None) -> str | None:
     return datetime.fromtimestamp(ts, UTC).isoformat(timespec="seconds")
 
 
-class BridgeMixin:
+class BridgeMixin(ClientState):
     """Publishes the GroBro device and refreshes its state every minute."""
 
     def _bridge_topic(self, name: str) -> str:

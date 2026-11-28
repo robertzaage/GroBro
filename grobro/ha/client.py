@@ -201,7 +201,7 @@ class Client(DiscoveryMixin, StateMixin, ValueCacheMixin, CommandsMixin, BridgeM
         # paho stops its network loop on an exception in a callback, so nothing may escape
         try:
             if self._is_meter_topic(msg.topic):
-                self._handle_meter_message(msg.payload)
+                self._handle_meter_message(bytes(msg.payload))
                 return
             if msg.topic == settings.HA_STATUS_TOPIC:
                 if msg.payload.decode(errors="ignore").strip() == "online":

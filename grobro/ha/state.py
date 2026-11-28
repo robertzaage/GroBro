@@ -6,6 +6,7 @@ import json
 import logging
 
 from grobro import settings
+from grobro.ha.base import ClientState
 from grobro.ha.firmware import _COMBINED_FIRMWARE_PREFIXES, compose_combined_firmware
 from grobro.model.growatt_codes import fault_text, warning_keys, warning_texts
 from grobro.model.growatt_registers import (
@@ -225,7 +226,7 @@ def _check_battery_positions(device_id: str, payload: dict):
     _LAST_BAT_SERIALS[device_id] = current_serials
 
 
-class StateMixin:
+class StateMixin(ClientState):
     """Publishes device values as Home Assistant states."""
 
     def publish_input_register(self, state: HomeAssistantInputRegister):

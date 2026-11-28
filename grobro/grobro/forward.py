@@ -33,6 +33,10 @@ def _forwarded(device_id: str) -> bool:
 class CloudForwardMixin:
     """Forwards device messages to the Growatt Cloud and its answers back to the devices."""
 
+    # Set by Client
+    _client: mqtt.Client
+    _forward_clients: dict[str, mqtt.Client]
+
     def _forward_to_cloud(self, msg: MQTTMessage, device_id: str):
         """Forward a device message to the Growatt Cloud, if enabled for this device."""
         if not _forwarded(device_id):
@@ -40,7 +44,7 @@ class CloudForwardMixin:
         try:
             if settings.GROWATT_CLOUD_CONFIG_FILTER:
                 try:
-                    unscrambled = parser.unscramble(msg.payload)
+                    unscrambled = parser.unscramble(bytes(msg.payload))
                     msg_type = struct.unpack_from(">H", unscrambled, 6)[0]
                     if msg_type in CONFIG_WRITE_MESSAGE_TYPES:
                         LOG.warning("Blocked config write from Growatt Cloud for %s", device_id)
@@ -68,7 +72,7 @@ class CloudForwardMixin:
         try:
             device_id = _extract_device_id(msg.topic)
 
-            unscrambled = parser.unscramble(msg.payload)
+            unscrambled = parser.unscramble(bytes(msg.payload))
             LOG.debug("Received Growatt forward: %s %s", msg.topic, unscrambled.hex(" "))
 
             if not settings.GROWATT_CLOUD_ENABLED:

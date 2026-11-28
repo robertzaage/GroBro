@@ -8,6 +8,7 @@ import os
 import time
 
 from grobro import settings
+from grobro.ha.base import ClientState
 from grobro.ha.state import _MAX_BAT_CACHE, _detect_bat_count, _get_bat_number, _has_bat_info
 from grobro.model.growatt_registers import (
     get_known_registers,
@@ -59,7 +60,7 @@ def _offline_behavior(known_registers, key: str) -> str | None:
     return "hold"
 
 
-class ValueCacheMixin:
+class ValueCacheMixin(ClientState):
     """Fills in values missing from a payload and persists them."""
 
     def _load_value_cache(self, cached_files: list[str]):

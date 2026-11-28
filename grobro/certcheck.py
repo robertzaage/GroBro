@@ -107,9 +107,9 @@ def fetch_chain(host: str, port: int, timeout: float = TIMEOUT) -> tuple[list[by
     with socket.create_connection((host, port), timeout=timeout) as raw:
         with context.wrap_socket(raw, server_hostname=host) as tls:
             if hasattr(tls, "get_unverified_chain"):
-                chain = tls.get_unverified_chain() or []
-                return [c if isinstance(c, bytes) else c.public_bytes(ssl.Encoding.DER) for c in chain], True
-            return [tls.getpeercert(binary_form=True)], False
+                return [bytes(c) for c in tls.get_unverified_chain() or []], True
+            leaf = tls.getpeercert(binary_form=True)
+            return ([leaf] if leaf else []), False
 
 
 def evaluate(chain: list[CertificateInfo], complete: bool, now: datetime | None = None) -> dict:

@@ -13,6 +13,7 @@ import urllib.request
 from threading import Timer
 
 from grobro import settings, version
+from grobro.ha.base import ClientState
 
 LOG = logging.getLogger(__name__)
 
@@ -49,7 +50,7 @@ def update_state(release: dict | None) -> dict:
     return state
 
 
-class UpdateMixin:
+class UpdateMixin(ClientState):
     """Checks for a new GroBro release and publishes it as an update entity of the GroBro device."""
 
     def _update_component(self, uid: str) -> dict:

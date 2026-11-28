@@ -11,7 +11,7 @@ import sys
 
 import crc
 
-crc16 = crc.Calculator(crc.Crc16.MODBUS)
+crc16 = crc.Calculator(crc.Crc16.MODBUS.value)
 
 def descramble(pkt: bytes) -> bytes:
     MASK = b"Growatt"
@@ -154,6 +154,7 @@ def decode_register(payload: bytes) -> dict | None:
     val_len = int.from_bytes(payload[4:5], "big")
     if val_len > 0:
         val_raw = payload[val_len + 1:]
+        val: str | int
         try:
             val = val_raw.decode("ascii")
             if all(ch in "0123456789" for ch in val):

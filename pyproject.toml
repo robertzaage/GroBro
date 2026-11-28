@@ -34,3 +34,9 @@ line-length = 120
 select = ["F", "I", "B", "UP"]
 # StrEnum would change how the enums compare and serialize
 ignore = ["UP042"]
+
+[tool.mypy]
+python_version = "3.11"
+files = ["grobro"]
+ignore_missing_imports = true
+plugins = ["pydantic.mypy"]

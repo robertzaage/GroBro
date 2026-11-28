@@ -118,7 +118,7 @@ def warning_keys(known_registers: GroBroRegisters | None) -> list[str]:
 def warning_texts(known_registers: GroBroRegisters | None, payload: dict) -> list[str]:
     """Readable texts of all active warning bits in a payload."""
     _, warnings = _tables(known_registers)
-    texts = []
+    texts: list[str] = []
     for key, bits in warnings:
         value = payload.get(key)
         if not isinstance(value, (int, float)) or value <= 0:

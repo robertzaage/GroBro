@@ -10,7 +10,7 @@ import time
 import crc
 import paho.mqtt.client as mqtt
 
-crc16 = crc.Calculator(crc.Crc16.MODBUS)
+crc16 = crc.Calculator(crc.Crc16.MODBUS.value)
 
 def scramble(pkt: bytes) -> bytes:
     mask = b"Growatt"
@@ -54,7 +54,7 @@ def build_inverter_config(device_id: str, model_hex: str) -> bytes:
     payload = dev_bytes + (b"\x00" * 14) + b"\x01\x2C" + bytes.fromhex(model_hex)
     return header + struct.pack(">H", mtype) + payload
 
-def build_slot(device_id: str, action: str, slot: int, start: str = None, end: str = None, power: int = 0) -> bytes:
+def build_slot(device_id: str, action: str, slot: int, start: str | None = None, end: str | None = None, power: int = 0) -> bytes:
     import struct
 
     header = struct.pack(">HHH", 1, 7, 46)  # Fixed header fields
@@ -77,6 +77,8 @@ def build_slot(device_id: str, action: str, slot: int, start: str = None, end: s
     payload += control_bytes.to_bytes(4, byteorder='big')
 
     if action == "slot_create":
+        if start is None or end is None:
+            raise ValueError("slot_create needs a start and an end time")
         sh, sm = map(int, start.split(":"))
         eh, em = map(int, end.split(":"))
         payload += struct.pack(">BBBB", sh, sm, eh, em)

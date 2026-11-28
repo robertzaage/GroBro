@@ -9,6 +9,7 @@ import os
 
 import grobro.model as model
 from grobro import settings, version
+from grobro.ha.base import ClientState
 from grobro.ha.bridge import bridge_id
 from grobro.ha.commands import supports_meter_reading
 from grobro.ha.firmware import _COMBINED_FIRMWARE_PREFIXES
@@ -48,18 +49,18 @@ def iter_command_registers(known_registers: GroBroRegisters):
         }
 
     # Config registers
-    for name, reg in known_registers.config_registers.items():
+    for name, cfg in known_registers.config_registers.items():
         yield {
             "name": name,
-            "ha": reg.homeassistant,
+            "ha": cfg.homeassistant,
             "topic_root": "config",
-            "cmd_id": str(reg.growatt.register_no),
-            "state_id": str(reg.growatt.register_no),
+            "cmd_id": str(cfg.growatt.register_no),
+            "state_id": str(cfg.growatt.register_no),
             "is_config": True,
         }
 
 
-class DiscoveryMixin:
+class DiscoveryMixin(ClientState):
     """Publishes the Home Assistant discovery of a device."""
 
     def _publish_device_discovery(self, device_id: str, effective_max_bat: int | None = None):
@@ -405,8 +406,9 @@ class DiscoveryMixin:
         # Fallback: try loading from file
         if not config:
             config = model.DeviceConfig.from_file(config_path)
-            self._config_cache[device_id] = config
-            LOG.info(f"Loaded cached config for {device_id} from file (fallback)")
+            if config:
+                self._config_cache[device_id] = config
+                LOG.info(f"Loaded cached config for {device_id} from file (fallback)")
 
         # Fallback 2: save minimal config if it was neither in cache nor on disk
         if not config:
@@ -430,7 +432,7 @@ class DiscoveryMixin:
             "55": "NEO-series",
             "72": "NEXA-series",
             "61": "NOAH-series",
-        }.get(getattr(config, "device_type", None))
+        }.get(str(getattr(config, "device_type", None)))
 
         if device_id in DETECTED_DEVICES:
             # Identified by inverter serial or device type code, e.g. "MOD TL3-XH"
@@ -450,9 +452,10 @@ class DiscoveryMixin:
             device_info["sw_version"] = config.sw_version
         if getattr(config, "hw_version", None):
             device_info["hw_version"] = config.hw_version
-        if getattr(config, "mac_address", None):
+        mac_address = getattr(config, "mac_address", None)
+        if mac_address:
             import re
-            if re.match(r"^([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}$", config.mac_address):
-                device_info["connections"] = [["mac", config.mac_address]]
+            if re.match(r"^([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}$", mac_address):
+                device_info["connections"] = [["mac", mac_address]]
 
         return device_info

@@ -70,7 +70,7 @@ def load() -> None:
     for device_id, info in devices.items():
         if not isinstance(info, dict):
             continue
-        registers = REGISTER_MAPS.get(info.get("map"))
+        registers = REGISTER_MAPS.get(str(info.get("map")))
         if registers is not None and isinstance(info.get("type"), str):
             DETECTED_DEVICES.setdefault(device_id, (info["type"], registers))
         if isinstance(info.get("inverter_serial"), str):
