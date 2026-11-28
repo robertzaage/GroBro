@@ -10,6 +10,7 @@ from paho.mqtt.client import MQTTMessage
 import grobro.grobro.client as grobro_client
 from grobro.grobro.builder import scramble
 from grobro.grobro.client import Client, dump_message_binary, get_property
+from grobro.model.modbus_message import GrowattModbusMessage
 from grobro.model.mqtt_config import MQTTConfig
 
 DATA_DIR = __file__[: __file__.rfind("/")] + "/model/data"
@@ -266,9 +267,9 @@ class TestClientOnMessage:
         msg = _msg("c/33/0PVP0000TEST0001", data)
 
         with patch.object(
-            grobro_client.GrowattModbusMessage,
+            GrowattModbusMessage,
             "parse_grobro",
-            wraps=grobro_client.GrowattModbusMessage.parse_grobro,
+            wraps=GrowattModbusMessage.parse_grobro,
         ) as parse_grobro:
             client._client.on_message(None, None, msg)
 

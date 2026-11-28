@@ -1,3 +1,11 @@
+### New Features
++ Blueprints for zero export, smart meter readings and fault notifications, and dashboard examples for balcony batteries and inverters
++ A `Fault` event entity for inverters and SPF devices, for automations that react to faults, warnings and cleared faults
++ The container image has a health check
+
+### Bug Fixes
++ Fixed the log filling up with `Parsing GrowattModbusBlock` and `'NoneType' object has no attribute 'size'` warnings for messages GroBro can't read
+
 ## v3.1.0
 
 ### Breaking Changes

@@ -23,9 +23,11 @@ MQTT output (discovery, states, commands), so an unexpected diff is a regression
 
 ## Layout
 
-- `grobro/grobro/`: device side. Unscrambling, parsing, device detection, commands to devices.
+- `grobro/grobro/`: device side, split into mixins (`config`, `modbus`, `forward`) combined in
+  `client.py`. Unscrambling, parsing, device detection, commands to devices.
 - `grobro/ha/`: Home Assistant side, split into mixins (`discovery`, `state`, `value_cache`,
-  `commands`, `bridge`) combined in `client.py`.
+  `commands`, `bridge`, `meter`, `update`) combined in `client.py`. Shared state is declared in
+  `base.py`.
 - `grobro/model/*.json`: register maps per device family. Prefer changing JSON over code.
 - `grobro/settings.py`: every option, read once from the environment.
 - `tests/model/data/*.bin`: real captured messages. Every fixture needs a test.

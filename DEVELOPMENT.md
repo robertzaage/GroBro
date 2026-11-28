@@ -102,11 +102,13 @@ broker, and the inverter communicates with the logger wirelessly. This means:
 |-------|--------|------|
 | Bridge wiring | `grobro/ha_bridge.py` | Instantiates both clients, wires callbacks, runs the event loop |
 | Options | `grobro/settings.py` | All options, read once from the environment. Modules use `settings.<NAME>`, tests patch `grobro.settings.<NAME>` |
-| Device comms | `grobro/grobro/client.py` | Subscribes to `c/#`, descrambles, dispatches by message type to one `_handle_*` method each, sends commands on `s/33/` |
+| Device comms | `grobro/grobro/client.py` | Subscribes to `c/#`, descrambles, dispatches by message type, sends commands on `s/33/`. Combines the mixins below |
+| Device config | `grobro/grobro/config.py` | Config reads and writes, config TLVs, NOAH/NEXA config, smart meter messages |
+| Register messages | `grobro/grobro/modbus.py` | Modbus register messages, device detection, values passed to Home Assistant |
 | Cloud forwarding | `grobro/grobro/forward.py` | Optional forwarding to and from the Growatt Cloud (`GROWATT_CLOUD`) |
 | Parsing | `grobro/grobro/parser.py` | Config TLV parser, NOAH sub-parsers, unscramble |
 | Packet building | `grobro/grobro/builder.py` | Scramble, CRC-16 append, hexdump |
-| HA connection | `grobro/ha/client.py` | MQTT connection, availability, device configs. Combines the mixins below |
+| HA connection | `grobro/ha/client.py` | MQTT connection, availability, device configs. Combines the mixins below, whose shared state is declared in `grobro/ha/base.py` |
 | HA discovery | `grobro/ha/discovery.py` | Discovery payload: controls, sensors, device info, entity migration |
 | HA states | `grobro/ha/state.py` | Input and holding register values as states: enums, battery count, status sensor, glitch filter |
 | Value cache | `grobro/ha/value_cache.py` | `KEEP_LAST_VALUES` and the persisted battery count |
@@ -114,6 +116,7 @@ broker, and the inverter communicates with the logger wirelessly. This means:
 | Firmware | `grobro/ha/firmware.py` | NOAH/NEXA firmware version composed like the ShinePhone app shows it |
 | Meter readings | `grobro/ha/meter.py` | `METER_TOPIC`: passes meter readings from MQTT to a NOAH or NEXA |
 | Update entity | `grobro/ha/update.py` | `UPDATE_CHECK`: notify-only update entity for container installs |
+| Health check | `grobro/health.py` | Health file written by the bridge loop, read by the Docker `HEALTHCHECK` |
 | GroBro device | `grobro/ha/bridge.py` | The GroBro device in HA: version, broker connection, seen devices, broker certificate, support bundle button |
 | Detected devices | `grobro/detection.py` | Persists the devices identified behind unknown or generic dataloggers (`detected_devices.json`), loaded before the value cache |
 | Certificate check | `grobro/certcheck.py` | Expiry, chain and key type of the device broker certificate |
@@ -307,6 +310,9 @@ tests/
 ├── test_certcheck.py               # Broker certificate check
 ├── test_update_check.py            # UPDATE_CHECK
 ├── test_release_version.py         # Version bump of the release workflow
+├── test_health.py                  # Container health check
+├── test_entity_hygiene.py          # Entity names and entities hidden by default
+├── test_blueprints.py              # Blueprints and dashboard examples
 ├── test_translations.py            # Add-on option translations are complete
 ├── snapshots/                      # The recorded snapshots
 └── model/
