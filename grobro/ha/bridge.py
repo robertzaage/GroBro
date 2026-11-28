@@ -100,6 +100,22 @@ class BridgeMixin:
                 "entity_category": "diagnostic",
             },
         }
+        if self._stats.certificate_check:
+            components[f"{uid}_certificate"] = {
+                "platform": "sensor",
+                "name": "Broker Certificate",
+                "value_template": "{{ value_json.certificate | default('unknown', true) }}",
+                "json_attributes_topic": self._bridge_topic("certificate"),
+                "entity_category": "diagnostic",
+                "icon": "mdi:certificate-outline",
+            }
+            components[f"{uid}_certificate_expires"] = {
+                "platform": "sensor",
+                "name": "Broker Certificate Expires",
+                "value_template": "{{ value_json.certificate_expires }}",
+                "device_class": "timestamp",
+                "entity_category": "diagnostic",
+            }
         for component_id, component in components.items():
             component["unique_id"] = component_id
             component["state_topic"] = state_topic
@@ -146,7 +162,13 @@ class BridgeMixin:
             if device_id in INVERTER_SERIALS:
                 entry["inverter_serial"] = INVERTER_SERIALS[device_id]
             attributes[device_id] = entry
+        certificate = stats.broker_certificate
+        if stats.certificate_check:
+            state["certificate"] = certificate.get("status") if certificate else None
+            state["certificate_expires"] = certificate.get("expires") if certificate else None
         self._client.publish(self._bridge_topic("state"), json.dumps(state, sort_keys=True), retain=True)
+        if certificate is not None:
+            self._client.publish(self._bridge_topic("certificate"), json.dumps(certificate, sort_keys=True), retain=True)
         self._client.publish(self._bridge_topic("devices"), json.dumps(attributes, sort_keys=True), retain=True)
 
     def _handle_bridge_command(self, cmd_name: str):

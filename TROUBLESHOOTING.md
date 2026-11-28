@@ -20,6 +20,8 @@ openssl s_client -connect mqtt.example.com:7006 \
 
 Inspect the peer hostname, expiry and certificate chain. Repeat with `-tls1_3` if relevant. The minimum TLS setting on a broker can permit newer versions too. See [Certificates](CERTIFICATES.md). A successful OpenSSL handshake proves the test client's trust path only, not the embedded firmware's trust store or MQTT login. Do not bypass certificate checks to conceal a chain/hostname problem.
 
+With TLS to the device broker, the `Broker Certificate` sensor of the GroBro device shows whether the root is included, when the certificate expires and its key type.
+
 If OpenSSL accepts the chain but the device still aborts the handshake, try an RSA certificate. Some dataloggers (e.g. the ShineWeLink) were reported to reject ECDSA certificates, see [Certificates](CERTIFICATES.md#tips).
 
 ## Source versus target authentication

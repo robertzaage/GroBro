@@ -148,6 +148,14 @@ suffixed with `MQTT_CLIENT_SUFFIX`) on connect and after HA restarts, and its st
 device). The numbers come from the `BridgeStats` both clients share (wired in `ha_bridge.py`).
 Every Growatt device references it as `via_device`.
 
+With TLS to the device broker, `CertificateMonitor` (`grobro/certcheck.py`) connects to it at start
+(after 5 s, in the background) and every 12 hours without verification, reads the presented chain
+(`get_unverified_chain`, Python 3.13+, older versions only see the server certificate) and parses
+expiry, names and key type with a minimal DER reader, so no extra dependency is needed. The result
+lands in `BridgeStats.broker_certificate` and is published with the bridge state (`certificate`,
+`certificate_expires`) and as attributes on `<base>/grobro/<bridge_id>/certificate`. The test
+certificates in `tests/data/certs` (test CA, EC server key) only exist for the tests.
+
 The grobro client records the last 50 register frames of every device (also unknown ones) before
 identifying it. Config messages are never recorded. The `Create Support Bundle` button
 (`<base>/button/grobro/grobro_bridge/support_bundle/set`) builds a JSON file in

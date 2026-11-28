@@ -20,8 +20,12 @@ Besides your Growatt devices GroBro adds a device called **GroBro**. Your Growat
 | Messages Received | Messages received from your devices since GroBro started |
 | Decode Errors | Messages GroBro could not process. If this keeps growing, please open an issue with a support bundle |
 | Started | When GroBro was started |
+| Broker Certificate | Only with TLS to the device broker: `ok`, `expires_soon` (less than 14 days), `expired`, `root_missing` (the broker doesn't send the root certificate, which Growatt devices need) or `unreachable`. Its attributes show the expiry, the certificate chain and the key type (RSA or ECDSA) |
+| Broker Certificate Expires | When the certificate of the device broker expires, e.g. for a reminder automation |
 | Create Support Bundle | Writes a support bundle, see [below](#support-bundle) |
 | Last Support Bundle | File name of the last support bundle |
+
+GroBro checks the certificate at start and every 12 hours, the same way your devices see it. A renewal that left out the root certificate shows up here before your devices disconnect.
 
 If a device doesn't show up, check `Device Broker` and the `Devices` attributes first: when the device isn't listed there, it doesn't reach the broker and the problem is on the network or broker side (see [TROUBLESHOOTING.md](TROUBLESHOOTING.md)).
 

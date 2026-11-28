@@ -10,6 +10,7 @@ import signal
 import time
 
 from grobro import grobro, ha, model, settings, support
+from grobro.certcheck import CertificateMonitor
 from grobro.stats import BridgeStats
 
 # Setup Logger
@@ -75,6 +76,10 @@ class SignalHandler:
 
 if __name__ == "__main__":
     stats = BridgeStats()
+    certificate_monitor = None
+    if GROBRO_MQTT_CONFIG.use_tls:
+        stats.certificate_check = True
+        certificate_monitor = CertificateMonitor(GROBRO_MQTT_CONFIG.host, GROBRO_MQTT_CONFIG.port, stats)
     ha_client = ha.Client(HA_MQTT_CONFIG, stats=stats)
     grobro_client = grobro.Client(GROBRO_MQTT_CONFIG, FORWARD_MQTT_CONFIG, stats=stats)
 
@@ -95,11 +100,15 @@ if __name__ == "__main__":
     # Assume client1 and client2 have .start() and .stop()
     ha_client.start()
     grobro_client.start()
+    if certificate_monitor:
+        certificate_monitor.start()
 
     try:
         while signal_handler.caught:
             time.sleep(0.1)
     finally:
+        if certificate_monitor:
+            certificate_monitor.stop()
         ha_client.stop()
         grobro_client.stop()
         LOG.info("Stopped both clients. Exiting...")

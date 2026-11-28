@@ -21,6 +21,9 @@ class BridgeStats:
         # Last register frames per device, for the support bundle
         self.frames = FrameRecorder()
         self.last_support_bundle: str | None = None
+        # TLS certificate of the device broker, see certcheck.py. None: not checked (no TLS)
+        self.certificate_check = False
+        self.broker_certificate: dict | None = None
 
     def message_received(self, device_id: str):
         with self._lock:
