@@ -9,7 +9,7 @@ import logging
 import signal
 import time
 
-from grobro import grobro, ha, model, settings, support
+from grobro import grobro, ha, health, model, settings, support
 from grobro.certcheck import CertificateMonitor
 from grobro.stats import BridgeStats
 
@@ -104,7 +104,12 @@ if __name__ == "__main__":
         certificate_monitor.start()
 
     try:
+        last_health = 0.0
         while signal_handler.caught:
+            now = time.monotonic()
+            if now - last_health >= health.HEALTH_INTERVAL:
+                health.write_status(ha_client.connected)
+                last_health = now
             time.sleep(0.1)
     finally:
         if certificate_monitor:

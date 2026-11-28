@@ -46,6 +46,7 @@ class Client(DiscoveryMixin, StateMixin, ValueCacheMixin, CommandsMixin, BridgeM
         self._stats = stats or BridgeStats()
         self._bridge_timer: Timer | None = None
         self._stopped = False
+        self._connected = False
         self._read_all_timer: Timer | None = None
         self._update_timer: Timer | None = None
         # Devices whose values were read once after they first sent data (READ_ALL_INTERVAL)
@@ -86,6 +87,7 @@ class Client(DiscoveryMixin, StateMixin, ValueCacheMixin, CommandsMixin, BridgeM
         # broker restarts and reconnects (clean session drops them).
         self._client.on_message = self._on_message
         self._client.on_connect = self._on_connect
+        self._client.on_disconnect = self._on_disconnect
 
         self._discovery_payload_cache: dict[str, str] = {}
         # Firmware versions of NOAH and NEXA devices, see compose_combined_firmware
@@ -168,7 +170,16 @@ class Client(DiscoveryMixin, StateMixin, ValueCacheMixin, CommandsMixin, BridgeM
 
     # ------------------- MQTT Callbacks -------------------
 
+    @property
+    def connected(self) -> bool:
+        return self._connected
+
+    def _on_disconnect(self, client, userdata, flags, reason_code, properties):
+        LOG.warning("Disconnected from HA MQTT server: %s", reason_code)
+        self._connected = False
+
     def _on_connect(self, client, userdata, flags, reason_code, properties):
+        self._connected = not getattr(reason_code, "is_failure", False)
         LOG.info(f"Connected to HA MQTT server with result code {reason_code}")
         self._client.publish(settings.BRIDGE_AVAILABILITY_TOPIC, "online", retain=True)
         self._client.subscribe(settings.HA_STATUS_TOPIC)
