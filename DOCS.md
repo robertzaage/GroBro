@@ -8,7 +8,7 @@ Growatt devices only connect to a broker **with TLS** and a **complete certifica
 
 1. Get a certificate for a hostname that points to your Home Assistant, e.g. with the Let's Encrypt or DuckDNS add-on. Add the root certificate to the chain as described in the [certificate guide](https://github.com/robertzaage/GroBro/blob/main/CERTIFICATES.md).
 2. In the Mosquitto add-on, add one login per device: the serial number as user name and `Growatt` as password. Add a separate login for GroBro.
-3. Let Mosquitto listen with TLS on port 7006, see the [example setup](https://github.com/robertzaage/GroBro/blob/main/CONFIGURATION.md#example-setup-with-duckdns-and-ha-mqtt).
+3. Let Mosquitto listen with TLS on port 7006, see the [example setup](https://github.com/robertzaage/GroBro/blob/main/CONFIGURATION.md#path-a-home-assistant-add-on).
 
 Some dataloggers (e.g. ShineWeLink, MIN TL-XH, MOD) are dropped by Mosquitto. For them use EMQX, see [troubleshooting](https://github.com/robertzaage/GroBro/blob/main/TROUBLESHOOTING.md#device-connects-but-mosquitto-drops-it).
 
@@ -26,7 +26,7 @@ All other options are optional. `READ_ALL_INTERVAL` (e.g. `60`) is worth setting
 
 ## Point your device to the broker
 
-Set the MQTT server of your device to your hostname and port 7006 in the ShinePhone app, see [Setup the Growatt device](https://github.com/robertzaage/GroBro/blob/main/CONFIGURATION.md#4-setup-the-growatt-device). With `GROWATT_CLOUD` on, the ShinePhone app keeps working.
+Set the MQTT server of your device to your hostname and port 7006 in the ShinePhone app, see [Point your device to the broker](https://github.com/robertzaage/GroBro/blob/main/CONFIGURATION.md#point-your-device-to-the-broker). With `GROWATT_CLOUD` on, the ShinePhone app keeps working.
 
 ## Check that it works
 

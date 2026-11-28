@@ -1,10 +1,70 @@
 # Configuration
 
-This guide sets up a dedicated Mosquitto instance with TLS for your Growatt devices and runs GroBro as container. If you use the Home Assistant add-on, configure the same options in the add-on UI instead of step 5. For a setup based on the Home Assistant Mosquitto add-on see [Example Setup with DuckDNS and HA-MQTT](#example-setup-with-duckdns-and-ha-mqtt).
+GroBro needs three things:
 
-## Setup
+1. **A broker with TLS** that your Growatt devices send their data to
+2. **Your devices pointing to that broker** instead of the Growatt Cloud
+3. **GroBro**, which connects that broker to the broker Home Assistant uses
 
-### 1. Prerequisites
+Pick the path that fits your setup:
+
+- [Path A: Home Assistant add-on](#path-a-home-assistant-add-on), with the Mosquitto broker add-on. The easiest way if you run Home Assistant OS
+- [Path B: Docker Compose](#path-b-docker-compose), a dedicated broker and GroBro next to an existing Home Assistant
+- [Path C: Docker by hand](#path-c-docker-by-hand), the same with plain `docker run`
+
+Then [point your device to the broker](#point-your-device-to-the-broker). All options are listed in the [option reference](#environment-variable-reference).
+
+Some dataloggers (e.g. ShineWeLink, MIN TL-XH, MOD) are dropped by Mosquitto. For them use EMQX as broker, see [troubleshooting](TROUBLESHOOTING.md#device-connects-but-mosquitto-drops-it).
+
+## Path A: Home Assistant add-on
+
+Install GroBro from this repository (see the [README](README.md#installation-as-add-on)) and set up the Mosquitto broker add-on with a TLS listener on port 7006. The example below uses DuckDNS for the hostname and certificate.
+
+### 1. Set up a DynDNS address and certificates
+There are many guides available on how to do this. I use a DuckDNS address and the DuckDNS add-on to create the certificates. Just follow their guide. Your certificate should then be located at `/ssl/fullchain.pem` and your key at `/ssl/privkey.pem`.
+
+### 2. Open the port in your router
+If you completed step 1, you should already know how to do this. Open port **7006** and redirect it to your Home Assistant instance. Example on a FritzBox:
+
+An open port makes your broker reachable from the internet, so only allow the logins from step 3. If your devices reach the broker through a local DNS rewrite (step 5), you don't need the open port at all.
+![Step 2](assets/example_setup_1.png)
+
+(It might also be possible to use the default MQTT TLS port **8883**. In that case, you must also change the port on your device as described in [Point your device to the broker](#point-your-device-to-the-broker). Alternatively, you can open external port **7006** and redirect it internally to **8883** — there are many ways to set it up 😉.)
+
+### 3. Set up the Mosquitto add-on
+You just need to create a new user.
+The username must be the serial number of your inverter. (If you are unsure, enable debug logging and check the logs while reconfiguring your inverter or Noah. You should see a line like `"checking auth cache for <username>"` in the logs.)
+
+The password is **Growatt**.
+
+With more than one device, create one user per device, each named after its serial with the password **Growatt**. GroBro itself only needs one user (`SOURCE_MQTT_USER`), it receives the messages of all devices on the broker. If a device is still missing, check the `Devices` attributes of the GroBro device in Home Assistant: a device that isn't listed there doesn't reach the broker, so check its server settings in the ShinePhone app.
+
+Make sure the certificate names from step 1 are correctly configured:
+![Step 3](assets/example_setup_2.png)
+
+Start your MQTT server on port **7006** (or on the default TLS port, as described above):
+![Step 3](assets/example_setup_3.png)
+
+### 4. Check the broker
+You can use MQTT Explorer (https://github.com/thomasnordquist/MQTT-Explorer) for this.  
+Make sure that **Validate certificate** and **Encryption** are enabled.  
+If you can log in, everything is working correctly!
+![Step 4](assets/example_setup_4.png)
+
+### 5. Optional: DNS rewrite
+To stay fully local, you can set up a DNS server (like AdGuard) to rewrite your `*.duckdns.org` address to the IP of your Home Assistant instance. The certificates will remain valid.
+
+### 6. Configure GroBro
+
+Set `SOURCE_MQTT_HOST` and `SOURCE_MQTT_PORT` to your hostname and port 7006 with `SOURCE_MQTT_TLS` on and the GroBro login, and `TARGET_MQTT_HOST` / `TARGET_MQTT_PORT` to the Mosquitto add-on (usually `homeassistant.local` and `1883`). The documentation tab of the add-on walks you through it.
+
+## Path B: Docker Compose
+
+The [authenticated Docker Compose example](examples/authenticated-compose/README.md) runs a dedicated TLS broker with logins and GroBro next to an existing Home Assistant broker. It keeps the GroBro data in a folder and verifies the broker certificate.
+
+## Path C: Docker by hand
+
+### 1. Certificates
 
 You have a valid Let’s Encrypt certificate.
 
@@ -24,7 +84,7 @@ So now you have:
 - `chain-full.pem` (cert chain including ISRG Root X2 certificate)
 - `privkey.pem` (private key)
 
-### 2. Mosquitto TLS Configuration
+### 2. Mosquitto TLS configuration
 
 Create a Mosquitto config file:
 ```
@@ -40,7 +100,7 @@ cafile /mosquitto/certs/root.pem
 allow_anonymous true
 ```
 
-### 3. Run the Mosquitto TLS Container
+### 3. Run the Mosquitto TLS container
 
 Make sure your volume mounts place the certs and config properly:
 ```
@@ -64,36 +124,7 @@ docker run --detach \
   docker.io/library/eclipse-mosquitto:latest
 ```
 
-### 4. Setup the Growatt Device
-
-There are two ways to point your device to your own MQTT server. In both cases you need the password, which is based on the current date:
-
-`growatt<YYYYMMDD>`
-
-#### Option A: ShinePhone app (Bluetooth)
-
-The ShinePhone app connects to the device via Bluetooth, so you need to be close to it.
-
-- **NEO and NOAH:** Open the device settings, tap `Wifi configuration` -> `Configuration` -> `Connect device` and open the `Advanced` settings.
-- **NEXA:** Go to `Grohome`, tap `+` in the upper right corner -> `Add device` -> `Balcony storage` -> `Nexa` and select the device you want to reconfigure. Open the `Advanced` settings.
-
-Replace `mqtt.growatt.com` with the address of your Mosquitto instance configured for TLS and set the port.
-
-#### Option B: openapi.growatt.com
-
-Open the [openapi.growatt.com](https://openapi.growatt.com) dashboard. Configuration cannot be performed at night when the inverter is off and not connected to the internet.
-
-![Step 1](assets/config_dashboard.png)
-
-Click `All Devices` in the `My Photovoltaic Devices` section. After that select the device you want to reconfigure and click `Datalogger Setting`.
-
-![Step 2](assets/config_menu.png)
-
-First enter the password. Only when entered correctly the settings can be modified. Select `Set Domain`, enter the hostname of your Mosquitto instance configured for TLS and save. Then select `Port`, enter the port and save again. Domain and port have to be saved separately, and it may take several attempts until the device picks up the new settings.
-
-Additionally: Block the device from accessing the internet after configuration to prevent it from reverting settings or syncing with the cloud.
-
-### 5. Run the GroBro HA Bridge
+### 4. Run GroBro
 
 This example demonstrates how to run the GroBro HA bridge with a dedicated TLS-secured Mosquitto instance for the Growatt device as the source, and a separate MQTT broker for Home Assistant as the target:
 ```bash
@@ -108,7 +139,34 @@ docker run --detach \
   ghcr.io/robertzaage/grobro:latest
 ```
 
-For a Linux deployment with an existing Home Assistant broker, see the [authenticated Docker Compose example](examples/authenticated-compose/README.md).
+## Point your device to the broker
+
+There are two ways to point your device to your own MQTT server. In both cases you need the password, which is based on the current date:
+
+`growatt<YYYYMMDD>`
+
+### Option A: ShinePhone app (Bluetooth)
+
+The ShinePhone app connects to the device via Bluetooth, so you need to be close to it.
+
+- **NEO and NOAH:** Open the device settings, tap `Wifi configuration` -> `Configuration` -> `Connect device` and open the `Advanced` settings.
+- **NEXA:** Go to `Grohome`, tap `+` in the upper right corner -> `Add device` -> `Balcony storage` -> `Nexa` and select the device you want to reconfigure. Open the `Advanced` settings.
+
+Replace `mqtt.growatt.com` with the address of your broker configured for TLS and set the port.
+
+### Option B: openapi.growatt.com
+
+Open the [openapi.growatt.com](https://openapi.growatt.com) dashboard. Configuration cannot be performed at night when the inverter is off and not connected to the internet.
+
+![Step 1](assets/config_dashboard.png)
+
+Click `All Devices` in the `My Photovoltaic Devices` section. After that select the device you want to reconfigure and click `Datalogger Setting`.
+
+![Step 2](assets/config_menu.png)
+
+First enter the password. Only when entered correctly the settings can be modified. Select `Set Domain`, enter the hostname of your broker configured for TLS and save. Then select `Port`, enter the port and save again. Domain and port have to be saved separately, and it may take several attempts until the device picks up the new settings.
+
+Additionally: Block the device from accessing the internet after configuration to prevent it from reverting settings or syncing with the cloud.
 
 ## Environment Variable Reference
 
@@ -182,6 +240,10 @@ The container is configured via environment variables. The Home Assistant add-on
 
 GroBro persists the device configs, the devices it detected behind dataloggers, the battery count, the last known sensor values (with `KEEP_LAST_VALUES`), support bundles and, with `DUMP_MESSAGES`, message dumps under `/config`. The Home Assistant add-on mounts this automatically; when running the plain Docker image, mount a volume to `/config` (e.g. `--volume ./grobro-config:/config`) so this data survives a container restart.
 
+### Running the container as another user
+
+The container runs as root by default. To run it as another user, pass `--user 1000:1000` (or `user:` in Compose) and make sure the folder mounted at `/config` belongs to that user. Existing folders created by an earlier root container need a `chown` first.
+
 ## Optional MQTT TLS verification
 
 GroBro connects to your brokers via TLS without verifying their certificates by default. You can enable verification independently for the source and target brokers:
@@ -215,85 +277,3 @@ there is no automatic insecure fallback. Verification with TLS disabled, or a CA
 file without verification, is rejected. The Growatt cloud forwarding connection
 and inverter-to-broker TLS behavior are unchanged. These options are not yet
 exposed through the Home Assistant add-on configuration UI.
-
-## Example Setup with DuckDNS and HA-MQTT
-
-### 1. Set up DynDNS Address and Certificates
-There are many guides available on how to do this. I use a DuckDNS address and the DuckDNS add-on to create the certificates. Just follow their guide. Your certificate should then be located at `/ssl/fullchain.pem` and your key at `/ssl/privkey.pem`.
-
-### 2. Open Port in Your Router and Redirect to Home Assistant
-If you completed step 1, you should already know how to do this. Open port **7006** and redirect it to your Home Assistant instance. Example on a FritzBox:
-![Step 2](assets/example_setup_1.png)
-
-(It might also be possible to use the default MQTT TLS port **8883**. In that case, you must also change the port on your device as described in [step 4](#4-setup-the-growatt-device) above. Alternatively, you can open external port **7006** and redirect it internally to **8883** — there are many ways to set it up 😉.)
-
-### 3. Set up HA-MQTT
-You just need to create a new user.
-The username must be the serial number of your inverter. (If you are unsure, enable debug logging and check the logs while reconfiguring your inverter or Noah. You should see a line like `"checking auth cache for <username>"` in the logs.)
-
-The password is **Growatt**.
-
-With more than one device, create one user per device, each named after its serial with the password **Growatt**. GroBro itself only needs one user (`SOURCE_MQTT_USER`), it receives the messages of all devices on the broker. If a device is still missing, check the `Devices` attributes of the GroBro device in Home Assistant: a device that isn't listed there doesn't reach the broker, so check its server settings in the ShinePhone app.
-
-Make sure the certificate names from step 1 are correctly configured:
-![Step 3](assets/example_setup_2.png)
-
-Start your MQTT server on port **7006** (or on the default TLS port, as described above):
-![Step 3](assets/example_setup_3.png)
-
-### 4. Check If Everything Works
-You can use MQTT Explorer (https://github.com/thomasnordquist/MQTT-Explorer) for this.  
-Make sure that **Validate certificate** and **Encryption** are enabled.  
-If you can log in, everything is working correctly!
-![Step 4](assets/example_setup_4.png)
-
-### 5. Optional: DNS Rewrite
-To stay fully local, you can set up a DNS server (like AdGuard) to rewrite your `*.duckdns.org` address to the IP of your Home Assistant instance. The certificates will remain valid.
-
-
-## Hardware Safety & Best Practices (NEXA 2000 & NOAH 2000)
-
-### 1. High-Frequency Modbus Writing (Shadow RAM)
-A common concern for users creating dynamic "Zero Export" automations in Home Assistant is that updating power limits every few seconds might destroy the device's Flash/EEPROM memory.
-
-According to internal Growatt R&D information, **high-frequency Modbus writes for dynamic power control are 100% hardware-safe**, provided you use the Time Slot registers.
-
-Both the Nexa 2000 and NOAH 2000 utilize a highly optimized **"Shadow RAM / Lazy Write"** mechanism. When GroBro sends a Modbus write command to the power settings, the MCU immediately applies this value to the volatile RAM, adjusting the output instantly *without* triggering physical EEPROM erase/write cycles. The system only commits these RAM values into the non-volatile EEPROM during a graceful system shutdown. Therefore, updating parameters like `slot1_power` every 30 seconds generates literally zero wear on the flash memory over the lifetime of the device.
-
-### 2. Recommended "Zero Export" Setup via Home Assistant
-To ensure a reliable and clean local control loop without relying on cloud APIs, the following setup is highly recommended by Growatt engineers for HA users:
-
-**The Fail-Safe Baseline (Do this once):**
-*   Set `default_power` (Reg 322) to a conservative, fixed value (e.g., 100W or 150W).
-*   *Why?* Because dynamic values are only stored in RAM, a sudden power loss will wipe them. If the device reboots and Home Assistant is offline, the inverter will safely fall back to this basic household load baseline stored in the EEPROM.
-
-**Configure Static Slot Parameters (Do this once):**
-To keep Modbus traffic clean and reduce unnecessary bus load, configure the static parameters on Slot 1 just once:
-*   `slot1_start_time` (Reg 254) = 00:00
-*   `slot1_end_time` (Reg 255) = 23:59
-*   `slot1_mode` (Reg 256) = 0 (Load First)
-*   `slot1_enabled` (Reg 258) = 1 (ON)
-
-**The Dynamic Control (Automation Loop):**
-*   Let your Home Assistant automation continuously update **only** `slot1_power` (Reg 257) based on your local smart meter readings.
-*   NEXA only: Values above 800W require the `Power+` switch (Reg 325) to be enabled, otherwise the device rejects them.
-
-**Alternative: Smart Mode with your own meter (experimental):**
-Instead of calculating the output yourself, you can pass the readings of your meter to the device and let its `Smart Mode` follow your grid connection, see [Smart meter readings for NOAH and NEXA](HOME_ASSISTANT.md#smart-meter-readings-for-noah-and-nexa). Setting `slot1_power` yourself is more precise, the Smart Mode is simpler to set up.
-
-### 3. Important Safety Warning Regarding AC Charging (Nexa 2000)
-Currently, dynamic adjustment of AC charging power (up to 700W) is handled entirely internally by the MCU via a closed-loop algorithm based on grid conditions. **There is no exposed Modbus register for third-party control over the AC charging limit.**
-
-*   Do **not** attempt to reverse-engineer or force write custom values to the charging controller limits.
-*   Accidentally bypassing the native BMS and charging electronics limits can result in catastrophic hardware failure, severe thermal runaway, or an explosion/fire hazard. Let the native electronics make the final call on charging.
-
-*(Note: The technical insights in this section were provided by a Growatt employee acting out of personal enthusiasm for the Home Assistant community. Growatt does not officially support this project at this time, and these insights do not represent official company directives).*
-
-### 4. NEO Inverter Power Switch (Register 0)
-The NEO holding-register map exposes an **Inverter Power** switch on register 0 (function `0x06` Modbus write, value `0x0000` = OFF, `0x0001` = ON). This is the same command Growatt's cloud sends when the user taps on/off in ShinePhone, and it works against the local broker without an active cloud session.
-
-Use it when you need a true off — the existing `output_power_limit` (Reg 3) enforces a hardware floor of ~30 W at 0 %, so it can't fully stop AC output. The on/off switch can.
-
-Caveats:
-*   EEPROM-wear characteristics of register 0 are not documented. Until verified, treat it as a coarse-grained control: occasional automation triggers (e.g., negative grid pricing, export caps), not high-frequency dynamic control. Use `output_power_limit` for continuous setpoint loops.
-*   After an OFF, the inverter takes several seconds to actually drop AC output (cloud-style command propagation delay). The HA-side `Inverter_Status` sensor (`StandbyStatus`/`NormalStatus`) reflects the real state.
