@@ -13,7 +13,7 @@ from typing import Callable
 import paho.mqtt.client as mqtt
 from paho.mqtt.client import MQTTMessage
 
-from grobro import model, settings
+from grobro import detection, model, settings
 from grobro.grobro import parser
 from grobro.grobro.builder import append_crc
 from grobro.grobro.builder import scramble
@@ -402,6 +402,7 @@ class Client(CloudForwardMixin):
                     get_device_type_name(modbus_device_id),
                     modbus_device_id,
                 )
+        detection.save_if_changed()
         return known_registers
 
     def _publish_holding_registers(self, modbus_device_id: str, known_registers, modbus_message: GrowattModbusMessage):

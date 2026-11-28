@@ -20,7 +20,7 @@ from typing import Callable, Optional
 import paho.mqtt.client as mqtt
 
 import grobro.model as model
-from grobro import settings
+from grobro import detection, settings
 from grobro.ha.bridge import BridgeMixin
 from grobro.ha.commands import COMMAND_PLATFORMS, CommandsMixin
 from grobro.ha.discovery import DiscoveryMixin
@@ -100,6 +100,8 @@ class Client(DiscoveryMixin, StateMixin, ValueCacheMixin, CommandsMixin, BridgeM
         except OSError as e:
             LOG.warning("Cannot create config dir %s, persistence disabled: %s", settings.CONFIG_DIR, e)
 
+        # Detected devices first, the register maps decide what the value cache keeps
+        detection.load()
         # Load from cached files
         cached_files = os.listdir(settings.CONFIG_DIR) if os.path.isdir(settings.CONFIG_DIR) else []
         for fname in cached_files:
