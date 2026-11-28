@@ -1670,3 +1670,40 @@ class TestKeepLastValuesDisabled:
         ha_client._client.publish.reset_mock()
         ha_client._publish_offline_values(self.DEVICE)
         assert self._last_state(ha_client) is None
+
+
+class TestFaultEvents:
+    def _events(self, ha_client, device_id, payloads, monkeypatch, family=None):
+        from grobro.model import growatt_registers as regs
+        from grobro.model.growatt_registers import HomeAssistantInputRegister
+        if family:
+            monkeypatch.setitem(regs.DETECTED_DEVICES, device_id, family)
+        events = []
+        for payload in payloads:
+            ha_client._client.publish.reset_mock()
+            ha_client.publish_input_register(HomeAssistantInputRegister(device_id=device_id, payload=payload))
+            events += [json.loads(c.args[1]) for c in ha_client._client.publish.call_args_list if c.args[0] == f"homeassistant/grobro/{device_id}/event"]
+        return events
+
+    def test_fault_warning_and_cleared(self, ha_client, monkeypatch):
+        from grobro.model import growatt_registers as regs
+        events = self._events(ha_client, "HAQ0000TEST0009", [
+            {"System_Status": 0, "Fault_code": 0},
+            {"Fault_code": 7},
+            {"Fault_code": 7},
+            {"Fault_code": 0, "Warning_code": 1},
+            {"Fault_code": 0, "Warning_code": 0, "Fault_value": 0},
+        ], monkeypatch, ("SPF", regs.KNOWN_SPF_REGISTERS))
+        assert [e["event_type"] for e in events] == ["fault", "warning", "cleared"]
+        assert events[0] == {"event_type": "fault", "code": 7, "text": "Overload (7)"}
+
+    def test_event_entity_is_discovered(self, ha_client):
+        device_id = "HAQ0000TEST0010"
+        ha_client._publish_device_discovery(device_id)
+        payload = next(json.loads(c.args[1]) for c in ha_client._client.publish.call_args_list if c.args[0] == f"homeassistant/device/{device_id}/config")
+        event = payload["cmps"][f"grobro_{device_id}_fault_event"]
+        assert event["platform"] == "event"
+        assert event["event_types"] == ["fault", "warning", "cleared"]
+
+    def test_devices_without_fault_codes_get_no_events(self, ha_client, monkeypatch):
+        assert self._events(ha_client, "0PVP0000TEST0011", [{"tot_bat_soc_pct": 50}], monkeypatch) == []

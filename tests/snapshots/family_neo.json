@@ -779,7 +779,7 @@ true
 ],
 [
 "homeassistant/device/QMN000SNAP00001/config",
-"@068bf8e54d48",
+"@80aeab363af3",
 true
 ],
 [
@@ -796,6 +796,11 @@ true
 "homeassistant/grobro/QMN000SNAP00001/availability",
 "online",
 true
+],
+[
+"homeassistant/grobro/QMN000SNAP00001/event",
+"{\"event_type\": \"fault\", \"code\": 3, \"text\": \"Code 3\"}",
+false
 ],
 [
 "homeassistant/grobro/QMN000SNAP00001/state",
@@ -2249,7 +2254,7 @@ true
 ],
 [
 "homeassistant/device/QMN000SNAP00001/config",
-"@068bf8e54d48",
+"@80aeab363af3",
 true
 ],
 [
@@ -2269,7 +2274,7 @@ false
 ]
 ],
 "payloads": {
-"@068bf8e54d48": {
+"@80aeab363af3": {
 "avty": [
 {
 "t": "homeassistant/grobro/QMN000SNAP00001/availability"
@@ -2739,6 +2744,18 @@ false
 "type": "sensor",
 "unique_id": "grobro_QMN000SNAP00001_cmd_wifi_signal_strength",
 "unit_of_measurement": "dBm"
+},
+"grobro_QMN000SNAP00001_fault_event": {
+"event_types": [
+"fault",
+"warning",
+"cleared"
+],
+"icon": "mdi:alert-circle-outline",
+"name": "Fault",
+"platform": "event",
+"state_topic": "homeassistant/grobro/QMN000SNAP00001/event",
+"unique_id": "grobro_QMN000SNAP00001_fault_event"
 },
 "grobro_QMN000SNAP00001_restart_datalogger": {
 "command_topic": "homeassistant/config/grobro/QMN000SNAP00001/32/set",

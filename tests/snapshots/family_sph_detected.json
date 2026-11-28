@@ -1312,7 +1312,7 @@ true
 ],
 [
 "homeassistant/device/XYZ000SNAP00001/config",
-"@2764a6fef030",
+"@4623f659cd7a",
 true
 ],
 [
@@ -1329,6 +1329,11 @@ true
 "homeassistant/grobro/XYZ000SNAP00001/availability",
 "online",
 true
+],
+[
+"homeassistant/grobro/XYZ000SNAP00001/event",
+"{\"event_type\": \"fault\", \"code\": 55, \"text\": \"Code 55\"}",
+false
 ],
 [
 "homeassistant/grobro/XYZ000SNAP00001/state",
@@ -2897,7 +2902,7 @@ true
 ],
 [
 "homeassistant/device/XYZ000SNAP00001/config",
-"@2764a6fef030",
+"@4623f659cd7a",
 true
 ],
 [
@@ -2917,7 +2922,7 @@ false
 ]
 ],
 "payloads": {
-"@2764a6fef030": {
+"@4623f659cd7a": {
 "avty": [
 {
 "t": "homeassistant/grobro/XYZ000SNAP00001/availability"
@@ -4095,6 +4100,18 @@ false
 "state_topic": "homeassistant/config/grobro/XYZ000SNAP00001/31/get",
 "type": "text",
 "unique_id": "grobro_XYZ000SNAP00001_cmd_system_time"
+},
+"grobro_XYZ000SNAP00001_fault_event": {
+"event_types": [
+"fault",
+"warning",
+"cleared"
+],
+"icon": "mdi:alert-circle-outline",
+"name": "Fault",
+"platform": "event",
+"state_topic": "homeassistant/grobro/XYZ000SNAP00001/event",
+"unique_id": "grobro_XYZ000SNAP00001_fault_event"
 },
 "grobro_XYZ000SNAP00001_restart_datalogger": {
 "command_topic": "homeassistant/config/grobro/XYZ000SNAP00001/32/set",

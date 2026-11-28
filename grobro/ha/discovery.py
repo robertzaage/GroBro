@@ -12,7 +12,7 @@ from grobro import settings, version
 from grobro.ha.bridge import bridge_id
 from grobro.ha.commands import supports_meter_reading
 from grobro.ha.firmware import _COMBINED_FIRMWARE_PREFIXES
-from grobro.ha.state import _bat_count_known, _get_bat_number, _has_status_summary, _resolve_max_bat
+from grobro.ha.state import _bat_count_known, _get_bat_number, _has_status_summary, _resolve_max_bat, has_fault_events
 from grobro.model.growatt_registers import (
     DETECTED_DEVICES,
     GENERIC_DATALOGGER_PREFIXES,
@@ -236,6 +236,18 @@ class DiscoveryMixin:
                 "value_template": "{{ value_json['Status_Summary'] | default('unknown') }}",
                 "unique_id": summary_uid,
                 "icon": "mdi:information-outline",
+            }
+
+        # Fault events for automations: a new fault code, new warnings or a cleared fault
+        if has_fault_events(known_registers):
+            event_uid = f"grobro_{device_id}_fault_event"
+            cmps[event_uid] = {
+                "platform": "event",
+                "name": "Fault",
+                "state_topic": f"{settings.HA_BASE_TOPIC}/grobro/{device_id}/event",
+                "event_types": ["fault", "warning", "cleared"],
+                "unique_id": event_uid,
+                "icon": "mdi:alert-circle-outline",
             }
 
         # Combined battery serial entities (NOAH only — has _ser_part_ registers)

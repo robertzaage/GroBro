@@ -97,6 +97,8 @@ class Client(DiscoveryMixin, StateMixin, ValueCacheMixin, CommandsMixin, BridgeM
         self._neo_pv_count: dict[str, int] = {}
         # Last known status, derating, fault and warning values per device, see STATUS_KEYS
         self._status_inputs: dict[str, dict] = {}
+        # Last fault code and warnings per device, for the fault events
+        self._fault_states: dict[str, tuple[int, set[str]]] = {}
 
         # Values to publish for keys missing from a payload, per device,
         # persisted to disk so they survive both GroBro and HA restarts.

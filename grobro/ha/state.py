@@ -115,6 +115,10 @@ def _has_status_summary(known_registers) -> bool:
 STATUS_KEYS = ("Inverter_Status", "System_Status", "Derating_Mode", "Fault_code")
 
 
+def has_fault_events(known_registers) -> bool:
+    return bool(known_registers) and "Fault_code" in known_registers.input_registers
+
+
 def _status_summary(payload: dict, known_registers=None) -> str | None:
     """Combine status, derating reason, fault code and warnings into one readable text."""
     status = payload.get("Inverter_Status", payload.get("System_Status"))
@@ -256,6 +260,7 @@ class StateMixin:
             if payload.get(key) is not None:
                 status_inputs[key] = payload[key]
         status_summary = _status_summary(status_inputs, known_registers)
+        self._publish_fault_events(device_id, status_inputs, known_registers)
         if status_summary:
             payload["Status_Summary"] = status_summary
 
@@ -305,6 +310,27 @@ class StateMixin:
             # Republish the discovery with the new version, without clearing it first
             self._discovery_payload_cache.pop(state.device_id, None)
         return HomeAssistantInputRegister(device_id=state.device_id, payload={**state.payload, "fw_version": firmware_version})
+
+    def _publish_fault_events(self, device_id: str, status_inputs: dict, known_registers) -> None:
+        """Fault event entity: a new fault code, new warnings or a cleared fault."""
+        if not has_fault_events(known_registers):
+            return
+        fault = status_inputs.get("Fault_code")
+        fault = int(fault) if isinstance(fault, (int, float)) else 0
+        warnings = set(warning_texts(known_registers, status_inputs))
+        previous_fault, previous_warnings = self._fault_states.get(device_id, (0, set()))
+        self._fault_states[device_id] = (fault, warnings)
+        topic = f"{settings.HA_BASE_TOPIC}/grobro/{device_id}/event"
+        events = []
+        if fault > 0 and fault != previous_fault:
+            events.append({"event_type": "fault", "code": fault, "text": fault_text(known_registers, fault)})
+        new_warnings = sorted(warnings - previous_warnings)
+        if new_warnings:
+            events.append({"event_type": "warning", "text": ", ".join(new_warnings)})
+        if (previous_fault > 0 or previous_warnings) and fault == 0 and not warnings:
+            events.append({"event_type": "cleared"})
+        for event in events:
+            self._client.publish(topic, json.dumps(event))
 
     def publish_holding_register_input(self, ha_input: HomeAssistantHoldingRegisterInput):
         try:

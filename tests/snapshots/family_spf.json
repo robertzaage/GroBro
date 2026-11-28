@@ -609,7 +609,7 @@ true
 ],
 [
 "homeassistant/device/HAQ000SNAP00001/config",
-"@ed68b3a767ef",
+"@43321e2d3b2e",
 true
 ],
 [
@@ -626,6 +626,16 @@ true
 "homeassistant/grobro/HAQ000SNAP00001/availability",
 "online",
 true
+],
+[
+"homeassistant/grobro/HAQ000SNAP00001/event",
+"{\"event_type\": \"fault\", \"code\": 4, \"text\": \"Battery voltage low (4)\"}",
+false
+],
+[
+"homeassistant/grobro/HAQ000SNAP00001/event",
+"{\"event_type\": \"warning\", \"text\": \"Battery overcharged, Fan lock, Host lost, Overload, Parallel version different\"}",
+false
 ],
 [
 "homeassistant/grobro/HAQ000SNAP00001/state",
@@ -1544,7 +1554,7 @@ true
 ],
 [
 "homeassistant/device/HAQ000SNAP00001/config",
-"@ed68b3a767ef",
+"@43321e2d3b2e",
 true
 ],
 [
@@ -1631,111 +1641,7 @@ false
 "Warning_code": 11,
 "Warning_value": 25
 },
-"@83da8ca7f104": {
-"Status_Summary": "PV & Grid Supporting Loads – Battery voltage low (4) – Fan lock, Battery overcharged, Overload, Parallel version different, Host lost",
-"System_Status": "PV & Grid Supporting Loads"
-},
-"@cdd5d97498d4": {
-"avty": [
-{
-"t": "homeassistant/grobro/bridge/availability"
-}
-],
-"cmps": {
-"grobro_bridge_decode_errors": {
-"entity_category": "diagnostic",
-"icon": "mdi:alert-circle-outline",
-"name": "Decode Errors",
-"platform": "sensor",
-"state_class": "total_increasing",
-"state_topic": "homeassistant/grobro/grobro_bridge/state",
-"unique_id": "grobro_bridge_decode_errors",
-"value_template": "{{ value_json.decode_errors }}"
-},
-"grobro_bridge_devices": {
-"icon": "mdi:solar-power-variant",
-"json_attributes_topic": "homeassistant/grobro/grobro_bridge/devices",
-"name": "Devices",
-"platform": "sensor",
-"state_class": "measurement",
-"state_topic": "homeassistant/grobro/grobro_bridge/state",
-"unique_id": "grobro_bridge_devices",
-"value_template": "{{ value_json.devices }}"
-},
-"grobro_bridge_last_support_bundle": {
-"entity_category": "diagnostic",
-"icon": "mdi:file-document-outline",
-"name": "Last Support Bundle",
-"platform": "sensor",
-"state_topic": "homeassistant/grobro/grobro_bridge/state",
-"unique_id": "grobro_bridge_last_support_bundle",
-"value_template": "{{ value_json.last_support_bundle | default('none', true) }}"
-},
-"grobro_bridge_messages": {
-"entity_category": "diagnostic",
-"icon": "mdi:message-processing-outline",
-"name": "Messages Received",
-"platform": "sensor",
-"state_class": "total_increasing",
-"state_topic": "homeassistant/grobro/grobro_bridge/state",
-"unique_id": "grobro_bridge_messages",
-"value_template": "{{ value_json.messages }}"
-},
-"grobro_bridge_source_connected": {
-"device_class": "connectivity",
-"entity_category": "diagnostic",
-"name": "Device Broker",
-"platform": "binary_sensor",
-"state_topic": "homeassistant/grobro/grobro_bridge/state",
-"unique_id": "grobro_bridge_source_connected",
-"value_template": "{{ value_json.source_connected }}"
-},
-"grobro_bridge_started": {
-"device_class": "timestamp",
-"entity_category": "diagnostic",
-"name": "Started",
-"platform": "sensor",
-"state_topic": "homeassistant/grobro/grobro_bridge/state",
-"unique_id": "grobro_bridge_started",
-"value_template": "{{ value_json.started }}"
-},
-"grobro_bridge_support_bundle": {
-"command_topic": "homeassistant/button/grobro/grobro_bridge/support_bundle/set",
-"entity_category": "diagnostic",
-"icon": "mdi:lifebuoy",
-"name": "Create Support Bundle",
-"platform": "button",
-"unique_id": "grobro_bridge_support_bundle"
-},
-"grobro_bridge_update": {
-"platform": "update"
-},
-"grobro_bridge_version": {
-"entity_category": "diagnostic",
-"icon": "mdi:tag-outline",
-"name": "Version",
-"platform": "sensor",
-"state_topic": "homeassistant/grobro/grobro_bridge/state",
-"unique_id": "grobro_bridge_version",
-"value_template": "{{ value_json.version }}"
-}
-},
-"dev": {
-"identifiers": [
-"grobro_bridge"
-],
-"manufacturer": "GroBro",
-"model": "Growatt MQTT Bridge",
-"name": "GroBro",
-"sw_version": "0.0.0-test"
-},
-"o": {
-"name": "grobro",
-"sw": "0.0.0-test",
-"url": "https://github.com/robertzaage/GroBro"
-}
-},
-"@ed68b3a767ef": {
+"@43321e2d3b2e": {
 "avty": [
 {
 "t": "homeassistant/grobro/HAQ000SNAP00001/availability"
@@ -2667,6 +2573,18 @@ false
 "type": "text",
 "unique_id": "grobro_HAQ000SNAP00001_cmd_system_time"
 },
+"grobro_HAQ000SNAP00001_fault_event": {
+"event_types": [
+"fault",
+"warning",
+"cleared"
+],
+"icon": "mdi:alert-circle-outline",
+"name": "Fault",
+"platform": "event",
+"state_topic": "homeassistant/grobro/HAQ000SNAP00001/event",
+"unique_id": "grobro_HAQ000SNAP00001_fault_event"
+},
 "grobro_HAQ000SNAP00001_restart_datalogger": {
 "command_topic": "homeassistant/config/grobro/HAQ000SNAP00001/32/set",
 "icon": "mdi:restart",
@@ -2708,6 +2626,110 @@ false
 "name": "Growatt HAQ000SNAP00001",
 "serial_number": "HAQ000SNAP00001",
 "via_device": "grobro_bridge"
+},
+"o": {
+"name": "grobro",
+"sw": "0.0.0-test",
+"url": "https://github.com/robertzaage/GroBro"
+}
+},
+"@83da8ca7f104": {
+"Status_Summary": "PV & Grid Supporting Loads – Battery voltage low (4) – Fan lock, Battery overcharged, Overload, Parallel version different, Host lost",
+"System_Status": "PV & Grid Supporting Loads"
+},
+"@cdd5d97498d4": {
+"avty": [
+{
+"t": "homeassistant/grobro/bridge/availability"
+}
+],
+"cmps": {
+"grobro_bridge_decode_errors": {
+"entity_category": "diagnostic",
+"icon": "mdi:alert-circle-outline",
+"name": "Decode Errors",
+"platform": "sensor",
+"state_class": "total_increasing",
+"state_topic": "homeassistant/grobro/grobro_bridge/state",
+"unique_id": "grobro_bridge_decode_errors",
+"value_template": "{{ value_json.decode_errors }}"
+},
+"grobro_bridge_devices": {
+"icon": "mdi:solar-power-variant",
+"json_attributes_topic": "homeassistant/grobro/grobro_bridge/devices",
+"name": "Devices",
+"platform": "sensor",
+"state_class": "measurement",
+"state_topic": "homeassistant/grobro/grobro_bridge/state",
+"unique_id": "grobro_bridge_devices",
+"value_template": "{{ value_json.devices }}"
+},
+"grobro_bridge_last_support_bundle": {
+"entity_category": "diagnostic",
+"icon": "mdi:file-document-outline",
+"name": "Last Support Bundle",
+"platform": "sensor",
+"state_topic": "homeassistant/grobro/grobro_bridge/state",
+"unique_id": "grobro_bridge_last_support_bundle",
+"value_template": "{{ value_json.last_support_bundle | default('none', true) }}"
+},
+"grobro_bridge_messages": {
+"entity_category": "diagnostic",
+"icon": "mdi:message-processing-outline",
+"name": "Messages Received",
+"platform": "sensor",
+"state_class": "total_increasing",
+"state_topic": "homeassistant/grobro/grobro_bridge/state",
+"unique_id": "grobro_bridge_messages",
+"value_template": "{{ value_json.messages }}"
+},
+"grobro_bridge_source_connected": {
+"device_class": "connectivity",
+"entity_category": "diagnostic",
+"name": "Device Broker",
+"platform": "binary_sensor",
+"state_topic": "homeassistant/grobro/grobro_bridge/state",
+"unique_id": "grobro_bridge_source_connected",
+"value_template": "{{ value_json.source_connected }}"
+},
+"grobro_bridge_started": {
+"device_class": "timestamp",
+"entity_category": "diagnostic",
+"name": "Started",
+"platform": "sensor",
+"state_topic": "homeassistant/grobro/grobro_bridge/state",
+"unique_id": "grobro_bridge_started",
+"value_template": "{{ value_json.started }}"
+},
+"grobro_bridge_support_bundle": {
+"command_topic": "homeassistant/button/grobro/grobro_bridge/support_bundle/set",
+"entity_category": "diagnostic",
+"icon": "mdi:lifebuoy",
+"name": "Create Support Bundle",
+"platform": "button",
+"unique_id": "grobro_bridge_support_bundle"
+},
+"grobro_bridge_update": {
+"platform": "update"
+},
+"grobro_bridge_version": {
+"entity_category": "diagnostic",
+"icon": "mdi:tag-outline",
+"name": "Version",
+"platform": "sensor",
+"state_topic": "homeassistant/grobro/grobro_bridge/state",
+"unique_id": "grobro_bridge_version",
+"value_template": "{{ value_json.version }}"
+}
+},
+"dev": {
+"identifiers": [
+"grobro_bridge"
+],
+"manufacturer": "GroBro",
+"model": "Growatt MQTT Bridge",
+"name": "GroBro",
+"sw_version": "0.0.0-test"
 },
 "o": {
 "name": "grobro",
