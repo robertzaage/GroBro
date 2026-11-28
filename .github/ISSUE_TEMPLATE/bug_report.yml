@@ -1,0 +1,43 @@
+name: Bug report
+description: GroBro crashes, loses the connection or behaves wrong. For wrong values of a device use the device report
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: GroBro version
+      description: Shown as `Version` on the GroBro device in Home Assistant
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: Installation
+      options:
+        - Home Assistant add-on
+        - Docker / container
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Devices
+      description: Models and dataloggers, e.g. NOAH 2000, NEO 800M-X
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+      description: What you did, what you expected and what happened instead
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Relevant log lines, ideally with `LOG_LEVEL` set to `DEBUG`. Remove passwords, hostnames and serials
+      render: text
+  - type: textarea
+    id: bundle
+    attributes:
+      label: Support bundle
+      description: Press `Create Support Bundle` on the GroBro device in Home Assistant and attach the file from the `support` folder of the GroBro config folder. Serials are masked, please check the file before attaching it.

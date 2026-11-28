@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and setup help
+    url: https://github.com/robertzaage/GroBro/discussions
+    about: Setup, certificates, brokers and general questions are answered in the discussions
+  - name: Troubleshooting guide
+    url: https://github.com/robertzaage/GroBro/blob/main/TROUBLESHOOTING.md
+    about: Common connection and TLS problems

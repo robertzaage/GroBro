@@ -1,0 +1,20 @@
+name: Feature request
+description: A new feature, control or device
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What would you like GroBro to do?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: What you want to achieve with it, e.g. an automation you have in mind
+  - type: input
+    id: device
+    attributes:
+      label: Devices
+      description: For device features, the model and datalogger. Register documentation or message dumps help a lot
