@@ -110,6 +110,12 @@ def fault_text(known_registers: Optional[GroBroRegisters], code: int) -> str:
     return f"{text} ({code})" if text else f"Code {code}"
 
 
+def warning_keys(known_registers: Optional[GroBroRegisters]) -> list[str]:
+    """Payload keys holding warning bits."""
+    _, warnings = _tables(known_registers)
+    return [key for key, _ in warnings]
+
+
 def warning_texts(known_registers: Optional[GroBroRegisters], payload: dict) -> list[str]:
     """Readable texts of all active warning bits in a payload."""
     _, warnings = _tables(known_registers)

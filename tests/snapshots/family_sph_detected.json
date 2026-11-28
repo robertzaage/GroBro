@@ -2022,7 +2022,7 @@ true
 ],
 [
 "homeassistant/grobro/XYZ000SNAP00001/state",
-"{\"Ppv\":1}",
+"{\"Ppv\":1,\"Status_Summary\":\"Waiting \\u2013 Code 55\"}",
 false
 ],
 [
@@ -2912,7 +2912,7 @@ true
 ],
 [
 "homeassistant/grobro/XYZ000SNAP00001/state",
-"{\"Ppv\":1}",
+"{\"Ppv\":1,\"Status_Summary\":\"Waiting \\u2013 Code 55\"}",
 false
 ]
 ],

@@ -3063,7 +3063,7 @@ true
 ],
 [
 "homeassistant/grobro/VWQ000SNAP00001/state",
-"{\"Inverter_Status\":\"NormalStatus\",\"Status_Summary\":\"Normal\"}",
+"{\"Inverter_Status\":\"NormalStatus\",\"Status_Summary\":\"Normal \\u2013 Code 10\"}",
 false
 ],
 [
@@ -4428,7 +4428,7 @@ true
 ],
 [
 "homeassistant/grobro/VWQ000SNAP00001/state",
-"{\"Inverter_Status\":\"NormalStatus\",\"Status_Summary\":\"Normal\"}",
+"{\"Inverter_Status\":\"NormalStatus\",\"Status_Summary\":\"Normal \\u2013 Code 10\"}",
 false
 ]
 ],

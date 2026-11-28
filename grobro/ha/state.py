@@ -7,7 +7,7 @@ import logging
 from typing import Optional
 
 from grobro import settings
-from grobro.model.growatt_codes import fault_text, warning_texts
+from grobro.model.growatt_codes import fault_text, warning_keys, warning_texts
 from grobro.model.growatt_registers import (
     HomeAssistantHoldingRegisterInput,
     HomeAssistantInputRegister,
@@ -101,6 +101,11 @@ def _has_status_summary(known_registers) -> bool:
     regs = known_registers.input_registers
     has_status = "Inverter_Status" in regs or "System_Status" in regs
     return has_status and ("Derating_Mode" in regs or "Fault_code" in regs)
+
+
+# Inputs of the status summary. They can arrive in different frames (SPH: status in
+# 1000-1124, derating and fault code in 0-124), so the last known values are combined.
+STATUS_KEYS = ("Inverter_Status", "System_Status", "Derating_Mode", "Fault_code")
 
 
 def _status_summary(payload: dict, known_registers=None) -> Optional[str]:
@@ -238,7 +243,11 @@ class StateMixin:
                 if reg:
                     payload[key] = map_enum_value(reg, value)
 
-        status_summary = _status_summary(payload, known_registers)
+        status_inputs = self._status_inputs.setdefault(device_id, {})
+        for key in STATUS_KEYS + tuple(warning_keys(known_registers)):
+            if payload.get(key) is not None:
+                status_inputs[key] = payload[key]
+        status_summary = _status_summary(status_inputs, known_registers)
         if status_summary:
             payload["Status_Summary"] = status_summary
 

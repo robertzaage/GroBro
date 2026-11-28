@@ -3358,7 +3358,7 @@ true
 ],
 [
 "homeassistant/grobro/VWQ000SNAP00002/state",
-"{\"Inverter_Status_Mode\":\"Self-test mode, optional\"}",
+"{\"Inverter_Status_Mode\":\"Self-test mode, optional\",\"Status_Summary\":\"Standby \\u2013 Code 3\"}",
 false
 ],
 [
@@ -4868,7 +4868,7 @@ true
 ],
 [
 "homeassistant/grobro/VWQ000SNAP00002/state",
-"{\"Inverter_Status_Mode\":\"Self-test mode, optional\"}",
+"{\"Inverter_Status_Mode\":\"Self-test mode, optional\",\"Status_Summary\":\"Standby \\u2013 Code 3\"}",
 false
 ]
 ],

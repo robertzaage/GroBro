@@ -85,6 +85,8 @@ class Client(DiscoveryMixin, StateMixin, ValueCacheMixin, CommandsMixin, BridgeM
         # Last published holding register values, needed to update packed registers
         self._holding_values: dict[tuple[str, str], str] = {}
         self._neo_pv_count: dict[str, int] = {}
+        # Last known status, derating, fault and warning values per device, see STATUS_KEYS
+        self._status_inputs: dict[str, dict] = {}
 
         # Values to publish for keys missing from a payload, per device,
         # persisted to disk so they survive both GroBro and HA restarts.

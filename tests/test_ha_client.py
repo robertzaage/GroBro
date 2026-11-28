@@ -1315,6 +1315,22 @@ class TestFaultAndWarningTexts:
         payload = {"Inverter_Status": "Fault", "Fault_code": 5}
         assert _status_summary(payload, KNOWN_SPH_REGISTERS) == "Fault – Error 104 (5)"
 
+    def test_sph_status_combines_frames(self, ha_client, monkeypatch):
+        """SPH sends the status (1000-1124) and the fault code (0-124) in different frames."""
+        from grobro.model import growatt_registers as regs
+        from grobro.model.growatt_registers import HomeAssistantInputRegister
+        device_id = "XYZ0000TEST0002"
+        monkeypatch.setitem(regs.DETECTED_DEVICES, device_id, ("SPH", regs.KNOWN_SPH_REGISTERS))
+
+        def summary(payload):
+            ha_client.publish_input_register(HomeAssistantInputRegister(device_id=device_id, payload=payload))
+            published = {c.args[0]: c.args[1] for c in ha_client._client.publish.call_args_list}
+            return json.loads(published[f"homeassistant/grobro/{device_id}/state"]).get("Status_Summary")
+
+        assert summary({"Fault_code": 26, "Derating_Mode": 0}) is None
+        assert summary({"Inverter_Status": 3}) == "Fault – PV isolation low (26)"
+        assert summary({"Fault_code": 0, "Derating_Mode": 0}) == "Fault"
+
     def test_spf_fault_and_warning_texts(self):
         from grobro.ha.state import _status_summary
         from grobro.model.growatt_registers import KNOWN_SPF_REGISTERS

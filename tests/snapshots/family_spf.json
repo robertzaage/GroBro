@@ -920,7 +920,7 @@ true
 ],
 [
 "homeassistant/grobro/HAQ000SNAP00001/state",
-"{\"System_Status\":\"PV & Grid Supporting Loads\",\"Status_Summary\":\"PV & Grid Supporting Loads\"}",
+"@83da8ca7f104",
 false
 ],
 [
@@ -1355,7 +1355,7 @@ true
 ],
 [
 "homeassistant/grobro/HAQ000SNAP00001/state",
-"{\"System_Status\":\"PV & Grid Supporting Loads\",\"Status_Summary\":\"PV & Grid Supporting Loads\"}",
+"@83da8ca7f104",
 false
 ]
 ],
@@ -2433,6 +2433,10 @@ false
 "sw": "0.0.0-test",
 "url": "https://github.com/robertzaage/GroBro"
 }
+},
+"@83da8ca7f104": {
+"Status_Summary": "PV & Grid Supporting Loads – Battery voltage low (4) – Fan lock, Battery overcharged, Overload, Parallel version different, Host lost",
+"System_Status": "PV & Grid Supporting Loads"
 },
 "@fd0a32f5570f": {
 "decode_errors": 0,
