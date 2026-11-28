@@ -1,0 +1,149 @@
+# Home Assistant integration
+
+How GroBro presents devices in Home Assistant. For setup and architecture see [DEVELOPMENT.md](../DEVELOPMENT.md).
+
+## MQTT discovery
+
+GroBro uses the **device-based** MQTT discovery format, where a single JSON payload
+contains all sensors and controls for a device under a `cmps` key.
+
+### Discovery topic
+
+```
+homeassistant/device/<device_id>/config
+```
+
+### Payload structure
+
+```json
+{
+  "dev": {
+    "identifiers": ["QMN000ABC1D2E3FG"],
+    "name": "Growatt QMN000ABC1D2E3FG",
+    "manufacturer": "Growatt",
+    "model": "NEO-series (MIN-XH)",
+    "serial_number": "QMN000ABC1D2E3FG",
+    "sw_version": "1.0.0",
+    "hw_version": "V1.0",
+    "via_device": "grobro_bridge"
+  },
+  "avty": [
+    { "t": "homeassistant/grobro/QMN000ABC1D2E3FG/availability" },
+    { "t": "homeassistant/grobro/bridge/availability" }
+  ],
+  "avty_mode": "all",
+  "o": { "name": "grobro", "sw": "3.1.0", "url": "https://github.com/robertzaage/GroBro" },
+  "cmps": {
+    "grobro_QMN000ABC1D2E3FG_Ppv": {
+      "platform": "sensor",
+      "name": "PV Power",
+      "unique_id": "grobro_QMN000ABC1D2E3FG_Ppv",
+      "state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/state",
+      "value_template": "{{ value_json['Ppv'] }}",
+      "device_class": "power",
+      "unit_of_measurement": "W",
+      "state_class": "measurement",
+      "suggested_display_precision": 1
+    },
+    "grobro_QMN000ABC1D2E3FG_serial": {
+      "platform": "sensor",
+      "name": "Device SN",
+      "entity_category": "diagnostic",
+      "state_topic": "homeassistant/grobro/QMN000ABC1D2E3FG/serial",
+      "unique_id": "grobro_QMN000ABC1D2E3FG_serial"
+    },
+    "grobro_QMN000ABC1D2E3FG_cmd_read_all": {
+      "platform": "button",
+      "name": "Read All Values",
+      "unique_id": "grobro_QMN000ABC1D2E3FG_cmd_read_all",
+      "command_topic": "homeassistant/button/grobro/QMN000ABC1D2E3FG/read_all/read"
+    }
+  }
+}
+```
+
+### Built-in controls
+
+| Component | Name | Purpose |
+|-----------|------|---------|
+| Button | `read_all` | Read all holding registers + config registers |
+| Button | `restart_datalogger` | Restart the datalogger (register 32, value 1) |
+| Button | `sync_time` | Synchronise datalogger clock (register 31) |
+| Number / Text / Sensor | *config registers* | Datalogger settings (update interval, MQTT host and port, Wi-Fi signal, etc.) |
+| Number / Select / Time | *holding registers* | Writable holding registers (slots, charge limits, output power, etc.) |
+| Switch | *boolean registers* | On/off toggles mapped to 1/0 values |
+| Sensor | `serial`, `type`, `fw_version` | Device SN, device type and combined firmware version (diagnostic) |
+| Binary sensor | `online` | Only with `DEVICE_TIMEOUT > 0` and `AVAILABILITY_SENSOR=true` (diagnostic) |
+| Number / Button | `meter_reading` | NOAH and NEXA only: smart meter reading from HA and withdrawing it, see 5.9 |
+
+Sensors with a unit get `suggested_display_precision` from their scaling (`display_precision()`),
+e.g. 1 for a multiplier of 0.1, so HA doesn't show floating point noise like `230.10000001`.
+
+### Command register iteration
+
+`iter_command_registers(known_registers)` yields a dict for every writable holding register
+and config register that is published to HA. This drives the dynamic generation of
+command topics in HA discovery. Each yielded entry contains `name`, `ha` (the Home Assistant
+model), `topic_root`, `cmd_id`, `state_id` and `is_config`.
+
+### Energy glitch filter state tracking
+
+When `FILTER_DATA_GLITCHES` is enabled, `publish_input_register` stores the last published
+value for every `total_increasing` sensor in `_last_energy_values[device_id, key]`. If a
+new value is lower than the stored value, it's replaced with the stored value (suppressing
+the glitch). The dict is in-memory only and resets on restart.
+
+### Entity migration
+
+The `_migrate_entity_discovery` method publishes `{"migrate_discovery": True}` for legacy
+entity-based discovery topics, causing Home Assistant to delete the old entities after a
+version upgrade. This is called once per device on each discovery publication.
+
+### Availability and Home Assistant restarts
+
+Every device has two availability topics combined with `avty_mode: all`: its own
+`<base>/grobro/<device_id>/availability` (device timeout) and `<base>/grobro/bridge/availability`
+for GroBro itself (`bridge_<suffix>` with `MQTT_CLIENT_SUFFIX`, so instances don't affect each
+other). GroBro publishes `online` on connect, `offline` on stop and registers `offline` as MQTT
+last will, so all entities become unavailable when GroBro stops or loses its connection. The
+broker doesn't send the last will on a clean disconnect, that's why `stop()` publishes it itself.
+
+GroBro subscribes to Home Assistant's birth topic `<base>/status`. On `online` it republishes the
+discovery of all known devices (without clearing it) and the last state of every device, so
+entities don't stay unknown until the next device message.
+
+### Combined status sensor
+
+Devices with `Inverter_Status` or `System_Status` and `Derating_Mode` or `Fault_code` get a
+synthetic `Status_Summary` entity, e.g. `Normal – Grid voltage high` or
+`Fault – PV isolation low (26)`. Fault and warning texts live in `grobro/model/growatt_codes.py`
+per register map. Only add tables from the official Growatt protocol documents there; codes
+without a known text are shown as `Code <n>`. NEO, TL-XH and MOD fault main codes (3105) have no
+documented table yet.
+
+### Smart meter readings (NOAH, NEXA)
+
+The `Smart Meter Reading` number writes holding registers 310-312 with one `0x10` write
+(`make_meter_reading_command`), the way the Growatt Cloud does (fixture
+`NoahPresetMultiple_310-312.bin`): 310 holds the magnitude of an export, 311 of an import, 312 is 1
+for a valid reading. All zero withdraws it (`Clear Smart Meter Reading`). The commands are handled
+before the holding register lookup in `_handle_command`, they have no state topic and no read-back.
+The device drops a reading after about 120 s and reports in input register 6 whether it holds one.
+GroBro never repeats a reading by itself: only the sender of the measurement knows it is current.
+
+### The GroBro device and the support bundle
+
+`BridgeMixin` publishes the discovery of the GroBro device (`<base>/device/grobro_bridge/config`,
+suffixed with `MQTT_CLIENT_SUFFIX`) on connect and after HA restarts, and its state every
+60 seconds to `<base>/grobro/grobro_bridge/state` (counts) and `.../devices` (attributes per
+device). The numbers come from the `BridgeStats` both clients share (wired in `ha_bridge.py`).
+Every Growatt device references it as `via_device`.
+
+The grobro client records the last 12 register frames of every device (also unknown ones) before
+identifying it. Config messages are never recorded. The `Create Support Bundle` button
+(`<base>/button/grobro/grobro_bridge/support_bundle/set`) builds a JSON file in
+`<CONFIG_DIR>/support` with the safe options (`SAFE_SETTINGS`), the last states, holding values and
+frames per device. `Anonymizer` masks device ids, inverter serials, serials in the frame headers and
+string values containing digits (battery serials) with same-length values, so the frames keep
+their layout. When adding options or values that may contain secrets or identifiers, check they
+are not part of the bundle.

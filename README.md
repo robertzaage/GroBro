@@ -93,4 +93,4 @@ The full trust chain must be present, including the root certificate. [View the 
 For diagnostic steps, see [MQTT and network troubleshooting](TROUBLESHOOTING.md). The Energy dashboard setup, smart meter readings and the support bundle are explained in [Using GroBro in Home Assistant](HOME_ASSISTANT.md).
 
 ## Contributions
-Questions? Issues? PRs welcome!
+Questions? Issues? PRs welcome! Setup, architecture and tests are described in the [developer documentation](DEVELOPMENT.md).
