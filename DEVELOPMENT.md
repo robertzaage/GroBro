@@ -799,8 +799,10 @@ version upgrade. This is called once per device on each discovery publication.
 
 Every device has two availability topics combined with `avty_mode: all`: its own
 `<base>/grobro/<device_id>/availability` (device timeout) and `<base>/grobro/bridge/availability`
-for GroBro itself. GroBro publishes `online` on connect and registers `offline` as MQTT last will,
-so all entities become unavailable when GroBro stops or loses its connection.
+for GroBro itself (`bridge_<suffix>` with `MQTT_CLIENT_SUFFIX`, so instances don't affect each
+other). GroBro publishes `online` on connect, `offline` on stop and registers `offline` as MQTT
+last will, so all entities become unavailable when GroBro stops or loses its connection. The
+broker doesn't send the last will on a clean disconnect, that's why `stop()` publishes it itself.
 
 GroBro subscribes to Home Assistant's birth topic `<base>/status`. On `online` it republishes the
 discovery of all known devices (without clearing it) and the last state of every device, so

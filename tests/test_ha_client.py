@@ -537,6 +537,28 @@ class TestClientDiscovery:
         ha_client._on_connect(None, None, None, 0, None)
         ha_client._client.publish.assert_any_call("homeassistant/grobro/bridge/availability", "online", retain=True)
 
+    def test_stop_publishes_offline(self, ha_client):
+        """A clean disconnect doesn't trigger the last will, so stop() sends offline itself."""
+        ha_client._client.publish.reset_mock()
+        ha_client.stop()
+        ha_client._client.publish.assert_any_call("homeassistant/grobro/bridge/availability", "offline", retain=True)
+        calls = [c[0] for c in ha_client._client.method_calls]
+        assert calls.index("publish") < calls.index("disconnect")
+        # The bridge state timer doesn't start again
+        ha_client._schedule_bridge_state()
+        assert ha_client._bridge_timer is None
+
+    def test_availability_topic_per_instance(self, monkeypatch):
+        import importlib
+        from grobro import settings
+        monkeypatch.setenv("MQTT_CLIENT_SUFFIX", "test")
+        try:
+            assert importlib.reload(settings).BRIDGE_AVAILABILITY_TOPIC == "homeassistant/grobro/bridge_test/availability"
+        finally:
+            monkeypatch.delenv("MQTT_CLIENT_SUFFIX")
+            importlib.reload(settings)
+        assert settings.BRIDGE_AVAILABILITY_TOPIC == "homeassistant/grobro/bridge/availability"
+
     def test_ha_restart_republishes_discovery_and_states(self, ha_client):
         from grobro.model.growatt_registers import HomeAssistantInputRegister
         device_id = "QMN000ABC1D2E3FG"

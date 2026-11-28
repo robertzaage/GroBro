@@ -160,6 +160,9 @@ class BridgeMixin:
             self._publish_bridge_state()
 
     def _schedule_bridge_state(self):
+        if getattr(self, "_stopped", False):
+            return
+
         def refresh():
             try:
                 self._publish_bridge_state()

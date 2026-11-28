@@ -58,8 +58,9 @@ GROWATT_CLOUD_CONFIG_FILTER = env_bool("GROWATT_CLOUD_CONFIG_FILTER")
 
 # Home Assistant
 HA_BASE_TOPIC = os.getenv("HA_BASE_TOPIC", "homeassistant")
-# Availability of GroBro itself, set to offline by the MQTT last will
-BRIDGE_AVAILABILITY_TOPIC = f"{HA_BASE_TOPIC}/grobro/bridge/availability"
+# Availability of GroBro itself, set to offline on stop and by the MQTT last will.
+# One per instance (MQTT_CLIENT_SUFFIX), an instance going down mustn't affect the others.
+BRIDGE_AVAILABILITY_TOPIC = f"{HA_BASE_TOPIC}/grobro/bridge{('_' + MQTT_CLIENT_SUFFIX) if MQTT_CLIENT_SUFFIX else ''}/availability"
 # Home Assistant announces its (re)start on this topic
 HA_STATUS_TOPIC = f"{HA_BASE_TOPIC}/status"
 PUBLISH_SENSORS_RETAINED = env_bool("PUBLISH_SENSORS_RETAINED")

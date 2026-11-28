@@ -43,6 +43,7 @@ class Client(DiscoveryMixin, StateMixin, ValueCacheMixin, CommandsMixin, BridgeM
     def __init__(self, mqtt_config: model.MQTTConfig, stats: Optional[BridgeStats] = None):
         self._stats = stats or BridgeStats()
         self._bridge_timer: Optional[Timer] = None
+        self._stopped = False
         self._config_cache: dict[str, model.DeviceConfig] = {}
         self._discovery_cache: list[str] = []
         self._device_timers: dict[str, Timer] = {}
@@ -118,10 +119,17 @@ class Client(DiscoveryMixin, StateMixin, ValueCacheMixin, CommandsMixin, BridgeM
         self._schedule_bridge_state()
 
     def stop(self):
-        if self._bridge_timer:
-            self._bridge_timer.cancel()
+        self._stopped = True
+        for timer in (self._bridge_timer, self._time_sync_timer):
+            if timer:
+                timer.cancel()
         for device_id in list(self._value_cache_dirty):
             self._save_value_cache(device_id)
+        # The broker doesn't send the last will on a clean disconnect
+        try:
+            self._client.publish(settings.BRIDGE_AVAILABILITY_TOPIC, "offline", retain=True).wait_for_publish(timeout=3)
+        except (RuntimeError, ValueError) as e:
+            LOG.warning("Could not publish the offline state: %s", e)
         self._client.loop_stop()
         self._client.disconnect()
 
