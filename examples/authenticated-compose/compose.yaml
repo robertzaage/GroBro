@@ -13,6 +13,8 @@ services:
     restart: unless-stopped
     volumes:
       - ./ca:/mqtt-certs:ro
+      # Device configs, detected devices, battery count and support bundles
+      - ./grobro-config:/config
     network_mode: host
     depends_on:
       - source-mqtt
@@ -36,3 +38,7 @@ services:
       AVAILABILITY_SENSOR: "true"
       GROWATT_CLOUD: "false"
       LOG_LEVEL: INFO
+      # Read all settings every hour, so the controls in Home Assistant show current values
+      # READ_ALL_INTERVAL: "60"
+      # Show an update entity when a new GroBro release is available (asks GitHub once a day)
+      # UPDATE_CHECK: "true"

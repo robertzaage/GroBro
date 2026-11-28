@@ -1,6 +1,8 @@
 # Authenticated Docker Compose example (Linux)
 
-This example runs a dedicated TLS-enabled source broker and GroBro alongside an existing Home Assistant MQTT broker. It does not replace or restart the existing broker. Host networking is used for GroBro so the target can be reached on the Linux host's loopback interface.
+This example runs a dedicated TLS-enabled source broker and GroBro alongside an existing Home Assistant MQTT broker. It does not replace or restart the existing broker. Host networking is used for GroBro so the target can be reached on the Linux host's loopback interface. GroBro keeps its data in `grobro-config/`, keep that folder when you update or recreate the container.
+
+Some dataloggers (e.g. ShineWeLink, MIN TL-XH, MOD) are dropped by Mosquitto, use EMQX as source broker for them, see [troubleshooting](../../TROUBLESHOOTING.md#device-connects-but-mosquitto-drops-it). Some also reject ECDSA certificates, see the [certificate guide](../../CERTIFICATES.md#tips).
 
 ## Setup
 
@@ -9,7 +11,7 @@ This example runs a dedicated TLS-enabled source broker and GroBro alongside an 
 3. Create the source broker password file interactively. Replace `DEVICE_SERIAL` with the actual MQTT username described in the [configuration guide](../../CONFIGURATION.md). Repeat without `-c` for each additional device. The device password is documented there. Use a separate strong password for the GroBro account.
 
 ```sh
-mkdir -p mosquitto/certs mosquitto/data ca
+mkdir -p mosquitto/certs mosquitto/data ca grobro-config
 docker run --rm -it --user 0:0 \
   -v "$PWD/mosquitto/config:/work" eclipse-mosquitto:2 \
   mosquitto_passwd -c /work/passwd DEVICE_SERIAL
