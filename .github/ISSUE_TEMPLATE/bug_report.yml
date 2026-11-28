@@ -18,6 +18,20 @@ body:
         - Docker / container
     validations:
       required: true
+  - type: dropdown
+    id: family
+    attributes:
+      label: Device family
+      options:
+        - NEO
+        - NOAH
+        - NEXA
+        - SPF
+        - MIN / TL-XH
+        - MOD / MID
+        - SPH / SPA
+        - Datalogger only
+        - Other
   - type: input
     id: device
     attributes:

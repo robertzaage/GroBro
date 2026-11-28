@@ -1,6 +1,23 @@
 name: Device report
 description: Wrong values, controls that don't work, or confirming that an experimental device works
+labels: ["device report"]
 body:
+  - type: dropdown
+    id: family
+    attributes:
+      label: Device family
+      options:
+        - NEO
+        - NOAH
+        - NEXA
+        - SPF
+        - MIN / TL-XH
+        - MOD / MID
+        - SPH / SPA
+        - Datalogger only
+        - Other
+    validations:
+      required: true
   - type: input
     id: device
     attributes:

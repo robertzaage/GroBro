@@ -1,0 +1,27 @@
+name: Issue labels
+
+# Adds the device label from the "Device family" field of the issue forms
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  issues: write
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const labels = {
+              'NEO': 'device: NEO', 'NOAH': 'device: NOAH', 'NEXA': 'device: NEXA', 'SPF': 'device: SPF',
+              'MIN / TL-XH': 'device: MIN / TL-XH', 'MOD / MID': 'device: MOD / MID',
+              'SPH / SPA': 'device: SPH / SPA', 'Datalogger only': 'device: datalogger',
+            };
+            const match = (context.payload.issue.body || '').match(/### Device family\s+([^\n]+)/);
+            const label = match && labels[match[1].trim()];
+            if (label) {
+              await github.rest.issues.addLabels({ ...context.repo, issue_number: context.payload.issue.number, labels: [label] });
+            }
