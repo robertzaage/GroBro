@@ -231,3 +231,59 @@ class TestDiscoveryPolish:
     )
     def test_display_precision(self, data, expected):
         assert display_precision(GrowattRegisterDataType.model_validate(data)) == expected
+
+
+class TestRobustness:
+    """paho stops its network loop on an exception in a callback."""
+
+    def _client(self):
+        from unittest.mock import MagicMock, patch
+        from grobro import ha
+        from grobro.model.mqtt_config import MQTTConfig
+        with patch("paho.mqtt.client.Client", return_value=MagicMock()):
+            return ha.Client(MQTTConfig(host="localhost", port=1883))
+
+    def _msg(self, topic, payload=b""):
+        from unittest.mock import MagicMock
+        msg = MagicMock()
+        msg.topic = topic
+        msg.payload = payload
+        return msg
+
+    def test_command_errors_dont_escape(self):
+        from unittest.mock import patch
+        client = self._client()
+        with patch.object(client, "_handle_command", side_effect=RuntimeError("boom")):
+            client._on_message(None, None, self._msg("homeassistant/button/grobro/X/read_all/set"))
+
+    def test_support_bundle_errors_dont_escape(self):
+        from unittest.mock import patch
+        client = self._client()
+        with patch("grobro.support.build_bundle", side_effect=ValueError("boom")):
+            client._on_message(None, None, self._msg("homeassistant/button/grobro/grobro_bridge/support_bundle/set", b"PRESS"))
+
+    def test_invalid_config_register_is_rejected(self):
+        from unittest.mock import MagicMock
+        client = self._client()
+        client.on_config_command = MagicMock()
+        client._on_message(None, None, self._msg("homeassistant/config/grobro/QMN0000TEST0001/abc/set", b"1"))
+        client.on_config_command.assert_not_called()
+
+
+def test_errors_on_the_home_assistant_side_arent_decode_errors():
+    from pathlib import Path
+    from unittest.mock import MagicMock, patch
+    from grobro import grobro
+    from grobro.model.mqtt_config import MQTTConfig
+    from grobro.stats import BridgeStats
+    stats = BridgeStats()
+    with patch("paho.mqtt.client.Client", return_value=MagicMock()):
+        gc = grobro.Client(MQTTConfig(host="localhost", port=1883), MQTTConfig(host="forward", port=7006), stats=stats)
+    gc.on_input_register = MagicMock(side_effect=RuntimeError("boom"))
+    msg = MagicMock()
+    msg.topic = "c/33/QMN000000000000"
+    msg.payload = (Path(__file__).parent / "model" / "data" / "NeoInputRegister.bin").read_bytes()
+    msg.properties.json.return_value = {"UserProperty": []}
+    gc._on_message(None, None, msg)
+    gc.on_input_register.assert_called_once()
+    assert stats.decode_errors == 0

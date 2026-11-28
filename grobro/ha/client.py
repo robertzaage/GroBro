@@ -173,11 +173,15 @@ class Client(DiscoveryMixin, StateMixin, ValueCacheMixin, CommandsMixin, BridgeM
                 self._client.subscribe(topic)
 
     def _on_message(self, client, userdata, msg: mqtt.MQTTMessage):
-        if msg.topic == settings.HA_STATUS_TOPIC:
-            if msg.payload.decode(errors="ignore").strip() == "online":
-                self._republish_after_ha_restart()
-            return
-        self._handle_command(msg)
+        # paho stops its network loop on an exception in a callback, so nothing may escape
+        try:
+            if msg.topic == settings.HA_STATUS_TOPIC:
+                if msg.payload.decode(errors="ignore").strip() == "online":
+                    self._republish_after_ha_restart()
+                return
+            self._handle_command(msg)
+        except Exception:
+            LOG.exception("Handling %s failed", msg.topic)
 
     def _republish_after_ha_restart(self):
         """Home Assistant restarted: send discovery and the last states again."""

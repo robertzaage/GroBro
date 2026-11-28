@@ -121,6 +121,9 @@ class CommandsMixin:
         elif cmd_type in {"number", "switch", "time", "select"} and action == "set":
             self._handle_set(device_id, known_registers, cmd_type, cmd_name, msg.payload.decode().strip())
         elif cmd_type == "config" and action == "set":
+            if not cmd_name.isdigit():
+                LOG.error("Invalid config register %s for %s", cmd_name, device_id)
+                return
             self._handle_config(device_id, int(cmd_name), msg.payload.decode().strip())
 
     def _handle_button(self, device_id: str, known_registers, cmd_name: str, action: str):

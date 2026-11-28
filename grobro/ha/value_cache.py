@@ -190,7 +190,8 @@ class ValueCacheMixin:
                 device_value_cache[key] = 0
                 self._value_cache_dirty.add(device_id)
         topic = f"{settings.HA_BASE_TOPIC}/grobro/{device_id}/state"
-        state_str = json.dumps(device_value_cache, separators=(",", ":"))
+        # Copy first: runs in the device timer thread while the MQTT thread may add values
+        state_str = json.dumps(dict(device_value_cache), separators=(",", ":"))
         # Also used when Home Assistant restarts, see _republish_after_ha_restart
         self._last_states[topic] = state_str
         self._client.publish(topic, state_str, retain=settings.PUBLISH_SENSORS_RETAINED)

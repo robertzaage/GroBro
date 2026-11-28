@@ -246,13 +246,21 @@ class Client(CloudForwardMixin):
             self._stats.decode_error(device_id)
             LOG.error(f"Processing message: {e}")
 
+    @staticmethod
+    def _deliver(callback, *args):
+        """Pass decoded values on. Errors on the Home Assistant side aren't decode errors."""
+        try:
+            callback(*args)
+        except Exception:
+            LOG.exception("Passing values to Home Assistant failed")
+
     def _handle_config(self, device_id: str, unscrambled: bytes, msg_type_4: int, msg_type: int):
         """Datalogger config (TLV)."""
         config_offset = parser.find_config_offset(unscrambled)
         config = parser.parse_config_type(unscrambled, config_offset)
         if not config:
             return
-        self.on_config(device_id, config)
+        self._deliver(self.on_config, device_id, config)
         LOG.info("Received config message for %s", device_id)
         # Extract PTQ inverter serial from ShineWeLink dongle config
         if msg_type == 0x0129 and len(unscrambled) >= 68:
@@ -265,7 +273,7 @@ class Client(CloudForwardMixin):
                     ptq_config.model_id = config.model_id
                 if getattr(config, 'sw_version', None):
                     ptq_config.sw_version = config.sw_version
-                self.on_config(ptq_serial, ptq_config)
+                self._deliver(self.on_config, ptq_serial, ptq_config)
                 LOG.info("Registered PTQ inverter %s behind %s", ptq_serial, device_id)
 
     def _handle_config_read_response(self, unscrambled: bytes):
@@ -298,7 +306,7 @@ class Client(CloudForwardMixin):
             )
 
         if self.on_config_read_response:
-            self.on_config_read_response(cfg["device_id"], cfg["register_no"], value)
+            self._deliver(self.on_config_read_response, cfg["device_id"], cfg["register_no"], value)
 
     def _handle_smart_meter(self, unscrambled: bytes):
         """Smart meter readings (EcoTracker, Shelly etc.) reported by NOAH and NEXA (msg type 0x6F64)."""
@@ -318,7 +326,7 @@ class Client(CloudForwardMixin):
         if not (config and config.serial_number):
             return False
         LOG.info("Received config for %s (sw_version=%s)", config.serial_number, config.sw_version or "?")
-        self.on_config(device_id, config)
+        self._deliver(self.on_config, device_id, config)
         return True
 
     def _handle_neo_preset_response(self, device_id: str, unscrambled: bytes) -> bool:
@@ -344,7 +352,7 @@ class Client(CloudForwardMixin):
                 )
             break
         if state.payload:
-            self.on_holding_register_input(state)
+            self._deliver(self.on_holding_register_input, state)
         return True
 
     def _handle_modbus(self, device_id: str, unscrambled: bytes) -> bool:
@@ -425,7 +433,7 @@ class Client(CloudForwardMixin):
                     register=register.homeassistant,
                 )
             )
-        self.on_holding_register_input(state)
+        self._deliver(self.on_holding_register_input, state)
 
     def _publish_input_registers(self, device_id: str, modbus_device_id: str, known_registers, modbus_message: GrowattModbusMessage):
         state = HomeAssistantInputRegister(device_id=modbus_device_id)
@@ -439,7 +447,7 @@ class Client(CloudForwardMixin):
                 LOG.debug("Dropping bad payload: %s", device_id)
                 return
             state.payload[name] = value
-        self.on_input_register(state)
+        self._deliver(self.on_input_register, state)
 
     def _request_device_type_code(self, device_id: str):
         """Ask an unknown device once for its device type code (holding register 43)."""
