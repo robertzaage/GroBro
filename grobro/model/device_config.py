@@ -1,43 +1,44 @@
-import logging
 import json
-from typing import Optional
+import logging
 import os
+from typing import Optional
+
 from pydantic import BaseModel
 
 LOG = logging.getLogger(__name__)
 
 
 class DeviceConfig(BaseModel):
-    data_interval: Optional[str] = None
-    unknown_5: Optional[str] = None
-    unknown_6: Optional[str] = None
-    password: Optional[str] = None
-    serial_number: Optional[str] = None
-    protocol_version: Optional[str] = None
-    unknown_10: Optional[str] = None
-    unknown_11: Optional[str] = None
-    dns_address: Optional[str] = None
-    device_type: Optional[str] = None
-    local_ip: Optional[str] = None
-    unknown_port: Optional[str] = None
-    mac_address: Optional[str] = None
-    remote_ip: Optional[str] = None
-    remote_port: Optional[str] = None
-    remote_url: Optional[str] = None
-    model_id: Optional[str] = None
-    sw_version: Optional[str] = None
-    hw_version: Optional[str] = None
-    unknown_23: Optional[str] = None
-    unknown_24: Optional[str] = None
-    subnet_mask: Optional[str] = None
-    default_gateway: Optional[str] = None
-    unknown_27: Optional[str] = None
-    unknown_28: Optional[str] = None
-    unknown_29: Optional[str] = None
-    timezone: Optional[str] = None
-    datetime: Optional[str] = None
-    wifi_signal: Optional[str] = None
-    raw: Optional[str] = None
+    data_interval: str | None = None
+    unknown_5: str | None = None
+    unknown_6: str | None = None
+    password: str | None = None
+    serial_number: str | None = None
+    protocol_version: str | None = None
+    unknown_10: str | None = None
+    unknown_11: str | None = None
+    dns_address: str | None = None
+    device_type: str | None = None
+    local_ip: str | None = None
+    unknown_port: str | None = None
+    mac_address: str | None = None
+    remote_ip: str | None = None
+    remote_port: str | None = None
+    remote_url: str | None = None
+    model_id: str | None = None
+    sw_version: str | None = None
+    hw_version: str | None = None
+    unknown_23: str | None = None
+    unknown_24: str | None = None
+    subnet_mask: str | None = None
+    default_gateway: str | None = None
+    unknown_27: str | None = None
+    unknown_28: str | None = None
+    unknown_29: str | None = None
+    timezone: str | None = None
+    datetime: str | None = None
+    wifi_signal: str | None = None
+    raw: str | None = None
 
     @property
     def device_id(self) -> str:
@@ -52,7 +53,7 @@ class DeviceConfig(BaseModel):
         if not os.path.exists(file_path):
             return None
         try:
-            with open(file_path, "r") as f:
+            with open(file_path) as f:
                 data = json.load(f)
                 LOG.debug(f"Loaded {data}")
                 return DeviceConfig(**data)

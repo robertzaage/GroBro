@@ -1,5 +1,5 @@
-import os
 import json
+import os
 import struct
 import tempfile
 from datetime import datetime
@@ -7,24 +7,24 @@ from datetime import datetime
 import pytest
 
 from grobro.model.device_config import DeviceConfig
+from grobro.model.growatt_registers import (
+    GrowattRegisterDataType,
+    GrowattRegisterDataTypes,
+    GrowattRegisterEnumOptions,
+    GrowattRegisterEnumTypes,
+    GrowattRegisterFloatOptions,
+)
 from grobro.model.modbus_function import (
     GrowattModbusFunctionMultiple,
     GrowattModbusFunctionSingle,
 )
 from grobro.model.modbus_message import (
+    GrowattMetadata,
     GrowattModbusBlock,
     GrowattModbusFunction,
-    GrowattMetadata,
     GrowattModbusMessage,
 )
 from grobro.model.mqtt_config import MQTTConfig
-from grobro.model.growatt_registers import (
-    GrowattRegisterDataTypes,
-    GrowattRegisterFloatOptions,
-    GrowattRegisterEnumOptions,
-    GrowattRegisterEnumTypes,
-    GrowattRegisterDataType,
-)
 
 
 class TestDeviceConfig:

@@ -1,12 +1,12 @@
-import os
 import json
+import os
 import tempfile
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 from paho.mqtt.client import MQTTMessage
 
-from grobro import ha, grobro
+from grobro import grobro, ha
 from grobro.model.mqtt_config import MQTTConfig
 
 DATA_DIR = Path(__file__).parent / "model" / "data"

@@ -14,8 +14,8 @@ from __future__ import annotations
 import logging
 import os
 from collections import deque
+from collections.abc import Callable
 from threading import Lock, Timer
-from typing import Callable, Optional
 
 import paho.mqtt.client as mqtt
 
@@ -33,18 +33,18 @@ LOG = logging.getLogger(__name__)
 
 
 class Client(DiscoveryMixin, StateMixin, ValueCacheMixin, CommandsMixin, BridgeMixin):
-    on_command: Optional[Callable[[GrowattModbusFunctionSingle], None]] = None
-    on_config_command: Optional[Callable[[str, int, str], None]] = None
-    on_config_read: Optional[Callable[[str, int], None]] = None
+    on_command: Callable[[GrowattModbusFunctionSingle], None] | None = None
+    on_config_command: Callable[[str, int, str], None] | None = None
+    on_config_read: Callable[[str, int], None] | None = None
     on_config_read_response: Callable[[str, int], None] | None = None
 
     _client: mqtt.Client
 
-    def __init__(self, mqtt_config: model.MQTTConfig, stats: Optional[BridgeStats] = None):
+    def __init__(self, mqtt_config: model.MQTTConfig, stats: BridgeStats | None = None):
         self._stats = stats or BridgeStats()
-        self._bridge_timer: Optional[Timer] = None
+        self._bridge_timer: Timer | None = None
         self._stopped = False
-        self._read_all_timer: Optional[Timer] = None
+        self._read_all_timer: Timer | None = None
         # Devices whose values were read once after they first sent data (READ_ALL_INTERVAL)
         self._read_all_seen: set[str] = set()
         self._config_cache: dict[str, model.DeviceConfig] = {}
@@ -73,7 +73,7 @@ class Client(DiscoveryMixin, StateMixin, ValueCacheMixin, CommandsMixin, BridgeM
         mqtt_config.configure_tls(self._client)
         self._client.will_set(settings.BRIDGE_AVAILABILITY_TOPIC, "offline", retain=True)
         self._last_states: dict[str, str] = {}
-        self._time_sync_timer: Optional[Timer] = None
+        self._time_sync_timer: Timer | None = None
         if settings.AUTO_TIME_SYNC:
             self._schedule_time_sync()
         self._client.connect(mqtt_config.host, mqtt_config.port, 60)

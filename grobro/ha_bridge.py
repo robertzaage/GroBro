@@ -5,11 +5,11 @@ Reads Growatt MQTT packets, decodes them, maps registers
 and republishes values for Home Assistant auto-discovery.
 """
 
-import signal
 import logging
+import signal
 import time
 
-from grobro import model, ha, grobro, settings
+from grobro import grobro, ha, model, settings
 from grobro.stats import BridgeStats
 
 # Setup Logger
@@ -19,7 +19,6 @@ try:
         level=LOG_LEVEL,
         format="%(asctime)s [%(levelname)s] %(message)s",
     )
-# pylint: disable-next=broad-exception-caught
 except Exception as e:
     logging.basicConfig(
         level=logging.ERROR,
@@ -45,7 +44,6 @@ FORWARD_MQTT_CONFIG = model.MQTTConfig.from_env(
 RUNNING = True
 
 
-# pylint: disable-next=too-few-public-methods
 class SignalHandler:
     """
     Catches SIGINT and SIGTERM in order to trigger

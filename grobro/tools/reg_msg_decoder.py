@@ -3,11 +3,12 @@
 #!/usr/bin/env python3
 # Growatt NOAH/NEO register message decoder
 
-import struct
 import argparse
-import pathlib
 import json
+import pathlib
+import struct
 import sys
+
 import crc
 
 crc16 = crc.Calculator(crc.Crc16.MODBUS)

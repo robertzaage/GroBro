@@ -6,8 +6,8 @@ import logging
 import math
 import struct
 from collections import deque
+from datetime import datetime
 from threading import Timer
-from typing import Optional
 
 from grobro import settings
 from grobro.ha.bridge import bridge_id
@@ -18,12 +18,11 @@ from grobro.model.growatt_registers import (
 )
 from grobro.model.modbus_function import GrowattModbusFunctionMultiple, GrowattModbusFunctionSingle
 from grobro.model.modbus_message import GrowattModbusFunction
-from datetime import datetime
 
 LOG = logging.getLogger(__name__)
 
 
-def make_modbus_command(device_id: str, func: GrowattModbusFunction, register_no: int, value: Optional[int] = None) -> GrowattModbusFunctionSingle:
+def make_modbus_command(device_id: str, func: GrowattModbusFunction, register_no: int, value: int | None = None) -> GrowattModbusFunctionSingle:
     """Build a single register Modbus command."""
     return GrowattModbusFunctionSingle(
         device_id=device_id,
@@ -289,7 +288,7 @@ class CommandsMixin:
         if self.on_config_command:
             self.on_config_command(device_id, register_no, value)
 
-    def _pack_register_value(self, device_id: str, known_registers, cmd_name: str, field_value: int) -> Optional[int]:
+    def _pack_register_value(self, device_id: str, known_registers, cmd_name: str, field_value: int) -> int | None:
         """Combine a new field value with the last known values of the other fields in the same register."""
         reg = known_registers.holding_registers[cmd_name]
         register_no = reg.growatt.position.register_no

@@ -1,9 +1,11 @@
-from typing import Literal, Optional, Union
-from enum import Enum
-from pydantic import BaseModel, ConfigDict, Field
 import importlib.resources as resources
 import json
 import struct
+from enum import Enum
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field
+
 
 class GrowattRegisterDataTypes(str, Enum):
     ENUM = "ENUM"
@@ -32,12 +34,12 @@ class GrowattRegisterEnumOptions(BaseModel):
 
 class GrowattRegisterDataType(BaseModel):
     data_type: GrowattRegisterDataTypes
-    float_options: Optional[GrowattRegisterFloatOptions] = None
-    enum_options: Optional[GrowattRegisterEnumOptions] = None
-    mult: Optional[float] = None
+    float_options: GrowattRegisterFloatOptions | None = None
+    enum_options: GrowattRegisterEnumOptions | None = None
+    mult: float | None = None
     # Optional bit field inside the register, e.g. the enable flag of a packed time slot
     bit_shift: int = 0
-    bit_width: Optional[int] = None
+    bit_width: int | None = None
 
     def extract_bits(self, value: int) -> int:
         if self.bit_width is None:
@@ -94,35 +96,35 @@ class HomeAssistantHoldingRegister(BaseModel):
     name: str
     publish: bool
     type: str
-    min: Optional[Union[int, float]] = None
-    max: Optional[Union[int, float]] = None
-    step: Optional[Union[int, float]] = None
-    state_class: Optional[str] = None
-    device_class: Optional[str] = None
-    unit_of_measurement: Optional[str] = None
-    icon: Optional[str] = None
-    options: Optional[dict[str, str]] = None
-    entity_category: Optional[str] = None
-    
+    min: int | float | None = None
+    max: int | float | None = None
+    step: int | float | None = None
+    state_class: str | None = None
+    device_class: str | None = None
+    unit_of_measurement: str | None = None
+    icon: str | None = None
+    options: dict[str, str] | None = None
+    entity_category: str | None = None
+
     model_config = ConfigDict(extra="forbid")
 
 
 class HomeassistantInputRegister(BaseModel):
     name: str
     publish: bool
-    state_class: Optional[str] = None
-    device_class: Optional[str] = None
-    unit_of_measurement: Optional[str] = None
-    icon: Optional[str] = None
-    entity_category: Optional[str] = None
+    state_class: str | None = None
+    device_class: str | None = None
+    unit_of_measurement: str | None = None
+    icon: str | None = None
+    entity_category: str | None = None
     # Value while missing from the payload: "zero" or "hold" the last known
     # value. Derived from device_class/unit_of_measurement if unset.
-    offline: Optional[Literal["zero", "hold"]] = None
+    offline: Literal["zero", "hold"] | None = None
 
 
 class HomeAssistantHoldingRegisterValue(BaseModel):
     name: str
-    value: Union[str, float, int]
+    value: str | float | int
     register_def: HomeAssistantHoldingRegister = Field(alias="register")
 
     model_config = ConfigDict(populate_by_name=True)
@@ -135,7 +137,7 @@ class HomeAssistantHoldingRegisterInput(BaseModel):
 
 class HomeAssistantInputRegister(BaseModel):
     device_id: str
-    payload: dict[str, Union[str, float, int]] = {}
+    payload: dict[str, str | float | int] = {}
 
 
 class GroBroInputRegister(BaseModel):
@@ -144,7 +146,7 @@ class GroBroInputRegister(BaseModel):
 
 
 class GroBroHoldingRegister(BaseModel):
-    growatt: Optional[GrowattInputRegister] = None
+    growatt: GrowattInputRegister | None = None
     homeassistant: HomeAssistantHoldingRegister
 
 class GroBroConfigRegister(BaseModel):
@@ -155,14 +157,14 @@ class HomeAssistantConfigRegister(BaseModel):
     publish: bool
     name: str
     type: str  # sensor | number | button
-    min: Optional[int] = None
-    max: Optional[int] = None
-    step: Optional[int] = None
-    state_class: Optional[str] = None
-    device_class: Optional[str] = None
-    unit_of_measurement: Optional[str] = None
-    icon: Optional[str] = None
-    entity_category: Optional[str] = None
+    min: int | None = None
+    max: int | None = None
+    step: int | None = None
+    state_class: str | None = None
+    device_class: str | None = None
+    unit_of_measurement: str | None = None
+    icon: str | None = None
+    entity_category: str | None = None
 
 class GroBroConfigRegisterDef(BaseModel):
     growatt: GroBroConfigRegister
@@ -250,14 +252,14 @@ DETECTED_DEVICES: dict[str, tuple[str, GroBroRegisters]] = {}
 INVERTER_SERIALS: dict[str, str] = {}
 
 
-def remember_inverter_serial(device_id: str, inverter_serial: Optional[str]) -> None:
+def remember_inverter_serial(device_id: str, inverter_serial: str | None) -> None:
     """Store the inverter serial reported in the metadata of a datalogger message."""
     serial = (inverter_serial or "").strip("\x00 ")
     if serial and serial != device_id and serial.isalnum():
         INVERTER_SERIALS[device_id] = serial
 
 
-def get_known_registers(device_id: str) -> Optional[GroBroRegisters]:
+def get_known_registers(device_id: str) -> GroBroRegisters | None:
     """Return the register map for a device, based on its serial prefix."""
     detected = DETECTED_DEVICES.get(device_id)
     if detected:
@@ -279,7 +281,7 @@ def get_device_type_name(device_id: str) -> str:
     return "UNKNOWN"
 
 
-def detect_device_by_inverter_serial(device_id: str, inverter_serial: Optional[str]) -> Optional[GroBroRegisters]:
+def detect_device_by_inverter_serial(device_id: str, inverter_serial: str | None) -> GroBroRegisters | None:
     """Identify a device behind an unknown or generic datalogger by the serial of its inverter."""
     if not inverter_serial or device_id in DETECTED_DEVICES:
         return None
@@ -310,7 +312,7 @@ DEVICE_TYPE_CODES: dict[int, tuple[str, GroBroRegisters]] = {
 DEVICE_TYPE_CODE_REGISTERS = (43, 30000)
 
 
-def detect_device_by_type_code(device_id: str, type_code: Optional[int]) -> Optional[GroBroRegisters]:
+def detect_device_by_type_code(device_id: str, type_code: int | None) -> GroBroRegisters | None:
     """Identify a device behind an unknown or generic datalogger by its device type code."""
     if not type_code or device_id in DETECTED_DEVICES:
         return None

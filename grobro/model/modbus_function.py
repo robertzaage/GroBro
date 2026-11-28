@@ -1,7 +1,9 @@
-from grobro.model.modbus_message import GrowattModbusFunction
 import struct
-from pydantic import BaseModel, ConfigDict, Field
 from typing import Optional
+
+from pydantic import BaseModel, ConfigDict, Field
+
+from grobro.model.modbus_message import GrowattModbusFunction
 
 MODBUS_COMMAND_STRUCT = ">HHHBB30sHH"
 

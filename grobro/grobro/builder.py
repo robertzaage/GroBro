@@ -1,5 +1,6 @@
-import crc
 import struct
+
+import crc
 
 crc16 = crc.Calculator(crc.Crc16.MODBUS)
 

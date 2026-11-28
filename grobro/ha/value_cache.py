@@ -6,14 +6,12 @@ import json
 import logging
 import os
 import time
-from typing import Optional
 
 from grobro import settings
+from grobro.ha.state import _MAX_BAT_CACHE, _detect_bat_count, _get_bat_number, _has_bat_info
 from grobro.model.growatt_registers import (
     get_known_registers,
 )
-
-from grobro.ha.state import _MAX_BAT_CACHE, _detect_bat_count, _get_bat_number, _has_bat_info
 
 LOG = logging.getLogger(__name__)
 
@@ -39,7 +37,7 @@ _ZERO_WHEN_OFFLINE_UNITS = {"W", "kW", "VA", "var", "A", "mA", "ma", "V", "Hz"}
 VALUE_CACHE_SAVE_INTERVAL = 300
 
 
-def _offline_behavior(known_registers, key: str) -> Optional[str]:
+def _offline_behavior(known_registers, key: str) -> str | None:
     """How a sensor value behaves while missing: "zero", "hold" or None (not cached).
 
     total_increasing/total counters (kWh energy meters, used by the HA Energy
@@ -70,7 +68,7 @@ class ValueCacheMixin:
             if fname.startswith("state_cache_") and fname.endswith(".json"):
                 device_id = fname[len("state_cache_"):-len(".json")]
                 try:
-                    with open(os.path.join(settings.CONFIG_DIR, fname), "r") as f:
+                    with open(os.path.join(settings.CONFIG_DIR, fname)) as f:
                         data = json.load(f)
                     cached = data["values"]
                 except Exception as e:

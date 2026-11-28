@@ -7,12 +7,10 @@ from unittest.mock import MagicMock, patch
 import pytest
 from paho.mqtt.client import MQTTMessage
 
-from grobro.grobro.builder import scramble
-
-from grobro.grobro.client import Client, get_property, dump_message_binary
 import grobro.grobro.client as grobro_client
+from grobro.grobro.builder import scramble
+from grobro.grobro.client import Client, dump_message_binary, get_property
 from grobro.model.mqtt_config import MQTTConfig
-
 
 DATA_DIR = __file__[: __file__.rfind("/")] + "/model/data"
 

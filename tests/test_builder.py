@@ -1,6 +1,8 @@
 import struct
+
 import crc
-from grobro.grobro.builder import scramble, append_crc, hexdump
+
+from grobro.grobro.builder import append_crc, hexdump, scramble
 
 crc16 = crc.Calculator(crc.Crc16.MODBUS)
 

@@ -30,4 +30,7 @@ target-version = "py311"
 line-length = 120
 
 [tool.ruff.lint]
-select = ["F"]
+# Pyflakes, import order, common bugs and modern syntax
+select = ["F", "I", "B", "UP"]
+# StrEnum would change how the enums compare and serialize
+ignore = ["UP042"]

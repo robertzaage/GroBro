@@ -4,10 +4,9 @@ from __future__ import annotations
 
 import json
 import logging
-from datetime import datetime, timezone
-from threading import Timer
-
 import os
+from datetime import UTC, datetime
+from threading import Timer
 
 from grobro import settings, support, version
 from grobro.model.growatt_registers import INVERTER_SERIALS, get_device_type_name
@@ -26,7 +25,7 @@ def bridge_id() -> str:
 def _iso(ts: float | None) -> str | None:
     if ts is None:
         return None
-    return datetime.fromtimestamp(ts, timezone.utc).isoformat(timespec="seconds")
+    return datetime.fromtimestamp(ts, UTC).isoformat(timespec="seconds")
 
 
 class BridgeMixin:

@@ -3,41 +3,37 @@ Client for the grobro mqtt side, handling messages from and to the Growatt devic
 Forwarding to the Growatt Cloud lives in forward.py.
 """
 
+import logging
 import os
 import re
 import struct
-import logging
-from typing import Callable
-
+from collections.abc import Callable
 
 import paho.mqtt.client as mqtt
 from paho.mqtt.client import MQTTMessage
 
 from grobro import detection, model, settings
 from grobro.grobro import parser
-from grobro.grobro.builder import append_crc
-from grobro.grobro.builder import scramble
+from grobro.grobro.builder import append_crc, scramble
 from grobro.grobro.forward import MQTT_PROP_FORWARD_HA, CloudForwardMixin
-from grobro.model.modbus_function import GrowattModbusFunctionMultiple, GrowattModbusFunctionSingle
-from grobro.model.modbus_message import GrowattModbusFunction
-from grobro.model.modbus_message import GrowattModbusMessage
-from grobro.model.mqtt_config import MQTTConfig
-from grobro.stats import BridgeStats
-from grobro.model.growatt_registers import HomeAssistantHoldingRegisterInput
-from grobro.model.growatt_registers import HomeAssistantHoldingRegisterValue
-from grobro.model.growatt_registers import HomeAssistantInputRegister
 from grobro.model.growatt_registers import (
     DEVICE_TYPE_CODE_REGISTERS,
     GENERIC_DATALOGGER_PREFIXES,
-    GrowattRegisterPosition,
     KNOWN_NEO_REGISTERS,
+    GrowattRegisterPosition,
+    HomeAssistantHoldingRegisterInput,
+    HomeAssistantHoldingRegisterValue,
+    HomeAssistantInputRegister,
     detect_device_by_inverter_serial,
     detect_device_by_type_code,
-    remember_inverter_serial,
     get_device_type_name,
     get_known_registers,
+    remember_inverter_serial,
 )
-
+from grobro.model.modbus_function import GrowattModbusFunctionMultiple, GrowattModbusFunctionSingle
+from grobro.model.modbus_message import GrowattModbusFunction, GrowattModbusMessage
+from grobro.model.mqtt_config import MQTTConfig
+from grobro.stats import BridgeStats
 
 _DEVICE_ID_RE = re.compile(r"[^A-Za-z0-9]")
 
@@ -103,7 +99,7 @@ class Client(CloudForwardMixin):
         LOG.info("GroBro: Stop")
         self._client.loop_stop()
         self._client.disconnect()
-        for key, client in self._forward_clients.items():
+        for client in self._forward_clients.values():
             client.loop_stop()
             client.disconnect()
 

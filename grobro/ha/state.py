@@ -4,16 +4,15 @@ from __future__ import annotations
 
 import json
 import logging
-from typing import Optional
 
 from grobro import settings
+from grobro.ha.firmware import _COMBINED_FIRMWARE_PREFIXES, compose_combined_firmware
 from grobro.model.growatt_codes import fault_text, warning_keys, warning_texts
 from grobro.model.growatt_registers import (
     HomeAssistantHoldingRegisterInput,
     HomeAssistantInputRegister,
     get_known_registers,
 )
-from grobro.ha.firmware import _COMBINED_FIRMWARE_PREFIXES, compose_combined_firmware
 
 LOG = logging.getLogger(__name__)
 
@@ -116,7 +115,7 @@ def _has_status_summary(known_registers) -> bool:
 STATUS_KEYS = ("Inverter_Status", "System_Status", "Derating_Mode", "Fault_code")
 
 
-def _status_summary(payload: dict, known_registers=None) -> Optional[str]:
+def _status_summary(payload: dict, known_registers=None) -> str | None:
     """Combine status, derating reason, fault code and warnings into one readable text."""
     status = payload.get("Inverter_Status", payload.get("System_Status"))
     if not isinstance(status, str) or status == "unknown":
@@ -134,7 +133,7 @@ def _status_summary(payload: dict, known_registers=None) -> Optional[str]:
     return " – ".join(parts)
 
 
-def _get_bat_number(name: str) -> Optional[int]:
+def _get_bat_number(name: str) -> int | None:
     if name.startswith("battery"):
         rest = name[7:]
         digits = ""

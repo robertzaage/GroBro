@@ -1,10 +1,11 @@
 # Parser and unscrambler for Growatt MQTT data packages.
 # Automatically descrambles the binary data and decodes it into a structured format.
 
-import struct
 import logging
-import grobro.model as model
+import struct
 from itertools import cycle
+
+import grobro.model as model
 
 LOG = logging.getLogger(__name__)
 
@@ -15,7 +16,7 @@ def unscramble(decdata: bytes):
     """
     ndecdata = len(decdata)
     mask = "Growatt"
-    hex_mask = ["{:02x}".format(ord(x)) for x in mask]
+    hex_mask = [f"{ord(x):02x}" for x in mask]
     nmask = len(hex_mask)
 
     unscrambled = bytes(decdata[0:8])  # Preserve the 8-byte header

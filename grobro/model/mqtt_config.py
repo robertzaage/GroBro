@@ -1,5 +1,4 @@
 import logging
-from typing import Optional
 import os
 import ssl
 
@@ -14,10 +13,10 @@ class MQTTConfig(BaseModel):
     host: str
     port: int
     use_tls: bool = False
-    username: Optional[str] = None
-    password: Optional[str] = None
+    username: str | None = None
+    password: str | None = None
     tls_verify: bool = False
-    tls_ca_file: Optional[str] = None
+    tls_ca_file: str | None = None
 
     def configure_tls(self, client: mqtt.Client) -> None:
         """Configure transport security without silently falling back to insecure TLS."""

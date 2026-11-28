@@ -8,12 +8,11 @@ The fault main code of NEO, TL-XH and MOD inverters (input register 3105) has no
 the protocol documents, so its raw code is shown.
 """
 
-from typing import Optional
 
 from grobro.model.growatt_registers import (
-    GroBroRegisters,
     KNOWN_SPF_REGISTERS,
     KNOWN_SPH_REGISTERS,
+    GroBroRegisters,
 )
 
 # Inverter fault code &*1, values 1-23 are shown as "Error 100" to "Error 122" on the inverter
@@ -86,7 +85,7 @@ SPF_WARNING_BITS_HIGH: dict[int, str] = {
 }
 
 # Per register map: (fault register, fault texts), [(warning register, bit texts), ...]
-_CODE_TABLES: list[tuple[GroBroRegisters, Optional[tuple[str, dict[int, str]]], list[tuple[str, dict[int, str]]]]] = [
+_CODE_TABLES: list[tuple[GroBroRegisters, tuple[str, dict[int, str]] | None, list[tuple[str, dict[int, str]]]]] = [
     (KNOWN_SPH_REGISTERS, ("Fault_code", LEGACY_FAULT_TEXTS), []),
     (
         KNOWN_SPF_REGISTERS,
@@ -96,27 +95,27 @@ _CODE_TABLES: list[tuple[GroBroRegisters, Optional[tuple[str, dict[int, str]]], 
 ]
 
 
-def _tables(known_registers: Optional[GroBroRegisters]):
+def _tables(known_registers: GroBroRegisters | None):
     for registers, fault, warnings in _CODE_TABLES:
         if registers is known_registers:
             return fault, warnings
     return None, []
 
 
-def fault_text(known_registers: Optional[GroBroRegisters], code: int) -> str:
+def fault_text(known_registers: GroBroRegisters | None, code: int) -> str:
     """Readable text of a fault code, e.g. "PV isolation low (26)", or "Code 26" if unknown."""
     fault, _ = _tables(known_registers)
     text = fault[1].get(code) if fault else None
     return f"{text} ({code})" if text else f"Code {code}"
 
 
-def warning_keys(known_registers: Optional[GroBroRegisters]) -> list[str]:
+def warning_keys(known_registers: GroBroRegisters | None) -> list[str]:
     """Payload keys holding warning bits."""
     _, warnings = _tables(known_registers)
     return [key for key, _ in warnings]
 
 
-def warning_texts(known_registers: Optional[GroBroRegisters], payload: dict) -> list[str]:
+def warning_texts(known_registers: GroBroRegisters | None, payload: dict) -> list[str]:
     """Readable texts of all active warning bits in a payload."""
     _, warnings = _tables(known_registers)
     texts = []

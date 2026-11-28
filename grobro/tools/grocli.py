@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 
 import argparse
+import random
+import ssl
 import struct
 import sys
-import random
 import time
-import paho.mqtt.client as mqtt
+
 import crc
-import ssl
+import paho.mqtt.client as mqtt
 
 crc16 = crc.Calculator(crc.Crc16.MODBUS)
 
@@ -98,7 +99,7 @@ def build_smart_powerset(device_id: str, action: str, powerdiff: int) -> bytes:
     header = struct.pack(">HHH", 1, 7, 42)
     mtype = 0x0110
     dev_bytes = device_id.encode("ascii").ljust(16, b"\x00")
-    
+
     setup = 0
     setdown = 0
     if action == "power_set_up":
@@ -204,7 +205,7 @@ def main():
             print("Error: --power is required for power_set_up/power_set_down")
             sys.exit(1)
 
-        pkt = build_smart_powerset(args.device_id, args.action, args.power) 
+        pkt = build_smart_powerset(args.device_id, args.action, args.power)
 
     else:
         print("Error: Unknown action")

@@ -238,6 +238,7 @@ class TestRobustness:
 
     def _client(self):
         from unittest.mock import MagicMock, patch
+
         from grobro import ha
         from grobro.model.mqtt_config import MQTTConfig
         with patch("paho.mqtt.client.Client", return_value=MagicMock()):
@@ -273,6 +274,7 @@ class TestRobustness:
 def test_errors_on_the_home_assistant_side_arent_decode_errors():
     from pathlib import Path
     from unittest.mock import MagicMock, patch
+
     from grobro import grobro
     from grobro.model.mqtt_config import MQTTConfig
     from grobro.stats import BridgeStats

@@ -1,24 +1,29 @@
-import os
 import json
 import logging
+import os
 from unittest.mock import MagicMock, patch
 
 import pytest
 from paho.mqtt.client import MQTTMessage
 
+from grobro.grobro.parser import unscramble
 from grobro.ha.client import Client
-from grobro.model.growatt_registers import get_known_registers, get_device_type_name
-from grobro.ha.state import map_enum_value, _get_bat_number, _detect_bat_count, _resolve_max_bat, _MAX_BAT_CACHE, _LAST_BAT_SERIALS
 from grobro.ha.commands import make_modbus_command
 from grobro.ha.discovery import iter_command_registers
-from grobro.ha.value_cache import _offline_behavior, OFFLINE_MISS_THRESHOLD
-from grobro.model.modbus_message import GrowattModbusFunction, GrowattModbusMessage
-from grobro.model.modbus_function import GrowattModbusFunctionSingle
-from grobro.model.mqtt_config import MQTTConfig
+from grobro.ha.state import (
+    _LAST_BAT_SERIALS,
+    _MAX_BAT_CACHE,
+    _detect_bat_count,
+    _get_bat_number,
+    _resolve_max_bat,
+    map_enum_value,
+)
+from grobro.ha.value_cache import OFFLINE_MISS_THRESHOLD, _offline_behavior
 from grobro.model.device_config import DeviceConfig
-from grobro.model.growatt_registers import HomeAssistantInputRegister
-from grobro.grobro.parser import unscramble
-
+from grobro.model.growatt_registers import HomeAssistantInputRegister, get_device_type_name, get_known_registers
+from grobro.model.modbus_function import GrowattModbusFunctionSingle
+from grobro.model.modbus_message import GrowattModbusFunction, GrowattModbusMessage
+from grobro.model.mqtt_config import MQTTConfig
 
 DATA_DIR = __file__[: __file__.rfind("/")] + "/model/data"
 
@@ -311,8 +316,11 @@ class TestClientPublishInput:
 
 class TestClientHoldingInput:
     def test_publish_holding_register_input(self, ha_client):
-        from grobro.model.growatt_registers import HomeAssistantHoldingRegisterInput, HomeAssistantHoldingRegisterValue
-        from grobro.model.growatt_registers import HomeAssistantHoldingRegister
+        from grobro.model.growatt_registers import (
+            HomeAssistantHoldingRegister,
+            HomeAssistantHoldingRegisterInput,
+            HomeAssistantHoldingRegisterValue,
+        )
         state = HomeAssistantHoldingRegisterInput(
             device_id="QMN000ABC1D2E3FG",
             payload=[
@@ -333,9 +341,9 @@ class TestClientHoldingInput:
     def test_publish_holding_register_error(self, caplog, ha_client):
         ha_client._client.publish.side_effect = Exception("publish error")
         from grobro.model.growatt_registers import (
+            HomeAssistantHoldingRegister,
             HomeAssistantHoldingRegisterInput,
             HomeAssistantHoldingRegisterValue,
-            HomeAssistantHoldingRegister,
         )
         state = HomeAssistantHoldingRegisterInput(
             device_id="QMN000ABC1D2E3FG",
@@ -550,6 +558,7 @@ class TestClientDiscovery:
 
     def test_availability_topic_per_instance(self, monkeypatch):
         import importlib
+
         from grobro import settings
         monkeypatch.setenv("MQTT_CLIENT_SUFFIX", "test")
         try:
@@ -1399,7 +1408,10 @@ class TestDeviceModelAndInverterSerial:
 
     def test_detected_inverter_shows_exact_family_and_inverter_serial(self, ha_client):
         from grobro.model.growatt_registers import (
-            DETECTED_DEVICES, INVERTER_SERIALS, detect_device_by_inverter_serial, remember_inverter_serial,
+            DETECTED_DEVICES,
+            INVERTER_SERIALS,
+            detect_device_by_inverter_serial,
+            remember_inverter_serial,
         )
         device_id = "VWQ0000TEST0001"
         try:

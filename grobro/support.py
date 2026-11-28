@@ -12,7 +12,7 @@ import logging
 import os
 import re
 from collections import deque
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from threading import Lock
 
 from grobro import settings, version
@@ -48,7 +48,7 @@ class FrameRecorder:
     def record(self, device_id: str, frame: bytes):
         with self._lock:
             frames = self._frames.setdefault(device_id, deque(maxlen=self._maxlen))
-            frames.append((datetime.now(timezone.utc).isoformat(timespec="seconds"), bytes(frame)))
+            frames.append((datetime.now(UTC).isoformat(timespec="seconds"), bytes(frame)))
 
     def frames(self) -> dict[str, list[tuple[str, bytes]]]:
         with self._lock:
@@ -84,7 +84,7 @@ class Anonymizer:
 
 
 def _iso(ts: float | None) -> str | None:
-    return datetime.fromtimestamp(ts, timezone.utc).isoformat(timespec="seconds") if ts else None
+    return datetime.fromtimestamp(ts, UTC).isoformat(timespec="seconds") if ts else None
 
 
 def _string_values(state: dict) -> list[str]:
@@ -167,7 +167,7 @@ def build_bundle(stats, last_states: dict[str, str], holding_values: dict[tuple[
 
     return {
         "grobro_version": version.VERSION,
-        "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "generated": datetime.now(UTC).isoformat(timespec="seconds"),
         "settings": {name: getattr(settings, name, None) for name in SAFE_SETTINGS},
         "messages": stats.messages,
         "decode_errors": stats.decode_errors,

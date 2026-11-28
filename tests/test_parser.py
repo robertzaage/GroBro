@@ -1,5 +1,6 @@
-import struct
 import json
+import struct
+
 from grobro.grobro import parser
 
 

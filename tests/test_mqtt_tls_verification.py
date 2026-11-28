@@ -3,9 +3,9 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from grobro.model.mqtt_config import MQTTConfig
 from grobro.grobro.client import Client as SourceClient
 from grobro.ha.client import Client as TargetClient
+from grobro.model.mqtt_config import MQTTConfig
 
 
 def config(**kwargs):

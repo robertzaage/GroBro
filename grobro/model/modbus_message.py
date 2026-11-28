@@ -1,9 +1,11 @@
-from typing import Optional
-from datetime import datetime
-import struct
 import logging
-from pydantic.main import BaseModel
+import struct
+from datetime import datetime
 from enum import Enum
+from typing import Optional
+
+from pydantic.main import BaseModel
+
 from grobro.model.growatt_registers import GrowattRegisterPosition
 
 LOG = logging.getLogger(__name__)
@@ -67,7 +69,7 @@ class GrowattMetadata(BaseModel):
     """
 
     device_sn: str
-    timestamp: Optional[datetime]
+    timestamp: datetime | None
 
     def size(self):
         return 37
@@ -122,7 +124,7 @@ class GrowattModbusMessage(BaseModel):
 
     transaction_id: int
     device_id: str
-    metadata: Optional[GrowattMetadata] = None
+    metadata: GrowattMetadata | None = None
     function: GrowattModbusFunction
     register_blocks: list[GrowattModbusBlock]
 

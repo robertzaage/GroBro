@@ -1,13 +1,14 @@
-from pathlib import Path
-import pytest
 import struct
+from pathlib import Path
+
+import pytest
 
 from grobro.grobro import parser
+from grobro.model.modbus_function import GrowattModbusFunctionSingle
 from grobro.model.modbus_message import (
     GrowattModbusFunction,
     GrowattModbusMessage,
 )
-from grobro.model.modbus_function import GrowattModbusFunctionSingle
 
 NEO_TEST_DEVICE_ID = "QMN000ABC1D2E3FG"
 NOAH_TEST_DEVICE_ID = "0PVP0000TEST0001"

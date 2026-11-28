@@ -11,6 +11,8 @@ import grobro.model as model
 from grobro import settings, version
 from grobro.ha.bridge import bridge_id
 from grobro.ha.commands import supports_meter_reading
+from grobro.ha.firmware import _COMBINED_FIRMWARE_PREFIXES
+from grobro.ha.state import _bat_count_known, _get_bat_number, _has_status_summary, _resolve_max_bat
 from grobro.model.growatt_registers import (
     DETECTED_DEVICES,
     GENERIC_DATALOGGER_PREFIXES,
@@ -19,8 +21,6 @@ from grobro.model.growatt_registers import (
     get_device_type_name,
     get_known_registers,
 )
-from grobro.ha.firmware import _COMBINED_FIRMWARE_PREFIXES
-from grobro.ha.state import _bat_count_known, _get_bat_number, _has_status_summary, _resolve_max_bat
 
 LOG = logging.getLogger(__name__)
 
@@ -258,7 +258,7 @@ class DiscoveryMixin:
                     "unique_id": uid,
                     "icon": "mdi:identifier",
                 }
-                
+
         # Combined firmware version (NOAH = 3 parts, NEXA = 4 parts)
         fw_version_parts = sorted(
             name
@@ -288,7 +288,7 @@ class DiscoveryMixin:
                 "unique_id": firmware_unique_id,
                 "icon": "mdi:information",
             }
-                
+
         # Serial Number Entity
         serial_unique_id = f"grobro_{device_id}_serial"
         cmps[serial_unique_id] = {
@@ -299,7 +299,7 @@ class DiscoveryMixin:
             "unique_id": serial_unique_id,
             "icon": "mdi:identifier",
         }
-        
+
         # Device Type Entity
         type_unique_id = f"grobro_{device_id}_type"
         cmps[type_unique_id] = {
