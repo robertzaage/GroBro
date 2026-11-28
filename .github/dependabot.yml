@@ -11,6 +11,8 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    # Only touch the ranges when a new version falls outside them
+    versioning-strategy: increase-if-necessary
     groups:
       python:
         patterns: ["*"]
