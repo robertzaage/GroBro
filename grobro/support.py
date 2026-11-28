@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import re
 from collections import deque
 from datetime import datetime, timezone
 from threading import Lock
@@ -25,6 +26,8 @@ LOG = logging.getLogger(__name__)
 
 FRAMES_PER_DEVICE = 12
 KEEP_PREFIX = 4
+# Serial-like ASCII runs in raw frames, e.g. battery serials the published state doesn't show
+SERIAL_RUN = re.compile(rb"[A-Za-z0-9]{8,}")
 
 # Options without secrets, hosts or serials
 SAFE_SETTINGS = (
@@ -88,6 +91,27 @@ def _string_values(state: dict) -> list[str]:
     return [value for value in state.values() if isinstance(value, str)]
 
 
+def _serial_runs(frame: bytes) -> list[str]:
+    """ASCII runs in a frame that look like a serial: letters and digits mixed."""
+    runs = []
+    for match in SERIAL_RUN.findall(frame):
+        run = match.decode("ascii")
+        if any(c.isdigit() for c in run) and any(c.isalpha() for c in run):
+            runs.append(run)
+    return runs
+
+
+def _mask(value, anonymizer: Anonymizer):
+    """Mask the strings in a JSON-like value, numbers stay numbers."""
+    if isinstance(value, str):
+        return anonymizer.text(value)
+    if isinstance(value, dict):
+        return {key: _mask(item, anonymizer) for key, item in value.items()}
+    if isinstance(value, list):
+        return [_mask(item, anonymizer) for item in value]
+    return value
+
+
 def build_bundle(stats, last_states: dict[str, str], holding_values: dict[tuple[str, str], str]) -> dict:
     """Collect the bundle. last_states and holding_values are the HA client's caches."""
     frames = stats.frames.frames()
@@ -112,6 +136,10 @@ def build_bundle(stats, last_states: dict[str, str], holding_values: dict[tuple[
             # Device serial and the inverter serial in the metadata of register frames
             anonymizer.add(frame[8:38].split(b"\x00")[0].decode("ascii", errors="ignore"))
             anonymizer.add(frame[38:68].split(b"\x00")[0].decode("ascii", errors="ignore"))
+            # Battery serials and others the published state may not contain (MAX_BAT,
+            # serial parts, values of another frame type)
+            for run in _serial_runs(frame[68:]):
+                anonymizer.add(run)
         for value in _string_values(states[device_id]):
             # Battery serials and similar identifiers
             if any(c.isdigit() for c in value):
@@ -129,8 +157,8 @@ def build_bundle(stats, last_states: dict[str, str], holding_values: dict[tuple[
             "messages": info.get("messages", 0),
             "decode_errors": info.get("decode_errors", 0),
             "last_seen": _iso(info.get("last_seen")),
-            "state": json.loads(anonymizer.text(json.dumps(states[device_id]))),
-            "holding_registers": json.loads(anonymizer.text(json.dumps(holding))),
+            "state": _mask(states[device_id], anonymizer),
+            "holding_registers": _mask(holding, anonymizer),
             "frames": [
                 {"time": ts, "hex": anonymizer.frame(frame).hex()}
                 for ts, frame in frames.get(device_id, [])

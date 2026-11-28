@@ -197,3 +197,27 @@ def test_bridge_ignores_other_platforms():
         hc._client.on_message(None, None, _msg("homeassistant/number/grobro/grobro_bridge/support_bundle/set", b"1"))
         hc._client.on_message(None, None, _msg("homeassistant/button/grobro/grobro_bridge/support_bundle/read", b"1"))
     handler.assert_not_called()
+
+
+def test_serials_missing_from_the_state_are_masked_in_frames():
+    """Battery packs above MAX_BAT and serial parts aren't in the published state, but in the frames."""
+    from grobro.grobro.builder import scramble
+    stats = BridgeStats()
+    _, gc = _clients(stats)
+    frame = bytearray(parser.unscramble((DATA_DIR / "NoahReadInputRegisters_0-124.bin").read_bytes()))
+    device_id = frame[8:38].rstrip(b"\x00").decode()
+    battery = b"0PVPBATTERY00042"
+    offset = frame.index(b"0PVP0000TEST0001", 68)
+    frame[offset:offset + len(battery)] = battery
+    gc._client.on_message(None, None, _msg(f"c/33/{device_id}", scramble(bytes(frame))))
+
+    # Without any published state, as if the battery was dropped by MAX_BAT
+    text = json.dumps(support.build_bundle(stats, {}, {}))
+    assert battery.hex() not in text
+    assert battery.decode() not in text
+
+
+def test_masking_keeps_numbers():
+    anon = support.Anonymizer()
+    anon.add("12345678")
+    assert support._mask({"a": 12345678, "b": "12345678", "c": [1, "x"]}, anon) == {"a": 12345678, "b": "1234XXX1", "c": [1, "x"]}
