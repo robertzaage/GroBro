@@ -6,13 +6,12 @@ on:
     types:
       - completed
     branches: [main]
-  release:
-    types: [published]
 
 jobs:
   docker:
     runs-on: ubuntu-latest
-    if: ${{ github.event.workflow_run.conclusion == 'success' || github.event_name == 'release' }}
+    # Releases are built by release.yml
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
 
     permissions:
       contents: read
@@ -36,20 +35,11 @@ jobs:
         with:
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
 
-      - name: Set image tags
-        id: vars
-        run: |
-          if [[ "${{ github.event_name }}" == "release" ]]; then
-            echo "TAGS=ghcr.io/robertzaage/grobro:latest,ghcr.io/robertzaage/grobro:${{ github.event.release.tag_name }}" >> $GITHUB_ENV
-          else
-            echo "TAGS=ghcr.io/robertzaage/grobro:dev" >> $GITHUB_ENV
-          fi
-
       - name: Build and push to GHCR
         uses: docker/build-push-action@v7
         with:
           platforms: linux/amd64,linux/arm64,linux/arm/v7
           file: ./Dockerfile
           push: true
-          tags: ${{ env.TAGS }}
+          tags: ghcr.io/robertzaage/grobro:dev
           provenance: false

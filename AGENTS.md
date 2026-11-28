@@ -60,5 +60,6 @@ MQTT output (discovery, states, commands), so an unexpected diff is a regression
 
 ## Releases
 
-Bump `version:` in `config.yaml`, add the `## vX.Y.Z` changelog section, publish a GitHub
-release tagged `vX.Y.Z` with that section as notes. The release builds the images.
+Add the `## vX.Y.Z` changelog section, then publish a GitHub release tagged `vX.Y.Z` with that
+section as notes. Don't bump `version:` in `config.yaml` by hand: `release.yml` pushes the images
+first and then sets the version, because Home Assistant offers the update as soon as it changes.

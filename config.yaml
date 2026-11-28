@@ -4,6 +4,10 @@ version: "3.0.0"
 slug: "grobro"
 init: false
 url: https://github.com/robertzaage/GroBro
+# image: ghcr.io/robertzaage/grobro (enabled by the release workflow once the first image with a plain version tag exists)
+# Home Assistant doesn't update automatically across these versions
+breaking_versions:
+  - "3.0.0"
 arch:
   - aarch64
   - amd64

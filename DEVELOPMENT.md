@@ -404,7 +404,8 @@ to a temporary directory per test.
 | Workflow | File | Trigger | Action |
 |----------|------|---------|--------|
 | Tests | `tests.yml` | Push/PR to `main` and `release/**` | Matrix across Python 3.11–3.14, ruff lint, pytest with coverage, upload to Codecov |
-| Docker build | `docker-build.yml` | CI pass on `main` + release publish | Multi-arch build (`linux/amd64`, `linux/arm64`, `linux/arm/v7`), push to GHCR |
+| Docker build | `docker-build.yml` | CI pass on `main` | Multi-arch build (`linux/amd64`, `linux/arm64`, `linux/arm/v7`), push `:dev` to GHCR |
+| Release | `release.yml` | Release published | Builds and pushes `:<version>`, `:v<version>` and `:latest`, then sets the version in `config.yaml` on `main` |
 | GHCR cleanup | `ghcr-cleanup.yml` | Daily at 20:40 UTC | Remove old untagged images |
 
 Dependabot (`.github/dependabot.yml`) proposes monthly updates for the actions, Python packages
@@ -412,8 +413,9 @@ and the base image. `.pre-commit-config.yaml` runs ruff and basic file checks be
 
 Docker tags:
 - `:dev` — latest `main` branch build
-- `:latest` — latest tagged release
-- `:<version>` — specific version tag
+- `:latest` — latest release
+- `:<version>` (e.g. `3.1.0`) — the tag the add-on pulls (`image:` in `config.yaml`)
+- `:v<version>` — the same image with the release tag name
 
 ### CLI tools
 
@@ -425,13 +427,19 @@ Docker tags:
 ### Versioning and releases
 
 GroBro follows **semantic versioning** (`MAJOR.MINOR.PATCH`). The version lives in
-`config.yaml` (`version:`), which Home Assistant uses to offer add-on updates.
+`config.yaml` (`version:`). Home Assistant offers the add-on update as soon as it changes and pulls
+`image:` with that version, so the image has to exist first. A release therefore works like this:
 
-A release consists of:
+1. Add a `## vX.Y.Z` section to `CHANGELOG.md` (`### Breaking Changes`, `### New Features`,
+   `### Bug Fixes`) and commit it to `main`. Don't change `version:`.
+2. Publish a GitHub release tagged `vX.Y.Z` with that section as release notes.
+3. `release.yml` builds and pushes the images (the image already reports the new version) and then
+   commits `Bump to vX.Y.Z` to `main` with `python -m grobro.tools.release_version`, as the release
+   author. On the first release it also enables `image:`, until then Home Assistant builds the
+   add-on from the Dockerfile.
 
-1. Bump `version:` in `config.yaml`
-2. Add a `## vX.Y.Z` section to `CHANGELOG.md` (`### Breaking Changes`, `### New Features`, `### Bug Fixes`)
-3. Publish a GitHub release tagged `vX.Y.Z` with the changelog section as release notes, which builds and pushes the `:latest` and `:<version>` images
+Add a version to `breaking_versions` in `config.yaml` when it needs manual steps, Home Assistant
+then doesn't update across it automatically.
 
 ## Debugging
 
