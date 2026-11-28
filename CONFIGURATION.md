@@ -112,6 +112,8 @@ docker run --detach \
 
 The container is configured via environment variables. The Home Assistant add-on exposes the most common ones in its configuration UI, options marked with ⚙️ are only available as environment variables for now.
 
+### Brokers
+
 | Variable | Required | Default | Description |
 |---|---|---|---|
 | `SOURCE_MQTT_HOST` | ✅ | `localhost` | Hostname or IP of the source MQTT broker your Growatt devices connect to |
@@ -128,30 +130,55 @@ The container is configured via environment variables. The Home Assistant add-on
 | `TARGET_MQTT_CA_FILE` ⚙️ | | | Same as `SOURCE_MQTT_CA_FILE` for the target broker, not inherited from the source |
 | `TARGET_MQTT_USER` | | source user | Username for the target broker |
 | `TARGET_MQTT_PASS` | | source password | Password for the target broker |
-| `HA_BASE_TOPIC` | | `homeassistant` | Base topic for Home Assistant auto-discovery and states |
 | `MQTT_CLIENT_SUFFIX` ⚙️ | | | Suffix for the MQTT client IDs, allows running multiple GroBro instances against the same broker (e.g. prod and test) |
+
+### Growatt Cloud
+
+| Variable | Required | Default | Description |
+|---|---|---|---|
 | `GROWATT_CLOUD` | | `false` | Set to `true` to forward messages to and from the Growatt Cloud, so the ShinePhone app keeps working. A comma-separated list of serials (e.g. `QMN000ABC1D2E3FG,0PVP0000TEST0001`) only forwards these devices |
 | `GROWATT_CLOUD_CONFIG_FILTER` | | `false` | Set to `true` to stop forwarding config messages, so the Growatt Cloud can't change datalogger settings |
+
+### Home Assistant
+
+| Variable | Required | Default | Description |
+|---|---|---|---|
+| `HA_BASE_TOPIC` | | `homeassistant` | Base topic for Home Assistant auto-discovery and states |
 | `DEVICE_TIMEOUT` | | `0` | Seconds without data until a device is considered offline. `0` disables availability tracking, `300` or more is recommended |
 | `AVAILABILITY_SENSOR` | | `false` | Requires `DEVICE_TIMEOUT`. Set to `true` to get a dedicated `Online` sensor instead of marking all entities as unavailable |
-| `MAX_SLOTS` | | `1` | Number of time slots shown for NOAH and NEXA (up to 9) |
-| `MAX_BAT` | | `auto` | Number of battery packs shown in Home Assistant. `auto` uses the battery count reported by the device; it only ever grows and is persisted, so a disconnected battery keeps its entities (and its last known values with `KEEP_LAST_VALUES`). Set a number (e.g. `1`) to override, which also removes the entities of batteries above it |
-| `FILTER_DATA_GLITCHES` | | `false` | Set to `true` to suppress energy counters dropping after a device reconnects |
-| `KEEP_BATTERY_POSITION` | | `false` | Set to `true` to log a warning when a NOAH battery moves to a different position in the stack |
 | `PUBLISH_SENSORS_RETAINED` | | `false` | Set to `true` to publish sensor states with the MQTT retain flag, so Home Assistant gets the last state right after its own restart instead of showing "unknown" until the device sends new data. A retained message is overwritten as soon as an incomplete payload is published, so this alone does not keep values missing from a device's data, see `KEEP_LAST_VALUES` |
 | `KEEP_LAST_VALUES` | | `false` | Set to `true` to keep the last known value of a sensor that is missing from a device's data (e.g. a disconnected battery) instead of showing "unknown". State-like values (SoC, battery voltages, status) are also restored after a restart. Live readings (power, current, voltage, frequency, load) drop to 0 after 3 messages without them or on `DEVICE_TIMEOUT`, and are not restored after a restart. Absent temperature sensors show "unknown". Energy counters are never affected |
-| `AUTO_TIME_SYNC` | | `false` | Set to `true` to synchronize the clock of your devices at 00:00 and 12:00 |
+| `FILTER_DATA_GLITCHES` | | `false` | Set to `true` to suppress energy counters dropping after a device reconnects |
+
+### Devices
+
+| Variable | Required | Default | Description |
+|---|---|---|---|
+| `MAX_SLOTS` | | `1` | Number of time slots shown for NOAH and NEXA (up to 9) |
+| `MAX_BAT` | | `auto` | Number of battery packs shown in Home Assistant. `auto` uses the battery count reported by the device; it only ever grows and is persisted, so a disconnected battery keeps its entities (and its last known values with `KEEP_LAST_VALUES`). Set a number (e.g. `1`) to override, which also removes the entities of batteries above it |
+| `KEEP_BATTERY_POSITION` | | `false` | Set to `true` to log a warning when a NOAH battery moves to a different position in the stack |
 | `READ_ALL_INTERVAL` | | `0` | Read all settings of your devices every given number of minutes, like the `Read All Values` button, so your controls always show the current values. Each device is also read once shortly after it sends its first data. `0` turns it off, the minimum is `5` |
+| `AUTO_TIME_SYNC` | | `false` | Set to `true` to synchronize the clock of your devices at 00:00 and 12:00 |
+| `TZ` | | | Time zone (e.g. `Europe/Berlin`) used by the `Sync Time` button and `AUTO_TIME_SYNC` |
+
+### Smart meter readings (NOAH, NEXA)
+
+| Variable | Required | Default | Description |
+|---|---|---|---|
 | `METER_TOPIC` | | | MQTT topic on the Home Assistant broker where your meter publishes the power at the grid connection in W (positive import). GroBro passes it to the `Smart Mode` of `METER_DEVICE`, see [Smart meter readings](HOME_ASSISTANT.md#smart-meter-readings-for-noah-and-nexa). Experimental |
 | `METER_JSON_PATH` | | | Path to the power value in a JSON payload, e.g. `total_act_power` (Shelly Pro 3EM) or `ENERGY.Power` (Tasmota). Empty for a plain number |
 | `METER_DEVICE` | | | Serial of the NOAH or NEXA that receives the readings |
 | `METER_INVERT` | | `false` | Set to `true` if your meter reports export as positive |
-| `UPDATE_CHECK` | | `false` | Container only: set to `true` to show an update entity on the GroBro device when a new GroBro release is available. GroBro then asks GitHub once a day. The add-on doesn't need it, Home Assistant shows add-on updates itself |
-| `TZ` | | | Time zone (e.g. `Europe/Berlin`) used by the `Sync Time` button and `AUTO_TIME_SYNC` |
+
+### Diagnostics
+
+| Variable | Required | Default | Description |
+|---|---|---|---|
 | `LOG_LEVEL` | | `ERROR` | `ERROR`, `INFO` or `DEBUG` |
 | `DUMP_MESSAGES` | | `false` | Set to `true` to save every received message to `/config/dump` for in-depth inspection |
+| `UPDATE_CHECK` ⚙️ | | `false` | Set to `true` to show an update entity on the GroBro device when a new GroBro release is available. GroBro then asks GitHub once a day. The add-on doesn't need it, Home Assistant shows add-on updates itself |
 
-GroBro persists the device config cache, the battery count, the last known sensor values (with `KEEP_LAST_VALUES`) and, if `DUMP_MESSAGES` is enabled, message dumps under `/config`. The Home Assistant add-on mounts this automatically; when running the plain Docker image, mount a volume to `/config` (e.g. `--volume ./grobro-config:/config`) so this data survives a container restart.
+GroBro persists the device configs, the devices it detected behind dataloggers, the battery count, the last known sensor values (with `KEEP_LAST_VALUES`), support bundles and, with `DUMP_MESSAGES`, message dumps under `/config`. The Home Assistant add-on mounts this automatically; when running the plain Docker image, mount a volume to `/config` (e.g. `--volume ./grobro-config:/config`) so this data survives a container restart.
 
 ## Optional MQTT TLS verification
 

@@ -67,7 +67,7 @@ To satisfy Growatt clients, you must provide a **fullchain.pem** that includes:
 
 ### Tips
 
-- Always verify the chain with `openssl s_client` after creating `chain-full.pem`.
+- Always verify the chain with `openssl s_client` after creating `chain-full.pem`. With TLS to the device broker, the `Broker Certificate` sensor of the GroBro device does this check every 12 hours.
 - Don't append a root that doesn't match your chain. If you're unsure, check the [Let’s Encrypt certificate list](https://letsencrypt.org/certificates/).
 - Renewed certificates may come from a different intermediate, so rebuild `chain-full.pem` after every renewal.
 - If the device is using a different root, make sure to follow the corresponding chain.

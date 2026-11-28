@@ -111,10 +111,13 @@ broker, and the inverter communicates with the logger wirelessly. This means:
 | Value cache | `grobro/ha/value_cache.py` | `KEEP_LAST_VALUES` and the persisted battery count |
 | HA commands | `grobro/ha/commands.py` | Commands from HA, packed registers, config read sequencing, time sync |
 | Firmware | `grobro/ha/firmware.py` | NOAH/NEXA firmware version composed like the ShinePhone app shows it |
-| GroBro device | `grobro/ha/bridge.py` | The GroBro device in HA: version, broker connection, seen devices, support bundle button |
+| Meter readings | `grobro/ha/meter.py` | `METER_TOPIC`: passes meter readings from MQTT to a NOAH or NEXA |
+| Update entity | `grobro/ha/update.py` | `UPDATE_CHECK`: notify-only update entity for container installs |
+| GroBro device | `grobro/ha/bridge.py` | The GroBro device in HA: version, broker connection, seen devices, broker certificate, support bundle button |
 | Detected devices | `grobro/detection.py` | Persists the devices identified behind unknown or generic dataloggers (`detected_devices.json`), loaded before the value cache |
+| Certificate check | `grobro/certcheck.py` | Expiry, chain and key type of the device broker certificate |
 | Statistics | `grobro/stats.py` | `BridgeStats`, shared by both clients: messages, decoding errors, last seen, recorded frames |
-| Support bundle | `grobro/support.py` | Frame recorder, anonymizer and the support bundle file |
+| Support bundle | `grobro/support.py` | Frame and log recorder, anonymizer and the support bundle file |
 | Version | `grobro/version.py` | GroBro version read from `config.yaml` |
 | Registers | `grobro/model/*.json` + `growatt_registers.py` | Device register maps loaded from JSON at import time |
 | Codes | `grobro/model/growatt_codes.py` | Fault and warning texts for the status sensor |
@@ -299,6 +302,10 @@ tests/
 ├── test_packed_and_scaled_controls.py  # Packed (bit field) and scaled holding registers
 ├── test_sph_and_controls.py        # SPH/SPA decoding and SPF/SPH controls
 ├── test_read_all_interval.py       # READ_ALL_INTERVAL
+├── test_meter_topic.py             # METER_TOPIC
+├── test_certcheck.py               # Broker certificate check
+├── test_update_check.py            # UPDATE_CHECK
+├── test_release_version.py         # Version bump of the release workflow
 ├── test_translations.py            # Add-on option translations are complete
 ├── snapshots/                      # The recorded snapshots
 └── model/
@@ -422,6 +429,7 @@ Docker tags:
 | Tool | Path | Purpose |
 |------|------|---------|
 | `grocli` | `grobro/tools/grocli.py` | Send commands (charge limit, output limit, slots, power set) to devices via MQTT |
+| `release_version` | `grobro/tools/release_version.py` | Sets the version in `config.yaml`, used by `release.yml` |
 | `reg_msg_decoder` | `grobro/tools/reg_msg_decoder.py` | Decode captured binary dumps — descrambles, identifies message type, parses payload |
 
 ### Versioning and releases
