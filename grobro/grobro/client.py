@@ -59,8 +59,8 @@ LOG = logging.getLogger(__name__)
 
 class Client(CloudForwardMixin):
     on_config: Callable[[str, model.DeviceConfig], None]
-    on_input_register: Callable[HomeAssistantInputRegister, None]
-    on_holding_register_input: Callable[HomeAssistantHoldingRegisterInput, None]
+    on_input_register: Callable[[HomeAssistantInputRegister], None]
+    on_holding_register_input: Callable[[HomeAssistantHoldingRegisterInput], None]
 
     _client: mqtt.Client
     _forward_mqtt_config: model.MQTTConfig
