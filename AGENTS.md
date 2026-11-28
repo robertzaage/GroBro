@@ -1,0 +1,64 @@
+# AGENTS.md
+
+Guidance for coding agents working on GroBro. Humans: see [DEVELOPMENT.md](DEVELOPMENT.md).
+
+GroBro bridges Growatt devices (inverters, NOAH/NEXA batteries, dataloggers) that publish to
+a local MQTT broker into Home Assistant via MQTT discovery. It runs as a Home Assistant add-on
+and as a container image. It is local-first: nothing leaves the local network unless the user
+enables `GROWATT_CLOUD`.
+
+## Setup and checks
+
+```bash
+python -m venv .venv && . .venv/bin/activate
+pip install -r requirements-dev.txt
+pytest                                   # must pass
+ruff check grobro tests                  # must pass
+GROBRO_UPDATE_SNAPSHOTS=1 pytest tests/test_snapshots.py   # only after intended output changes
+```
+
+Run both checks before finishing a change. Review every snapshot diff: the snapshots pin all
+MQTT output (discovery, states, commands), so an unexpected diff is a regression.
+
+## Layout
+
+- `grobro/grobro/`: device side. Unscrambling, parsing, device detection, commands to devices.
+- `grobro/ha/`: Home Assistant side, split into mixins (`discovery`, `state`, `value_cache`,
+  `commands`, `bridge`) combined in `client.py`.
+- `grobro/model/*.json`: register maps per device family. Prefer changing JSON over code.
+- `grobro/settings.py`: every option, read once from the environment.
+- `tests/model/data/*.bin`: real captured messages. Every fixture needs a test.
+- `docs/`: protocol, register system and Home Assistant internals.
+
+## Rules
+
+- **Options**: a new option goes into `grobro/settings.py`, `config.yaml` (`options` and
+  `schema`), every file in `translations/` and the table in `CONFIGURATION.md`. A test checks
+  the translations.
+- **Writing to devices**: controls that write registers can damage hardware or batteries. Only
+  map writable registers from a protocol document or a real capture, set `min`/`max` to the
+  documented range, and mark new controls as experimental in `CHANGELOG.md` and the README
+  device list until someone confirmed them on a real device.
+- **Discovery stability**: Home Assistant deletes and recreates a device when its discovery is
+  cleared. Don't change unique IDs or entity keys without a migration (see
+  `_migrate_entity_discovery`), and avoid discovery payloads that differ between restarts.
+- **Callbacks**: paho stops its network loop on an exception in a callback. Code running in
+  `on_message` or in timers must not raise.
+- **Privacy**: never log or publish credentials. The support bundle must not contain serials,
+  network settings or secrets; extend the anonymizer tests when adding data to it.
+- **Fixtures**: captured messages contain serials. Anonymize them before adding a fixture
+  (CRCs then no longer match, tests compare frames without the CRC).
+
+## Style
+
+- Python 3.11+, line length 120, ruff rules `F`, `I`, `B`, `UP`.
+- Comments explain why, not what. Docstrings are short.
+- User-facing text (docs, entity names, log messages) is plain English, short sentences.
+- `CHANGELOG.md`: newest section on top, `### New Features` / `### Bug Fixes`, bullets start
+  with `+ `, written as user-facing sentences, ending with ` (#issue)` if there is one.
+- Commit messages: one short subject line.
+
+## Releases
+
+Bump `version:` in `config.yaml`, add the `## vX.Y.Z` changelog section, publish a GitHub
+release tagged `vX.Y.Z` with that section as notes. The release builds the images.
