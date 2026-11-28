@@ -148,6 +148,13 @@ suffixed with `MQTT_CLIENT_SUFFIX`) on connect and after HA restarts, and its st
 device). The numbers come from the `BridgeStats` both clients share (wired in `ha_bridge.py`).
 Every Growatt device references it as `via_device`.
 
+With `UPDATE_CHECK` (container installs, `run.sh` sets `GROBRO_ADDON` in the add-on, where it is
+never active), `UpdateMixin` (`grobro/ha/update.py`) adds a notify-only `update` component to the
+GroBro device. It asks the GitHub releases API 60 s after start and then once a day and publishes
+`installed_version`, `latest_version`, `release_url` and the start of the release notes to
+`<base>/grobro/<bridge_id>/update`. Without the option the component is published as
+`{"platform": "update"}`, which removes an entity that was enabled before.
+
 With TLS to the device broker, `CertificateMonitor` (`grobro/certcheck.py`) connects to it at start
 (after 5 s, in the background) and every 12 hours without verification, reads the presented chain
 (`get_unverified_chain`, Python 3.13+, older versions only see the server certificate) and parses

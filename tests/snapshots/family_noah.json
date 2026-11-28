@@ -2568,7 +2568,7 @@ true
 ],
 [
 "homeassistant/device/grobro_bridge/config",
-"@7423a3f02240",
+"@cdd5d97498d4",
 true
 ],
 [
@@ -4509,7 +4509,7 @@ false
 "system_temp": 103.5,
 "tot_bat_soc_pct": 42
 },
-"@7423a3f02240": {
+"@cdd5d97498d4": {
 "avty": [
 {
 "t": "homeassistant/grobro/bridge/availability"
@@ -4580,6 +4580,9 @@ false
 "name": "Create Support Bundle",
 "platform": "button",
 "unique_id": "grobro_bridge_support_bundle"
+},
+"grobro_bridge_update": {
+"platform": "update"
 },
 "grobro_bridge_version": {
 "entity_category": "diagnostic",

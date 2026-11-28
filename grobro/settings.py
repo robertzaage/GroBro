@@ -87,4 +87,8 @@ METER_TOPIC = os.getenv("METER_TOPIC", "").strip()
 METER_JSON_PATH = os.getenv("METER_JSON_PATH", "").strip()
 METER_DEVICE = os.getenv("METER_DEVICE", "").strip()
 METER_INVERT = env_bool("METER_INVERT")
+# Update entity for container installs (contacts GitHub once a day). run.sh marks the add-on,
+# where Home Assistant shows add-on updates itself.
+UPDATE_CHECK = env_bool("UPDATE_CHECK")
+RUNNING_AS_ADDON = env_bool("GROBRO_ADDON")
 TIME_SYNC_HOURS = (0, 12)

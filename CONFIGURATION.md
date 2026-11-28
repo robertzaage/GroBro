@@ -146,6 +146,7 @@ The container is configured via environment variables. The Home Assistant add-on
 | `METER_JSON_PATH` | | | Path to the power value in a JSON payload, e.g. `total_act_power` (Shelly Pro 3EM) or `ENERGY.Power` (Tasmota). Empty for a plain number |
 | `METER_DEVICE` | | | Serial of the NOAH or NEXA that receives the readings |
 | `METER_INVERT` | | `false` | Set to `true` if your meter reports export as positive |
+| `UPDATE_CHECK` | | `false` | Container only: set to `true` to show an update entity on the GroBro device when a new GroBro release is available. GroBro then asks GitHub once a day. The add-on doesn't need it, Home Assistant shows add-on updates itself |
 | `TZ` | | | Time zone (e.g. `Europe/Berlin`) used by the `Sync Time` button and `AUTO_TIME_SYNC` |
 | `LOG_LEVEL` | | `ERROR` | `ERROR`, `INFO` or `DEBUG` |
 | `DUMP_MESSAGES` | | `false` | Set to `true` to save every received message to `/config/dump` for in-depth inspection |

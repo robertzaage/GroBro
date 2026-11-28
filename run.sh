@@ -7,6 +7,7 @@ JSON_FILE="/data/options.json"
 
 # read options json and export values
 if [ -f "$JSON_FILE" ]; then
+    export GROBRO_ADDON=true
     eval "$(cat $JSON_FILE | jq -r 'to_entries[] | "export \(.key)=\(.value)"')"
 fi
 

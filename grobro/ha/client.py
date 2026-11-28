@@ -26,6 +26,7 @@ from grobro.ha.commands import COMMAND_PLATFORMS, CommandsMixin
 from grobro.ha.discovery import DiscoveryMixin
 from grobro.ha.meter import MeterMixin
 from grobro.ha.state import StateMixin
+from grobro.ha.update import UpdateMixin
 from grobro.ha.value_cache import ValueCacheMixin
 from grobro.model.modbus_function import GrowattModbusFunctionSingle
 from grobro.stats import BridgeStats
@@ -33,7 +34,7 @@ from grobro.stats import BridgeStats
 LOG = logging.getLogger(__name__)
 
 
-class Client(DiscoveryMixin, StateMixin, ValueCacheMixin, CommandsMixin, BridgeMixin, MeterMixin):
+class Client(DiscoveryMixin, StateMixin, ValueCacheMixin, CommandsMixin, BridgeMixin, MeterMixin, UpdateMixin):
     on_command: Callable[[GrowattModbusFunctionSingle], None] | None = None
     on_config_command: Callable[[str, int, str], None] | None = None
     on_config_read: Callable[[str, int], None] | None = None
@@ -46,6 +47,7 @@ class Client(DiscoveryMixin, StateMixin, ValueCacheMixin, CommandsMixin, BridgeM
         self._bridge_timer: Timer | None = None
         self._stopped = False
         self._read_all_timer: Timer | None = None
+        self._update_timer: Timer | None = None
         # Devices whose values were read once after they first sent data (READ_ALL_INTERVAL)
         self._read_all_seen: set[str] = set()
         self._init_meter()
@@ -124,10 +126,11 @@ class Client(DiscoveryMixin, StateMixin, ValueCacheMixin, CommandsMixin, BridgeM
         self._schedule_bridge_state()
         self._schedule_read_all()
         self._schedule_meter_tick()
+        self._schedule_update_check()
 
     def stop(self):
         self._stopped = True
-        for timer in (self._bridge_timer, self._time_sync_timer, self._read_all_timer):
+        for timer in (self._bridge_timer, self._time_sync_timer, self._read_all_timer, self._update_timer):
             if timer:
                 timer.cancel()
         self._stop_meter()

@@ -18,6 +18,8 @@
 + NOAH and NEXA can take the meter readings for their `Smart Mode` straight from an MQTT topic, e.g. of a Shelly or Tasmota, with the new `METER_TOPIC`, `METER_JSON_PATH`, `METER_DEVICE` and `METER_INVERT` options. No automation needed, GroBro stops passing old readings when the meter goes silent. This is experimental
 + The GroBro device shows the certificate of the device broker: whether the root certificate is included, the key type and when it expires, so a broken renewal shows up before your devices disconnect
 + The support bundle now contains the last 300 log lines and the last 50 messages per device. Broker hosts, user names and IP addresses in the log lines are masked
++ Container installs can show an update entity on the GroBro device when a new release is available with `UPDATE_CHECK=true`. It's off by default, because GroBro then asks GitHub once a day
++ The add-on now installs and updates from a prebuilt image instead of building on your Home Assistant, starting with the next release
 
 ### Bug Fixes
 + Fixed `GROWATT_CLOUD=True` (capitalized) not forwarding anything in the container image

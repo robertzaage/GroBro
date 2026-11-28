@@ -127,6 +127,7 @@ class BridgeMixin:
             "entity_category": "diagnostic",
             "icon": "mdi:lifebuoy",
         }
+        components[f"{uid}_update"] = self._update_component(uid)
         payload = {
             "dev": self._bridge_device_info(),
             "avty": [{"t": settings.BRIDGE_AVAILABILITY_TOPIC}],
