@@ -1,39 +1,28 @@
+## v3.1.0
+
 ### Breaking Changes
-+ The add-on now only runs on 64-bit systems (`aarch64`, `amd64`), like Home Assistant itself since 2025.12. The container image is still built for 32-bit ARM as well
++ The add-on now only runs on 64-bit systems (`aarch64`, `amd64`), like Home Assistant itself. The container image still supports 32-bit ARM
 
 ### New Features
-+ GroBro has a new logo: your devices as metro lines that meet at GroBro and run on to Home Assistant, under a lofi sunset
-+ Tidier device pages: unclear entity names are fixed (e.g. `Grid voltage L1`) and technical values like bus voltages are hidden for new installs. Existing installs keep their entities
-+ The `Status` sensor now shows readable fault texts for SPH and SPA inverters and fault and warning texts for SPF devices, e.g. `Fault – PV isolation low (26)`
-+ SPF devices now get the combined `Status` sensor too
-+ Devices behind a datalogger now show the serial of their inverter in Home Assistant, detected inverters show their exact family (e.g. `MOD TL3-XH`) as model
-+ Added a GroBro device to Home Assistant. It shows the GroBro version, the connection to the device broker, the devices GroBro receives data from with their detected type and last message, and decoding errors. Your Growatt devices are shown as connected through it
-+ Added a `Create Support Bundle` button to the GroBro device. It writes an anonymized file with the last messages and values of your devices to the `support` folder of the config folder, ready to attach to an issue. Serials are masked and messages with network settings are left out
-+ NOAH and NEXA can now use the readings of any meter in Home Assistant for their `Smart Mode` through the new `Smart Meter Reading` control, so no Growatt smart meter is needed. This is experimental, see the [guide](HOME_ASSISTANT.md#smart-meter-readings-for-noah-and-nexa) before using it
-+ NEXA time slots can now be limited to weekdays with one switch per day. With all days off the slot is active every day. This is experimental
-+ NEXA devices now expose the alarm and protection state of each battery pack, the battery faults and the smart plug connection and power
-+ Added experimental SPF controls for output priority, charge priority, max charge current, AC charge current, generator charge current, the buzzer and the battery SoC to switch to grid, back to battery and to cut off. The SoC controls assume a lithium battery, the current ranges follow the SPF 6000 ES PLUS manual (#241)
-+ SPH and SPA devices now expose the backup output (EPS) frequency, voltage, current, power and load
-+ Sensors are now shown with the precision the device reports, e.g. `230.1 V` instead of `230.10000001 V`
-+ Added a guide for the Energy dashboard, the smart meter readings and the support bundle, and the supported devices list now shows which values and controls are confirmed and which are experimental
-+ Added the `READ_ALL_INTERVAL` option. It reads all settings of your devices every given number of minutes, like the `Read All Values` button, and once shortly after a device sends its first data, so your controls always show the current values without an automation
-+ NOAH and NEXA can take the meter readings for their `Smart Mode` straight from an MQTT topic, e.g. of a Shelly or Tasmota, with the new `METER_TOPIC`, `METER_JSON_PATH`, `METER_DEVICE` and `METER_INVERT` options. No automation needed, GroBro stops passing old readings when the meter goes silent. This is experimental
-+ The GroBro device shows the certificate of the device broker: whether the root certificate is included, the key type and when it expires, so a broken renewal shows up before your devices disconnect
-+ The support bundle now contains the last 300 log lines and the last 50 messages per device. Broker hosts, user names and IP addresses in the log lines are masked
-+ Container installs can show an update entity on the GroBro device when a new release is available with `UPDATE_CHECK=true`. It's off by default, because GroBro then asks GitHub once a day
-+ The add-on now installs and updates from a prebuilt image instead of building on your Home Assistant, starting with the next release
++ New GroBro logo and a GroBro device in Home Assistant that shows the version, the broker connection and certificate, the devices GroBro sees and decoding errors
++ `Create Support Bundle` on the GroBro device writes an anonymized file with the last messages, values and log lines of your devices, ready to attach to an issue
++ NOAH and NEXA can use any meter for their `Smart Mode`, through the new `Smart Meter Reading` control or straight from MQTT with `METER_TOPIC`. This is experimental
++ `READ_ALL_INTERVAL` reads all settings periodically, so your controls always show the current values
++ The `Status` sensor shows readable fault and warning texts for SPH, SPA and SPF devices
++ New values: backup output (EPS) of SPH and SPA, battery alarms, battery faults and smart plug of the NEXA, and the inverter serial of devices behind a datalogger
++ New experimental controls: SPF priorities, charge currents, buzzer and battery SoC limits, and weekday switches for NEXA time slots (#241)
++ Tidier device pages: clear entity names, the precision the device reports (`230.1 V`) and technical values hidden for new installs
++ The add-on installs and updates from a prebuilt image instead of building on your Home Assistant. Container installs can opt in to an update entity with `UPDATE_CHECK`
++ New guide for the Energy dashboard and smart meter readings, and the supported devices list shows what's confirmed and what's experimental
 
 ### Bug Fixes
++ Devices behind a ShineWiFi-X or another generic datalogger are no longer recreated in Home Assistant after a GroBro restart, and `KEEP_LAST_VALUES` no longer restores old power values for them
++ NOAH and NEXA devices are no longer recreated in Home Assistant when a message doesn't report the battery count
++ Quick changes of time slot settings no longer overwrite each other
++ Devices become unavailable when GroBro stops, and instances with `MQTT_CLIENT_SUFFIX` no longer affect each other
++ An invalid command or a time slot with an unknown value no longer stops the connection to Home Assistant
 + Fixed `GROWATT_CLOUD=True` (capitalized) not forwarding anything in the container image
-+ Fixed a crash of the Home Assistant connection when changing a TL-XH or MOD time slot while another setting of the same slot has an unknown value
-+ Fixed wrong and outdated add-on option descriptions, e.g. `DEVICE_TIMEOUT` is the time without data until a device is shown as unavailable, and typos in the German translation
-+ Fixed Home Assistant deleting and recreating devices behind a ShineWiFi-X or another generic datalogger after a GroBro restart, which lost renamed entities and areas. Detected devices are now remembered in the config folder
-+ Fixed `KEEP_LAST_VALUES` restoring old power values after a restart for devices behind a generic datalogger
-+ Fixed quick changes of time slot settings overwriting each other, e.g. changing mode and enable of a slot within a second
-+ Fixed devices staying available with their last values when GroBro is stopped or updated
-+ Fixed one GroBro instance going offline making the devices of another instance unavailable when `MQTT_CLIENT_SUFFIX` is used
-+ Fixed NOAH and NEXA devices being recreated in Home Assistant when a message didn't report the battery count
-+ Fixed GroBro no longer passing anything to Home Assistant after an invalid command
++ Fixed wrong and outdated add-on option descriptions
 
 ## v3.0.0
 
