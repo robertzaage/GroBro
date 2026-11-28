@@ -71,6 +71,7 @@ To satisfy Growatt clients, you must provide a **fullchain.pem** that includes:
 - Don't append a root that doesn't match your chain. If you're unsure, check the [Let’s Encrypt certificate list](https://letsencrypt.org/certificates/).
 - Renewed certificates may come from a different intermediate, so rebuild `chain-full.pem` after every renewal.
 - If the device is using a different root, make sure to follow the corresponding chain.
+- Some dataloggers were reported to reject ECDSA certificates (e.g. the ShineWeLink with a Let's Encrypt `E8` chain) and only connect with an RSA certificate (`R13` chain with `ISRG Root X1`). If the TLS handshake fails although the chain is complete, request an RSA certificate, e.g. with `certbot --key-type rsa`.
 
 ## Supported Root Certificates
 

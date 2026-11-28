@@ -64,7 +64,7 @@ configuration:
     description: "Evita saltos en los sensores total_increasing (contadores de energía, etc.) cuando un dispositivo vuelve a conectarse. Por defecto desactivado."
   TZ:
     name: Zona horaria
-    description: "Zona horaria local, para que los registros y eventos tengan la hora correcta."
+    description: "Zona horaria local, p. ej. Europe/Berlin. Se usa para la hora de los registros y para la hora que Sync Time y la sincronización automática envían a tus dispositivos."
   KEEP_BATTERY_POSITION:
     name: KEEP_BATTERY_POSITION
     description: "GroBro sigue los números de serie de las baterías NOAH y registra un aviso si una batería cambia de posición. Por defecto desactivado."

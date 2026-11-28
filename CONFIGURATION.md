@@ -198,6 +198,8 @@ The username must be the serial number of your inverter. (If you are unsure, ena
 
 The password is **Growatt**.
 
+With more than one device, create one user per device, each named after its serial with the password **Growatt**. GroBro itself only needs one user (`SOURCE_MQTT_USER`), it receives the messages of all devices on the broker. If a device is still missing, check the `Devices` attributes of the GroBro device in Home Assistant: a device that isn't listed there doesn't reach the broker, so check its server settings in the ShinePhone app.
+
 Make sure the certificate names from step 1 are correctly configured:
 ![Step 3](assets/example_setup_2.png)
 

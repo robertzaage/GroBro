@@ -64,7 +64,7 @@ configuration:
     description: When enabled, prevents glitches on total_increasing sensors (energy counters, etc.) after a device reconnects from being offline. Default is false.
   TZ:
     name: Timezone
-    description: Configure your local timezone to ensure all application logs and system events are recorded with accurate localized timestamps.
+    description: "Your local timezone, e.g. Europe/Berlin. Used for log timestamps and for the time that Sync Time and the automatic time sync send to your devices."
   KEEP_BATTERY_POSITION:
     name: KEEP_BATTERY_POSITION
     description: When enabled, GroBro tracks NOAH battery serial numbers across position changes and logs a warning if a battery moves to a different slot. Default is false.

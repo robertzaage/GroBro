@@ -64,7 +64,7 @@ configuration:
     description: "Évite les sauts des capteurs total_increasing (compteurs d'énergie, etc.) lorsqu'un appareil se reconnecte. Désactivé par défaut."
   TZ:
     name: Fuseau horaire
-    description: "Fuseau horaire local, pour que les journaux et événements aient l'heure correcte."
+    description: "Fuseau horaire local, p. ex. Europe/Berlin. Utilisé pour l'heure des journaux et pour l'heure que Sync Time et la synchronisation automatique envoient à vos appareils."
   KEEP_BATTERY_POSITION:
     name: KEEP_BATTERY_POSITION
     description: "GroBro suit les numéros de série des batteries NOAH et journalise un avertissement si une batterie change de position. Désactivé par défaut."
