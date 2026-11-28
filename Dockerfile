@@ -1,7 +1,7 @@
-ARG BUILD_FROM=python:3.11-alpine
-FROM $BUILD_FROM
+# Home Assistant builds the add-on from this Dockerfile, the container image uses it as well
+FROM python:3.13-alpine
 
-RUN apk add --no-cache python3 jq
+RUN apk add --no-cache jq
 
 COPY requirements.txt /tmp
 ENV PATH="/venv/bin:$PATH"
