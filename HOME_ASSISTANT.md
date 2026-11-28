@@ -3,6 +3,7 @@
 GroBro creates its devices in Home Assistant through MQTT discovery, there is nothing to set up in Home Assistant besides the MQTT integration. This guide covers what you can do with them.
 
 - [The GroBro device](#the-grobro-device)
+- [Controls without a value](#controls-without-a-value)
 - [Energy dashboard](#energy-dashboard)
 - [Smart meter readings for NOAH and NEXA](#smart-meter-readings-for-noah-and-nexa)
 - [Support bundle](#support-bundle)
@@ -23,6 +24,10 @@ Besides your Growatt devices GroBro adds a device called **GroBro**. Your Growat
 | Last Support Bundle | File name of the last support bundle |
 
 If a device doesn't show up, check `Device Broker` and the `Devices` attributes first: when the device isn't listed there, it doesn't reach the broker and the problem is on the network or broker side (see [TROUBLESHOOTING.md](TROUBLESHOOTING.md)).
+
+## Controls without a value
+
+Growatt devices don't send their settings by themselves, so controls like `Slot 1 Power` or `Output Power Limit` stay empty until they are read. Press `Read All Values` on the device, or set `READ_ALL_INTERVAL` (e.g. `60`) so GroBro reads them every hour and once shortly after a device sends its first data.
 
 ## Energy dashboard
 

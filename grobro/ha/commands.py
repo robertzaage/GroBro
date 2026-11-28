@@ -128,40 +128,7 @@ class CommandsMixin:
 
     def _handle_button(self, device_id: str, known_registers, cmd_name: str, action: str):
         if cmd_name == "read_all":
-            # Send all modbus reads first, packed registers only once
-            read_registers: set[int] = set()
-            for name, register in known_registers.holding_registers.items():
-                if name.startswith("slot"):
-                    try:
-                        if int(name[4]) > settings.MAX_SLOTS:
-                            continue
-                    except ValueError:
-                        continue
-
-                pos = register.growatt.position
-                if pos.register_no in read_registers:
-                    continue
-                read_registers.add(pos.register_no)
-                self.on_command(
-                    make_modbus_command(
-                        device_id,
-                        GrowattModbusFunction.READ_SINGLE_REGISTER,
-                        pos.register_no,
-                    )
-                )
-
-            # Queue config reads
-            if self.on_config_read:
-                with self._config_read_lock:
-                    q = self._config_read_queues.setdefault(device_id, deque())
-
-                    for cfg in known_registers.config_registers.values():
-                        q.append(cfg.growatt.register_no)
-
-                # give the datalogger time to answer modbus reads
-                kickoff = Timer(3.0, self._kickoff_next_config_read, args=(device_id,))
-                kickoff.daemon = True
-                kickoff.start()
+            self._read_all(device_id, known_registers)
             return
 
         if action == "read":
@@ -176,6 +143,78 @@ class CommandsMixin:
                     reg.growatt.position.register_no,
                 )
             )
+
+    def _read_all(self, device_id: str, known_registers):
+        """Read all holding registers and queue the config reads (Read All Values)."""
+        # Send all modbus reads first, packed registers only once
+        read_registers: set[int] = set()
+        for name, register in known_registers.holding_registers.items():
+            if name.startswith("slot"):
+                try:
+                    if int(name[4]) > settings.MAX_SLOTS:
+                        continue
+                except ValueError:
+                    continue
+
+            pos = register.growatt.position
+            if pos.register_no in read_registers:
+                continue
+            read_registers.add(pos.register_no)
+            self.on_command(
+                make_modbus_command(
+                    device_id,
+                    GrowattModbusFunction.READ_SINGLE_REGISTER,
+                    pos.register_no,
+                )
+            )
+
+        # Queue config reads, unless the reads of an earlier request are still running
+        if self.on_config_read and known_registers.config_registers:
+            with self._config_read_lock:
+                q = self._config_read_queues.setdefault(device_id, deque())
+                if q or device_id in self._config_read_inflight:
+                    LOG.debug("Config reads of %s still running, not queueing them again", device_id)
+                    return
+                for cfg in known_registers.config_registers.values():
+                    q.append(cfg.growatt.register_no)
+
+            # give the datalogger time to answer modbus reads
+            kickoff = Timer(3.0, self._kickoff_next_config_read, args=(device_id,))
+            kickoff.daemon = True
+            kickoff.start()
+
+    def _schedule_read_all(self):
+        """READ_ALL_INTERVAL: read all values of every device periodically."""
+        if settings.READ_ALL_INTERVAL <= 0 or getattr(self, "_stopped", False):
+            return
+        self._read_all_timer = Timer(settings.READ_ALL_INTERVAL * 60, self.read_all_devices, args=(True,))
+        self._read_all_timer.daemon = True
+        self._read_all_timer.start()
+
+    def read_all_devices(self, reschedule: bool = False):
+        try:
+            for device_id in list(self._discovery_cache):
+                known_registers = get_known_registers(device_id)
+                if known_registers and (known_registers.holding_registers or known_registers.config_registers):
+                    LOG.info("Reading all values of %s", device_id)
+                    self._read_all(device_id, known_registers)
+        except Exception:  # never let the timer die
+            LOG.exception("Reading all values failed")
+        finally:
+            if reschedule:
+                self._schedule_read_all()
+
+    def _read_all_once_seen(self, device_id: str):
+        """With READ_ALL_INTERVAL, read the settings of a device soon after it sent its first values."""
+        if settings.READ_ALL_INTERVAL <= 0 or device_id in self._read_all_seen:
+            return
+        self._read_all_seen.add(device_id)
+        known_registers = get_known_registers(device_id)
+        if not known_registers or not (known_registers.holding_registers or known_registers.config_registers):
+            return
+        timer = Timer(settings.READ_ALL_FIRST_DELAY, self._read_all, args=(device_id, known_registers))
+        timer.daemon = True
+        timer.start()
 
     def _handle_set(self, device_id: str, known_registers, cmd_type: str, cmd_name: str, raw_value: str):
         """Number / switch / time / select: write the holding register and read it back."""

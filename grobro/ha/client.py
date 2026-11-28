@@ -44,6 +44,9 @@ class Client(DiscoveryMixin, StateMixin, ValueCacheMixin, CommandsMixin, BridgeM
         self._stats = stats or BridgeStats()
         self._bridge_timer: Optional[Timer] = None
         self._stopped = False
+        self._read_all_timer: Optional[Timer] = None
+        # Devices whose values were read once after they first sent data (READ_ALL_INTERVAL)
+        self._read_all_seen: set[str] = set()
         self._config_cache: dict[str, model.DeviceConfig] = {}
         self._discovery_cache: list[str] = []
         self._device_timers: dict[str, Timer] = {}
@@ -117,10 +120,11 @@ class Client(DiscoveryMixin, StateMixin, ValueCacheMixin, CommandsMixin, BridgeM
     def start(self):
         self._client.loop_start()
         self._schedule_bridge_state()
+        self._schedule_read_all()
 
     def stop(self):
         self._stopped = True
-        for timer in (self._bridge_timer, self._time_sync_timer):
+        for timer in (self._bridge_timer, self._time_sync_timer, self._read_all_timer):
             if timer:
                 timer.cancel()
         for device_id in list(self._value_cache_dirty):

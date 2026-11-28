@@ -1051,6 +1051,7 @@ but not `TARGET_MQTT_HOST`, TARGET inherits from SOURCE.
 | `MAX_BAT` | `"auto"` | Battery pack count in HA. `"auto"` detects from `bat_cnt` / `bat{N}_ser_part_1` and only ever grows; set to a number to override (removes entities of batteries above it). |
 | `KEEP_BATTERY_POSITION` | `False` | Log a warning when a NOAH battery moves to a different stack position |
 | `AUTO_TIME_SYNC` | `False` | Write the current time (config register 31) to all known devices at 00:00 and 12:00 |
+| `READ_ALL_INTERVAL` | `0` | Minutes between two `Read All Values` of every known device (`0` = off, minimum 5). Each device is also read once 30 s after its first input registers. Config reads aren't queued again while the reads of an earlier request are still running |
 | `TZ` | (system) | Time zone used by the `Sync Time` button and `AUTO_TIME_SYNC` |
 | `FILTER_DATA_GLITCHES` | `False` | When `True`, prevents decreases on `total_increasing` sensors (energy counters) after device reconnect |
 | `GROWATT_CLOUD` | `"false"` | Forward messages to Growatt Cloud. `"true"` forwards all; comma-separated serial list forwards only matching devices |

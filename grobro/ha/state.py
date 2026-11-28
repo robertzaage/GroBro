@@ -237,6 +237,7 @@ class StateMixin:
         # discovery + availability
         self._publish_device_discovery(device_id, effective_max_bat)
         self._publish_availability(device_id, True)
+        self._read_all_once_seen(device_id)
         if settings.DEVICE_TIMEOUT > 0:
             self._reset_device_timer(device_id)
 

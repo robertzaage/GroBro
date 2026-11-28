@@ -11,11 +11,19 @@
 + SPH and SPA devices now expose the backup output (EPS) frequency, voltage, current, power and load
 + Sensors are now shown with the precision the device reports, e.g. `230.1 V` instead of `230.10000001 V`
 + Added a guide for the Energy dashboard, the smart meter readings and the support bundle, and the supported devices list now shows which values and controls are confirmed and which are experimental
++ Added the `READ_ALL_INTERVAL` option. It reads all settings of your devices every given number of minutes, like the `Read All Values` button, and once shortly after a device sends its first data, so your controls always show the current values without an automation
 
 ### Bug Fixes
 + Fixed `GROWATT_CLOUD=True` (capitalized) not forwarding anything in the container image
 + Fixed a crash of the Home Assistant connection when changing a TL-XH or MOD time slot while another setting of the same slot has an unknown value
 + Fixed wrong and outdated add-on option descriptions, e.g. `DEVICE_TIMEOUT` is the time without data until a device is shown as unavailable, and typos in the German translation
++ Fixed Home Assistant deleting and recreating devices behind a ShineWiFi-X or another generic datalogger after a GroBro restart, which lost renamed entities and areas. Detected devices are now remembered in the config folder
++ Fixed `KEEP_LAST_VALUES` restoring old power values after a restart for devices behind a generic datalogger
++ Fixed quick changes of time slot settings overwriting each other, e.g. changing mode and enable of a slot within a second
++ Fixed devices staying available with their last values when GroBro is stopped or updated
++ Fixed one GroBro instance going offline making the devices of another instance unavailable when `MQTT_CLIENT_SUFFIX` is used
++ Fixed NOAH and NEXA devices being recreated in Home Assistant when a message didn't report the battery count
++ Fixed GroBro no longer passing anything to Home Assistant after an invalid command
 
 ## v3.0.0
 

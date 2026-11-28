@@ -74,6 +74,9 @@ configuration:
   AUTO_TIME_SYNC:
     name: AUTO_TIME_SYNC
     description: Wenn aktiviert, synchronisiert GroBro die Uhrzeit deiner Geräte um 00:00 und 12:00 Uhr. Standard ist deaktiviert.
+  READ_ALL_INTERVAL:
+    name: READ_ALL_INTERVAL
+    description: "Liest alle Einstellungen deiner Geräte im angegebenen Abstand in Minuten, wie der Button Read All Values, damit deine Steuerelemente immer die aktuellen Werte zeigen. Jedes Gerät wird außerdem einmal kurz nach seinen ersten Daten gelesen. 0 schaltet es aus, das Minimum ist 5. Standard ist 0."
   KEEP_LAST_VALUES:
     name: KEEP_LAST_VALUES
     description: Wenn aktiviert, behalten Werte, die in den Gerätedaten fehlen (z. B. bei abgeklemmter Batterie), ihren letzten bekannten Wert, statt "unbekannt" anzuzeigen. Werte wie SoC und Status werden nach einem Neustart wiederhergestellt. Live-Werte wie die Leistung fallen auf 0, wenn das Gerät keine Daten mehr sendet, und werden nach einem Neustart nicht wiederhergestellt. Nicht vorhandene Temperatursensoren zeigen "unbekannt". Standard ist deaktiviert.
