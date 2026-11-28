@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 200" width="500" height="200">
+<rect width="500" height="200" fill="#F4EBDD"/>
+<g transform="translate(20 28) scale(0.5625)"><rect width="256" height="256" rx="60" fill="#F4EBDD"/>
+<circle cx="161" cy="114" r="64" fill="#F0A35E"/>
+<rect x="95" y="128" width="132" height="4" fill="#F4EBDD"/>
+<rect x="95" y="144" width="132" height="6" fill="#F4EBDD"/>
+<rect x="95" y="160" width="132" height="8" fill="#F4EBDD"/>
+<rect x="95" y="176" width="132" height="20" fill="#F4EBDD"/>
+<g fill="none" stroke-width="20" stroke-linecap="round" stroke-linejoin="round">
+<path d="M41 126 L101 186" stroke="#8E6C8A"/>
+<path d="M41 186 H101" stroke="#3E7C7B"/>
+<path d="M101 186 H215" stroke="#1F2A36"/>
+</g>
+<circle cx="41" cy="126" r="5" fill="#FFFFFF"/>
+<circle cx="41" cy="186" r="5" fill="#FFFFFF"/>
+<circle cx="215" cy="186" r="5" fill="#FFFFFF"/>
+<circle cx="101" cy="186" r="17" fill="#FFFFFF" stroke="#1F2A36" stroke-width="7"/></g>
+<text x="186" y="133" font-family="Jost" font-weight="500" font-size="92" letter-spacing="-2" fill="#1F2A36">GroBro</text>
+</svg>

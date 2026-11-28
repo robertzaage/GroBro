@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="GroBro">
+<title>GroBro</title>
+<rect width="256" height="256" rx="60" fill="#1F2A36"/>
+<circle cx="161" cy="114" r="64" fill="#E8935A"/>
+<rect x="95" y="128" width="132" height="4" fill="#1F2A36"/>
+<rect x="95" y="144" width="132" height="6" fill="#1F2A36"/>
+<rect x="95" y="160" width="132" height="8" fill="#1F2A36"/>
+<rect x="95" y="176" width="132" height="20" fill="#1F2A36"/>
+<g fill="none" stroke-width="20" stroke-linecap="round" stroke-linejoin="round">
+<path d="M41 126 L101 186" stroke="#B08BB0"/>
+<path d="M41 186 H101" stroke="#5FA8A3"/>
+<path d="M101 186 H215" stroke="#F4EBDD"/>
+</g>
+<circle cx="41" cy="126" r="5" fill="#1F2A36"/>
+<circle cx="41" cy="186" r="5" fill="#1F2A36"/>
+<circle cx="215" cy="186" r="5" fill="#1F2A36"/>
+<circle cx="101" cy="186" r="17" fill="#1F2A36" stroke="#F4EBDD" stroke-width="7"/>
+</svg>
