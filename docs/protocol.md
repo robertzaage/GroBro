@@ -263,6 +263,11 @@ register maps are maintained in their own JSON files. The only known difference 
 - NEXA battery naming conventions use `bat_` and `battery` prefixes, parsed by
   `_get_bat_number()` which checks `battery` before `bat_` to avoid false matches on
   `batteryCycles` and `batteryPackageQuantity` (common NEXA registers).
+- The NEXA pushes input registers 0-124 and 250-499 on its own and answers holding register
+  reads (function 5) up to 374. It doesn't answer input register reads (function 4) at all,
+  not even for known ranges, and nothing above holding 374 (#243).
+- NOAHs stacked under a NEXA don't report their own values. The NEXA's `ppv` (register 7)
+  includes their PV, GroBro derives their share as `Stacked_PV_Power` (`ppv` minus PV1-PV4).
 - SPF register maps are relatively small and focus on AC-side metering (grid power, load
   power, battery charge/discharge).
 - SPF holding registers include configurable output power limits and grid-tie settings.
