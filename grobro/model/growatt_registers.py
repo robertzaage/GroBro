@@ -27,6 +27,8 @@ class GrowattRegisterEnumTypes(str, Enum):
 class GrowattRegisterFloatOptions(BaseModel):
     delta: float = 0
     multiplier: float = 1
+    # Raw value that means "no value", e.g. 0 for the meter power of a NOAH or NEXA without meter
+    unavailable: int | None = None
 
 
 class GrowattRegisterEnumOptions(BaseModel):
@@ -59,6 +61,8 @@ class GrowattRegisterDataType(BaseModel):
             unpack_type = unpack_type.lower()
         if self.data_type in [GrowattRegisterDataTypes.FLOAT, GrowattRegisterDataTypes.SIGNED_FLOAT]:
             value = struct.unpack(unpack_type, data_raw)[0]
+            if self.float_options and value == self.float_options.unavailable:
+                return None
             if self.mult is not None:
                 value *= self.mult
             elif self.float_options:
@@ -149,7 +153,7 @@ class HomeAssistantHoldingRegisterInput(BaseModel):
 
 class HomeAssistantInputRegister(BaseModel):
     device_id: str
-    payload: dict[str, str | float | int] = {}
+    payload: dict[str, str | float | int | None] = {}
 
 
 class RegisterDocs(BaseModel):

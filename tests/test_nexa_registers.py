@@ -209,3 +209,9 @@ def test_nexa_weekday_write_keeps_other_days():
     assert write.value == 0b0111111
     # read back once
     assert client.on_command.call_args_list[1].args[0].register_no == 342
+
+
+@pytest.mark.parametrize("registers, key", [(KNOWN_NOAH_REGISTERS, "meter_power"), (KNOWN_NEXA_REGISTERS, "meterPower")])
+def test_meter_power_without_meter_is_unknown(registers, key):
+    # Without a smart meter the register is 0, which would be -30000 W
+    assert registers.input_registers[key].growatt.data.parse(struct.pack("!H", 0)) is None

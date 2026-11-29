@@ -2975,7 +2975,8 @@
           "data_type": "FLOAT",
           "float_options": {
             "delta": -30000.0,
-            "multiplier": 1.0
+            "multiplier": 1.0,
+            "unavailable": 0
           }
         }
       },

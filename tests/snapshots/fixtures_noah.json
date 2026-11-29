@@ -1518,7 +1518,7 @@ true
 ],
 [
 "homeassistant/grobro/0PVP0000TEST0001/state",
-"@15f8998130a8",
+"@9eebccf12c71",
 false
 ],
 [
@@ -1763,41 +1763,6 @@ true
 ]
 ],
 "payloads": {
-"@15f8998130a8": {
-"Ipv1": 7.03,
-"Ipv2": 4.73,
-"Vpv1": 30.05,
-"Vpv2": 32.35,
-"bat1_temp": 24.0,
-"bat_1_soc_pct": 100,
-"bat_cnt": 1,
-"bat_cyclecnt": 14,
-"bat_soh": 100,
-"bat_sysstate": "Idle",
-"charge_limit": 100,
-"charging_discharging": -27.0,
-"discharge_limit": 20,
-"eng_out_device": 66.6,
-"fw_version": "0.0.0",
-"fw_version_part_1": 0,
-"fw_version_part_2": 0,
-"fw_version_part_3": 0,
-"heater": "Off",
-"maxcvbat1": 3.328,
-"meter_power": -30000.0,
-"mincvbat1": 3.327,
-"out_power": 356.0,
-"out_voltage": 27.97,
-"priority_mode": "Load First",
-"pv1_temp": 32.0,
-"pv2_temp": 32.2,
-"pv_eng_month": 48.3,
-"pv_eng_today": 3.7,
-"pv_eng_year": 66.6,
-"pv_tot_power": 365.0,
-"system_temp": 32.7,
-"tot_bat_soc_pct": 100
-},
 "@8f4875d96c0b": {
 "avty": [
 {
@@ -2425,6 +2390,41 @@ true
 "sw": "0.0.0-test",
 "url": "https://github.com/robertzaage/GroBro"
 }
+},
+"@9eebccf12c71": {
+"Ipv1": 7.03,
+"Ipv2": 4.73,
+"Vpv1": 30.05,
+"Vpv2": 32.35,
+"bat1_temp": 24.0,
+"bat_1_soc_pct": 100,
+"bat_cnt": 1,
+"bat_cyclecnt": 14,
+"bat_soh": 100,
+"bat_sysstate": "Idle",
+"charge_limit": 100,
+"charging_discharging": -27.0,
+"discharge_limit": 20,
+"eng_out_device": 66.6,
+"fw_version": "0.0.0",
+"fw_version_part_1": 0,
+"fw_version_part_2": 0,
+"fw_version_part_3": 0,
+"heater": "Off",
+"maxcvbat1": 3.328,
+"meter_power": null,
+"mincvbat1": 3.327,
+"out_power": 356.0,
+"out_voltage": 27.97,
+"priority_mode": "Load First",
+"pv1_temp": 32.0,
+"pv2_temp": 32.2,
+"pv_eng_month": 48.3,
+"pv_eng_today": 3.7,
+"pv_eng_year": 66.6,
+"pv_tot_power": 365.0,
+"system_temp": 32.7,
+"tot_bat_soc_pct": 100
 },
 "@f3a6306c4c3e": {
 "avty": [
