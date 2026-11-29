@@ -1,0 +1,69 @@
+site_name: GroBro
+site_description: Every value and control GroBro knows, per Growatt device family
+site_url: https://robertzaage.github.io/GroBro/
+repo_url: https://github.com/robertzaage/GroBro
+repo_name: robertzaage/GroBro
+edit_uri: ""
+docs_dir: website
+exclude_docs: |
+  hooks/
+hooks:
+  - website/hooks/registers.py
+
+theme:
+  name: material
+  logo: assets/icon.svg
+  favicon: assets/icon.svg
+  font:
+    text: Jost
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-7
+        name: Dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-4
+        name: Light mode
+  features:
+    - navigation.instant
+    - navigation.sections
+    - search.highlight
+    - content.code.copy
+
+nav:
+  - Home: index.md
+  - Register maps:
+      - Overview: registers/index.md
+      - NOAH: registers/noah.md
+      - NEXA: registers/nexa.md
+      - NEO: registers/neo.md
+      - SPF: registers/spf.md
+      - MIN TL-X / TL-XH: registers/xh2.md
+      - MOD / MID / MAX / WIT: registers/mod.md
+      - SPH / SPA: registers/sph.md
+
+extra_css:
+  - assets/extra.css
+
+plugins:
+  - search
+  # Serves the fonts from the site instead of Google
+  - privacy
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+
+validation:
+  links:
+    absolute_links: warn
+    unrecognized_links: warn

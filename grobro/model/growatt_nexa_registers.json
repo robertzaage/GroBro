@@ -367,7 +367,8 @@
         "name": "Slot 1 Monday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot1_tuesday": {
       "growatt": {
@@ -387,7 +388,8 @@
         "name": "Slot 1 Tuesday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot1_wednesday": {
       "growatt": {
@@ -407,7 +409,8 @@
         "name": "Slot 1 Wednesday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot1_thursday": {
       "growatt": {
@@ -427,7 +430,8 @@
         "name": "Slot 1 Thursday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot1_friday": {
       "growatt": {
@@ -447,7 +451,8 @@
         "name": "Slot 1 Friday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot1_saturday": {
       "growatt": {
@@ -467,7 +472,8 @@
         "name": "Slot 1 Saturday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot1_sunday": {
       "growatt": {
@@ -487,7 +493,8 @@
         "name": "Slot 1 Sunday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot2_start_time": {
       "growatt": {
@@ -611,7 +618,8 @@
         "name": "Slot 2 Monday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot2_tuesday": {
       "growatt": {
@@ -631,7 +639,8 @@
         "name": "Slot 2 Tuesday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot2_wednesday": {
       "growatt": {
@@ -651,7 +660,8 @@
         "name": "Slot 2 Wednesday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot2_thursday": {
       "growatt": {
@@ -671,7 +681,8 @@
         "name": "Slot 2 Thursday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot2_friday": {
       "growatt": {
@@ -691,7 +702,8 @@
         "name": "Slot 2 Friday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot2_saturday": {
       "growatt": {
@@ -711,7 +723,8 @@
         "name": "Slot 2 Saturday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot2_sunday": {
       "growatt": {
@@ -731,7 +744,8 @@
         "name": "Slot 2 Sunday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot3_start_time": {
       "growatt": {
@@ -855,7 +869,8 @@
         "name": "Slot 3 Monday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot3_tuesday": {
       "growatt": {
@@ -875,7 +890,8 @@
         "name": "Slot 3 Tuesday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot3_wednesday": {
       "growatt": {
@@ -895,7 +911,8 @@
         "name": "Slot 3 Wednesday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot3_thursday": {
       "growatt": {
@@ -915,7 +932,8 @@
         "name": "Slot 3 Thursday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot3_friday": {
       "growatt": {
@@ -935,7 +953,8 @@
         "name": "Slot 3 Friday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot3_saturday": {
       "growatt": {
@@ -955,7 +974,8 @@
         "name": "Slot 3 Saturday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot3_sunday": {
       "growatt": {
@@ -975,7 +995,8 @@
         "name": "Slot 3 Sunday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot4_start_time": {
       "growatt": {
@@ -1099,7 +1120,8 @@
         "name": "Slot 4 Monday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot4_tuesday": {
       "growatt": {
@@ -1119,7 +1141,8 @@
         "name": "Slot 4 Tuesday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot4_wednesday": {
       "growatt": {
@@ -1139,7 +1162,8 @@
         "name": "Slot 4 Wednesday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot4_thursday": {
       "growatt": {
@@ -1159,7 +1183,8 @@
         "name": "Slot 4 Thursday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot4_friday": {
       "growatt": {
@@ -1179,7 +1204,8 @@
         "name": "Slot 4 Friday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot4_saturday": {
       "growatt": {
@@ -1199,7 +1225,8 @@
         "name": "Slot 4 Saturday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot4_sunday": {
       "growatt": {
@@ -1219,7 +1246,8 @@
         "name": "Slot 4 Sunday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot5_start_time": {
       "growatt": {
@@ -1343,7 +1371,8 @@
         "name": "Slot 5 Monday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot5_tuesday": {
       "growatt": {
@@ -1363,7 +1392,8 @@
         "name": "Slot 5 Tuesday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot5_wednesday": {
       "growatt": {
@@ -1383,7 +1413,8 @@
         "name": "Slot 5 Wednesday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot5_thursday": {
       "growatt": {
@@ -1403,7 +1434,8 @@
         "name": "Slot 5 Thursday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot5_friday": {
       "growatt": {
@@ -1423,7 +1455,8 @@
         "name": "Slot 5 Friday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot5_saturday": {
       "growatt": {
@@ -1443,7 +1476,8 @@
         "name": "Slot 5 Saturday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot5_sunday": {
       "growatt": {
@@ -1463,7 +1497,8 @@
         "name": "Slot 5 Sunday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot6_start_time": {
       "growatt": {
@@ -1587,7 +1622,8 @@
         "name": "Slot 6 Monday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot6_tuesday": {
       "growatt": {
@@ -1607,7 +1643,8 @@
         "name": "Slot 6 Tuesday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot6_wednesday": {
       "growatt": {
@@ -1627,7 +1664,8 @@
         "name": "Slot 6 Wednesday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot6_thursday": {
       "growatt": {
@@ -1647,7 +1685,8 @@
         "name": "Slot 6 Thursday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot6_friday": {
       "growatt": {
@@ -1667,7 +1706,8 @@
         "name": "Slot 6 Friday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot6_saturday": {
       "growatt": {
@@ -1687,7 +1727,8 @@
         "name": "Slot 6 Saturday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot6_sunday": {
       "growatt": {
@@ -1707,7 +1748,8 @@
         "name": "Slot 6 Sunday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot7_start_time": {
       "growatt": {
@@ -1831,7 +1873,8 @@
         "name": "Slot 7 Monday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot7_tuesday": {
       "growatt": {
@@ -1851,7 +1894,8 @@
         "name": "Slot 7 Tuesday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot7_wednesday": {
       "growatt": {
@@ -1871,7 +1915,8 @@
         "name": "Slot 7 Wednesday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot7_thursday": {
       "growatt": {
@@ -1891,7 +1936,8 @@
         "name": "Slot 7 Thursday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot7_friday": {
       "growatt": {
@@ -1911,7 +1957,8 @@
         "name": "Slot 7 Friday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot7_saturday": {
       "growatt": {
@@ -1931,7 +1978,8 @@
         "name": "Slot 7 Saturday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot7_sunday": {
       "growatt": {
@@ -1951,7 +1999,8 @@
         "name": "Slot 7 Sunday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot8_start_time": {
       "growatt": {
@@ -2075,7 +2124,8 @@
         "name": "Slot 8 Monday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot8_tuesday": {
       "growatt": {
@@ -2095,7 +2145,8 @@
         "name": "Slot 8 Tuesday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot8_wednesday": {
       "growatt": {
@@ -2115,7 +2166,8 @@
         "name": "Slot 8 Wednesday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot8_thursday": {
       "growatt": {
@@ -2135,7 +2187,8 @@
         "name": "Slot 8 Thursday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot8_friday": {
       "growatt": {
@@ -2155,7 +2208,8 @@
         "name": "Slot 8 Friday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot8_saturday": {
       "growatt": {
@@ -2175,7 +2229,8 @@
         "name": "Slot 8 Saturday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot8_sunday": {
       "growatt": {
@@ -2195,7 +2250,8 @@
         "name": "Slot 8 Sunday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot9_start_time": {
       "growatt": {
@@ -2319,7 +2375,8 @@
         "name": "Slot 9 Monday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot9_tuesday": {
       "growatt": {
@@ -2339,7 +2396,8 @@
         "name": "Slot 9 Tuesday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot9_wednesday": {
       "growatt": {
@@ -2359,7 +2417,8 @@
         "name": "Slot 9 Wednesday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot9_thursday": {
       "growatt": {
@@ -2379,7 +2438,8 @@
         "name": "Slot 9 Thursday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot9_friday": {
       "growatt": {
@@ -2399,7 +2459,8 @@
         "name": "Slot 9 Friday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot9_saturday": {
       "growatt": {
@@ -2419,7 +2480,8 @@
         "name": "Slot 9 Saturday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "slot9_sunday": {
       "growatt": {
@@ -2439,7 +2501,8 @@
         "name": "Slot 9 Sunday",
         "type": "switch",
         "icon": "mdi:calendar-week"
-      }
+      },
+      "experimental": true
     },
     "ac_couple": {
       "growatt": {

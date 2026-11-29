@@ -32,6 +32,8 @@ Join us at [#grobro:matrix.org](https://matrix.to/#/#grobro:matrix.org)
 
 Devices behind other dataloggers are identified by the serial of their inverter. This experimental support covers MIN/MIC TL-X, MIN TL-XH, MOD/MID TL3-XH, MOD TL3-HU, MAX TL3, WIT and the SPH/SPA storage inverters. If your device shows wrong values, please open an issue with a [support bundle](https://github.com/robertzaage/GroBro/blob/main/HOME_ASSISTANT.md#support-bundle).
 
+All values and controls per device are listed in the [register maps](https://robertzaage.github.io/GroBro/registers/).
+
 ## Features
 
 **Local first**

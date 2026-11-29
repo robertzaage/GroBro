@@ -145,14 +145,24 @@ class HomeAssistantInputRegister(BaseModel):
     payload: dict[str, str | float | int] = {}
 
 
-class GroBroInputRegister(BaseModel):
+class RegisterDocs(BaseModel):
+    """Only for the generated register docs, GroBro itself ignores these."""
+
+    # Not confirmed on a real device yet, while the rest of the family is
+    experimental: bool = False
+    # Shown next to the register, e.g. a firmware requirement or the source of the mapping
+    note: str | None = None
+
+
+class GroBroInputRegister(RegisterDocs):
     growatt: GrowattInputRegister
     homeassistant: HomeassistantInputRegister
 
 
-class GroBroHoldingRegister(BaseModel):
+class GroBroHoldingRegister(RegisterDocs):
     growatt: GrowattInputRegister
     homeassistant: HomeAssistantHoldingRegister
+
 
 class GroBroConfigRegister(BaseModel):
     register_no: int
@@ -171,7 +181,7 @@ class HomeAssistantConfigRegister(BaseModel):
     icon: str | None = None
     entity_category: str | None = None
 
-class GroBroConfigRegisterDef(BaseModel):
+class GroBroConfigRegisterDef(RegisterDocs):
     growatt: GroBroConfigRegister
     homeassistant: HomeAssistantConfigRegister
 

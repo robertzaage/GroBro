@@ -316,6 +316,10 @@ The value is calculated as `raw × multiplier + delta`. `size` is in bytes, so a
 `offline` is optional (`"zero"` or `"hold"`) and controls the value published while the
 register is missing from a payload; see [Config persistence](../DEVELOPMENT.md#config-persistence).
 
+`experimental` and `note` are optional and only used by the [register docs](https://robertzaage.github.io/GroBro/registers/).
+Set `"experimental": true` on a register that isn't confirmed on a real device while the rest of its family is,
+and `"note"` for a short hint like a firmware requirement.
+
 Three sections mirror the three modbus register spaces:
 
 | Section | Modbus function | Purpose |

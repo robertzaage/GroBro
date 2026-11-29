@@ -9,6 +9,7 @@
 
 Reference:
 - [Message protocol and register system](docs/protocol.md): message framing, message types, config TLVs, Modbus blocks, register JSON schema and data types
+- [Register maps](https://robertzaage.github.io/GroBro/registers/): every value and control per device family, generated from the JSON maps. Preview with `pip install -r requirements-docs.txt && PYTHONPATH=. mkdocs serve`
 - [Home Assistant integration](docs/home-assistant-integration.md): discovery payloads, built-in controls, availability, status sensor, meter readings, the GroBro device and the support bundle
 
 ## Getting started
@@ -237,6 +238,7 @@ are published as received:
    `input_registers`, `holding_registers`, or `config_registers`.
 3. **Decide the data type**: `FLOAT` with `mult` for scaled values, `ENUM` with `INT_MAP`
    for discrete states, etc. When in doubt, use `INT` and let users report the real meaning.
+   Mark a register that nobody confirmed yet with `"experimental": true`, it shows in the register docs.
 4. **Run tests**: `pytest` — no test changes needed if the new register is not tested
    directly. For coverage, add a fixture with the new register and a parsing assertion.
 5. **Commit**.

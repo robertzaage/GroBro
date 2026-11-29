@@ -6,3 +6,7 @@ grobro.egg-info
 coverage.xml
 htmlcov/
 .venv/
+
+# Docs site build output and font cache
+site/
+.cache/

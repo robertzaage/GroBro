@@ -3099,7 +3099,8 @@
         "publish": true,
         "state_class": "measurement",
         "icon": "mdi:information-outline"
-      }
+      },
+      "experimental": true
     },
     "DryContactState": {
       "growatt": {
@@ -3148,7 +3149,8 @@
         "device_class": "energy",
         "unit_of_measurement": "kWh",
         "icon": "mdi:solar-power"
-      }
+      },
+      "experimental": true
     },
     "Edischr_total": {
       "growatt": {
@@ -3172,7 +3174,8 @@
         "device_class": "energy",
         "unit_of_measurement": "kWh",
         "icon": "mdi:solar-power"
-      }
+      },
+      "experimental": true
     },
     "Echr_today": {
       "growatt": {
@@ -3196,7 +3199,8 @@
         "device_class": "energy",
         "unit_of_measurement": "kWh",
         "icon": "mdi:solar-power"
-      }
+      },
+      "experimental": true
     },
     "Echr_total": {
       "growatt": {
@@ -3220,7 +3224,8 @@
         "device_class": "energy",
         "unit_of_measurement": "kWh",
         "icon": "mdi:solar-power"
-      }
+      },
+      "experimental": true
     },
     "Eacchr_today": {
       "growatt": {
@@ -3317,7 +3322,8 @@
         "device_class": "frequency",
         "unit_of_measurement": "Hz",
         "icon": "mdi:sine-wave"
-      }
+      },
+      "experimental": true
     },
     "EPS_Vac1": {
       "growatt": {
@@ -3341,7 +3347,8 @@
         "device_class": "voltage",
         "unit_of_measurement": "V",
         "icon": "mdi:flash"
-      }
+      },
+      "experimental": true
     },
     "EPS_Iac1": {
       "growatt": {
@@ -3365,7 +3372,8 @@
         "device_class": "current",
         "unit_of_measurement": "A",
         "icon": "mdi:current-ac"
-      }
+      },
+      "experimental": true
     },
     "EPS_Pac1": {
       "growatt": {
@@ -3389,7 +3397,8 @@
         "device_class": "power",
         "unit_of_measurement": "W",
         "icon": "mdi:flash"
-      }
+      },
+      "experimental": true
     },
     "EPS_Vac2": {
       "growatt": {
@@ -3413,7 +3422,8 @@
         "device_class": "voltage",
         "unit_of_measurement": "V",
         "icon": "mdi:flash"
-      }
+      },
+      "experimental": true
     },
     "EPS_Iac2": {
       "growatt": {
@@ -3437,7 +3447,8 @@
         "device_class": "current",
         "unit_of_measurement": "A",
         "icon": "mdi:current-ac"
-      }
+      },
+      "experimental": true
     },
     "EPS_Pac2": {
       "growatt": {
@@ -3461,7 +3472,8 @@
         "device_class": "power",
         "unit_of_measurement": "W",
         "icon": "mdi:flash"
-      }
+      },
+      "experimental": true
     },
     "EPS_Vac3": {
       "growatt": {
@@ -3485,7 +3497,8 @@
         "device_class": "voltage",
         "unit_of_measurement": "V",
         "icon": "mdi:flash"
-      }
+      },
+      "experimental": true
     },
     "EPS_Iac3": {
       "growatt": {
@@ -3509,7 +3522,8 @@
         "device_class": "current",
         "unit_of_measurement": "A",
         "icon": "mdi:current-ac"
-      }
+      },
+      "experimental": true
     },
     "EPS_Pac3": {
       "growatt": {
@@ -3533,7 +3547,8 @@
         "device_class": "power",
         "unit_of_measurement": "W",
         "icon": "mdi:flash"
-      }
+      },
+      "experimental": true
     },
     "EPS_Pac": {
       "growatt": {
@@ -3557,7 +3572,8 @@
         "device_class": "power",
         "unit_of_measurement": "W",
         "icon": "mdi:flash"
-      }
+      },
+      "experimental": true
     },
     "Load_Percent": {
       "growatt": {
@@ -3747,7 +3763,8 @@
         "unit_of_measurement": "V",
         "icon": "mdi:flash",
         "offline": "hold"
-      }
+      },
+      "experimental": true
     },
     "Ibat": {
       "growatt": {
@@ -3771,7 +3788,8 @@
         "device_class": "current",
         "unit_of_measurement": "A",
         "icon": "mdi:current-ac"
-      }
+      },
+      "experimental": true
     },
     "SOC": {
       "growatt": {
@@ -3795,7 +3813,8 @@
         "device_class": "battery",
         "unit_of_measurement": "%",
         "icon": "mdi:battery"
-      }
+      },
+      "experimental": true
     },
     "Vbus1": {
       "growatt": {
@@ -3963,7 +3982,8 @@
         "device_class": "power",
         "unit_of_measurement": "W",
         "icon": "mdi:flash"
-      }
+      },
+      "experimental": true
     },
     "Pchr": {
       "growatt": {
@@ -3987,7 +4007,8 @@
         "device_class": "power",
         "unit_of_measurement": "W",
         "icon": "mdi:flash"
-      }
+      },
+      "experimental": true
     },
     "BDC1_Flag": {
       "growatt": {
@@ -4026,7 +4047,8 @@
         "publish": false,
         "state_class": "measurement",
         "icon": "mdi:information-outline"
-      }
+      },
+      "experimental": true
     },
     "BDC2_Flag": {
       "growatt": {
@@ -4065,7 +4087,8 @@
         "publish": false,
         "state_class": "measurement",
         "icon": "mdi:information-outline"
-      }
+      },
+      "experimental": true
     },
     "BMS_Status": {
       "growatt": {
@@ -4095,7 +4118,8 @@
         "name": "BMS status",
         "publish": true,
         "icon": "mdi:alert-circle"
-      }
+      },
+      "experimental": true
     },
     "BMS_Error": {
       "growatt": {
@@ -4117,7 +4141,8 @@
         "publish": false,
         "state_class": "measurement",
         "icon": "mdi:information-outline"
-      }
+      },
+      "experimental": true
     },
     "BMS_WarnInfo": {
       "growatt": {
@@ -4139,7 +4164,8 @@
         "publish": false,
         "state_class": "measurement",
         "icon": "mdi:information-outline"
-      }
+      },
+      "experimental": true
     },
     "BMS_SOC": {
       "growatt": {
@@ -4163,7 +4189,8 @@
         "device_class": "battery",
         "unit_of_measurement": "%",
         "icon": "mdi:battery"
-      }
+      },
+      "experimental": true
     },
     "BMS_BatteryVolt": {
       "growatt": {
@@ -4188,7 +4215,8 @@
         "unit_of_measurement": "V",
         "icon": "mdi:flash",
         "offline": "hold"
-      }
+      },
+      "experimental": true
     },
     "BMS_BatteryCurr": {
       "growatt": {
@@ -4212,7 +4240,8 @@
         "device_class": "current",
         "unit_of_measurement": "A",
         "icon": "mdi:current-ac"
-      }
+      },
+      "experimental": true
     },
     "BMS_BatteryTemp": {
       "growatt": {
@@ -4236,7 +4265,8 @@
         "device_class": "temperature",
         "unit_of_measurement": "°C",
         "icon": "mdi:thermometer"
-      }
+      },
+      "experimental": true
     },
     "BMS_MaxCurr": {
       "growatt": {
@@ -4260,7 +4290,8 @@
         "device_class": "current",
         "unit_of_measurement": "A",
         "icon": "mdi:current-ac"
-      }
+      },
+      "experimental": true
     },
     "BMS_DeltaVolt": {
       "growatt": {
@@ -4284,7 +4315,8 @@
         "device_class": "current",
         "unit_of_measurement": "A",
         "icon": "mdi:current-ac"
-      }
+      },
+      "experimental": true
     },
     "BMS_CycleCnt": {
       "growatt": {
@@ -4306,7 +4338,8 @@
         "publish": true,
         "state_class": "measurement",
         "icon": "mdi:information-outline"
-      }
+      },
+      "experimental": true
     },
     "BMS_SOH": {
       "growatt": {
@@ -4328,7 +4361,8 @@
         "publish": true,
         "state_class": "measurement",
         "icon": "mdi:information-outline"
-      }
+      },
+      "experimental": true
     },
     "BMS_ConstantVolt": {
       "growatt": {
@@ -4353,7 +4387,8 @@
         "unit_of_measurement": "V",
         "icon": "mdi:flash",
         "offline": "hold"
-      }
+      },
+      "experimental": true
     },
     "BMS_BMSInfo": {
       "growatt": {
@@ -4375,7 +4410,8 @@
         "publish": false,
         "state_class": "measurement",
         "icon": "mdi:information-outline"
-      }
+      },
+      "experimental": true
     },
     "BMS_PackInfo": {
       "growatt": {
@@ -4397,7 +4433,8 @@
         "publish": false,
         "state_class": "measurement",
         "icon": "mdi:information-outline"
-      }
+      },
+      "experimental": true
     },
     "BMS_UsingCap": {
       "growatt": {
@@ -4419,7 +4456,8 @@
         "publish": false,
         "state_class": "measurement",
         "icon": "mdi:information-outline"
-      }
+      },
+      "experimental": true
     },
     "BMS_FW": {
       "growatt": {
@@ -4441,7 +4479,8 @@
         "publish": false,
         "state_class": "measurement",
         "icon": "mdi:information-outline"
-      }
+      },
+      "experimental": true
     },
     "BMS_MCUVersio": {
       "growatt": {
@@ -4463,7 +4502,8 @@
         "publish": false,
         "state_class": "measurement",
         "icon": "mdi:information-outline"
-      }
+      },
+      "experimental": true
     },
     "BMSCommType": {
       "growatt": {
@@ -4488,7 +4528,8 @@
         "publish": false,
         "state_class": "measurement",
         "icon": "mdi:information-outline"
-      }
+      },
+      "experimental": true
     },
     "AFCI_Status": {
       "growatt": {

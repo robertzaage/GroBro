@@ -1,0 +1,29 @@
+/* GroBro brand: Dusk palette */
+:root,
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #1f2a36;
+  --md-primary-fg-color--light: #3e7c7b;
+  --md-primary-fg-color--dark: #141c25;
+  --md-accent-fg-color: #f0a35e;
+  --md-typeset-a-color: #3e7c7b;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #141c25;
+  --md-default-bg-color: #1a232d;
+  --md-accent-fg-color: #f0a35e;
+  --md-typeset-a-color: #7fbcb9;
+}
+
+/* Wide register tables: use the full width, keep keys and registers on one line */
+.md-grid {
+  max-width: 1440px;
+}
+
+.md-typeset table:not([class]) td:first-child code {
+  white-space: nowrap;
+}
+
+.md-typeset table:not([class]) td:nth-child(3) {
+  white-space: nowrap;
+}

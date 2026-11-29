@@ -32,6 +32,8 @@ MQTT output (discovery, states, commands), so an unexpected diff is a regression
 - `grobro/settings.py`: every option, read once from the environment.
 - `tests/model/data/*.bin`: real captured messages. Every fixture needs a test.
 - `docs/`: protocol, register system and Home Assistant internals.
+- `website/` + `mkdocs.yml`: the docs site. Its register pages are generated from the maps by
+  `grobro/tools/register_docs.py` at build time, never edit or commit them.
 
 ## Rules
 
@@ -40,8 +42,9 @@ MQTT output (discovery, states, commands), so an unexpected diff is a regression
   the translations.
 - **Writing to devices**: controls that write registers can damage hardware or batteries. Only
   map writable registers from a protocol document or a real capture, set `min`/`max` to the
-  documented range, and mark new controls as experimental in `CHANGELOG.md` and the README
-  device list until someone confirmed them on a real device.
+  documented range, and mark new controls as experimental in `CHANGELOG.md`, the README
+  device list and with `"experimental": true` in the map until someone confirmed them on a real
+  device.
 - **Discovery stability**: Home Assistant deletes and recreates a device when its discovery is
   cleared. Don't change unique IDs or entity keys without a migration (see
   `_migrate_entity_discovery`), and avoid discovery payloads that differ between restarts.
