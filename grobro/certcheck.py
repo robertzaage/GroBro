@@ -11,9 +11,11 @@ versions only see the server certificate.
 
 from __future__ import annotations
 
+import ipaddress
 import logging
 import socket
 import ssl
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from threading import Timer
@@ -138,14 +140,43 @@ def evaluate(chain: list[CertificateInfo], complete: bool, now: datetime | None 
     }
 
 
-def check(host: str, port: int) -> dict:
+def _is_ip(host: str) -> bool:
+    try:
+        ipaddress.ip_address(host)
+    except ValueError:
+        return False
+    return True
+
+
+def devices_verify(hosts: Iterable[str | None]) -> bool | None:
+    """Whether the devices verify the certificate, from the broker host they are set to.
+
+    Set to an IP address, Growatt dataloggers skip the verification. None: no host known yet.
+    """
+    known = [host.strip() for host in hosts if host and host.strip()]
+    if not known:
+        return None
+    return not all(_is_ip(host) for host in known)
+
+
+def for_devices(result: dict | None, verify: bool | None) -> dict | None:
+    """The check result as it matters to the devices: no warning when none of them verifies."""
+    if result is None or verify is None or result.get("status") == "unreachable":
+        return result
+    result = {**result, "verified_by_devices": verify}
+    if not verify:
+        result["status"] = "ok"
+    return result
+
+
+def check(host: str, port: int, warn: bool = True) -> dict:
     try:
         ders, complete = fetch_chain(host, port)
         result = evaluate([parse_certificate(der) for der in ders], complete)
     except (OSError, ValueError, IndexError) as e:
         LOG.warning("Checking the certificate of %s:%s failed: %s", host, port, e)
         return {"status": "unreachable", "error": str(e)}
-    if result["status"] != "ok":
+    if result["status"] != "ok" and warn:
         LOG.warning("Certificate of the device broker: %s (%s)", result["status"], result)
     return result
 
@@ -153,10 +184,12 @@ def check(host: str, port: int) -> dict:
 class CertificateMonitor:
     """Checks the device broker certificate at start and every 12 hours."""
 
-    def __init__(self, host: str, port: int, stats):
+    def __init__(self, host: str, port: int, stats, devices_verify: Callable[[], bool | None] | None = None):
         self._host = host
         self._port = port
         self._stats = stats
+        # Devices set to an IP address don't verify the certificate, no need to warn then
+        self._devices_verify = devices_verify or (lambda: None)
         self._timer: Timer | None = None
         self._stopped = False
 
@@ -170,7 +203,8 @@ class CertificateMonitor:
         if self._stopped:
             return
         try:
-            self._stats.broker_certificate = check(self._host, self._port)
+            warn = self._devices_verify() is not False
+            self._stats.broker_certificate = check(self._host, self._port, warn=warn)
         except Exception:  # never let the timer die
             LOG.exception("Checking the broker certificate failed")
         if not self._stopped:

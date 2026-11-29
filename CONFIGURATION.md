@@ -20,20 +20,21 @@ Some dataloggers (e.g. ShineWeLink, MIN TL-XH, MOD) are dropped by Mosquitto. Fo
 
 ## Path A: Home Assistant add-on
 
-Install GroBro from this repository (see the [README](README.md#installation-as-add-on)) and set up the Mosquitto broker add-on with a TLS listener on port 7006. The example below uses DuckDNS for the hostname and certificate.
+Install GroBro from this repository (see the [README](README.md#installation-as-add-on)) and set up the Mosquitto broker add-on with a TLS listener on port 7006. Your devices are set to the IP address of your Home Assistant, so a self-signed certificate is enough: no domain, no DynDNS and no open port (see [Certificates](CERTIFICATES.md#broker-set-as-an-ip-address)).
 
-### 1. Set up a DynDNS address and certificates
-There are many guides available on how to do this. I use a DuckDNS address and the DuckDNS add-on to create the certificates. Just follow their guide. Your certificate should then be located at `/ssl/fullchain.pem` and your key at `/ssl/privkey.pem`.
+Give your Home Assistant a fixed IP address, e.g. with a DHCP reservation in your router. The devices keep the address you enter and lose the connection when it changes.
 
-### 2. Open the port in your router
-If you completed step 1, you should already know how to do this. Open port **7006** and redirect it to your Home Assistant instance. Example on a FritzBox:
-![Step 2](assets/example_setup_1.png)
+### 1. Create a certificate
+In the Terminal & SSH add-on, create a self-signed certificate in `/ssl`:
 
-An open port makes your broker reachable from the internet, so only allow the logins from step 3. If your devices reach the broker through a local DNS rewrite (step 5), you don't need the open port at all.
+```bash
+openssl req -x509 -newkey rsa:2048 -nodes -days 3650 -subj "/CN=grobro" \
+  -keyout /ssl/grobro-key.pem -out /ssl/grobro-cert.pem
+```
 
-(It might also be possible to use the default MQTT TLS port **8883**. In that case, you must also change the port on your device as described in [Point your device to the broker](#point-your-device-to-the-broker). Alternatively, you can open external port **7006** and redirect it internally to **8883** — there are many ways to set it up 😉.)
+It is valid for ten years.
 
-### 3. Set up the Mosquitto add-on
+### 2. Set up the Mosquitto add-on
 You just need to create a new user.
 The username must be the serial number of your inverter. (If you are unsure, enable debug logging and check the logs while reconfiguring your inverter or Noah. You should see a line like `"checking auth cache for <username>"` in the logs.)
 
@@ -41,24 +42,31 @@ The password is **Growatt**.
 
 With more than one device, create one user per device, each named after its serial with the password **Growatt**. GroBro itself only needs one user (`SOURCE_MQTT_USER`), it receives the messages of all devices on the broker. If a device is still missing, check the `Devices` attributes of the GroBro device in Home Assistant: a device that isn't listed there doesn't reach the broker, so check its server settings in the ShinePhone app.
 
-Make sure the certificate names from step 1 are correctly configured:
-![Step 3](assets/example_setup_2.png)
+Enter the certificate files from step 1, `grobro-cert.pem` and `grobro-key.pem`, instead of the `fullchain.pem` and `privkey.pem` shown here:
+![Step 2](assets/example_setup_2.png)
 
-Start your MQTT server on port **7006** (or on the default TLS port, as described above):
-![Step 3](assets/example_setup_3.png)
+Start your MQTT server on port **7006**:
+![Step 2](assets/example_setup_3.png)
 
-### 4. Check the broker
-You can use MQTT Explorer (https://github.com/thomasnordquist/MQTT-Explorer) for this.  
-Make sure that **Validate certificate** and **Encryption** are enabled.  
-If you can log in, everything is working correctly!
-![Step 4](assets/example_setup_4.png)
+### 3. Check the broker
+You can use MQTT Explorer (https://github.com/thomasnordquist/MQTT-Explorer) for this. Connect to the IP address of your Home Assistant on port 7006 with **Encryption** enabled and **Validate certificate** disabled, the certificate is self-signed. If you can log in, everything is working correctly!
 
-### 5. Optional: DNS rewrite
-To stay fully local, you can set up a DNS server (like AdGuard) to rewrite your `*.duckdns.org` address to the IP of your Home Assistant instance. The certificates will remain valid.
+### 4. Configure GroBro
 
-### 6. Configure GroBro
+Set `SOURCE_MQTT_HOST` and `SOURCE_MQTT_PORT` to the IP address of your Home Assistant and port 7006 with `SOURCE_MQTT_TLS` on and the GroBro login, and `TARGET_MQTT_HOST` / `TARGET_MQTT_PORT` to the Mosquitto add-on (usually `homeassistant.local` and `1883`). The documentation tab of the add-on walks you through it.
 
-Set `SOURCE_MQTT_HOST` and `SOURCE_MQTT_PORT` to your hostname and port 7006 with `SOURCE_MQTT_TLS` on and the GroBro login, and `TARGET_MQTT_HOST` / `TARGET_MQTT_PORT` to the Mosquitto add-on (usually `homeassistant.local` and `1883`). The documentation tab of the add-on walks you through it.
+Then [point your devices to the broker](#point-your-device-to-the-broker) with the IP address of your Home Assistant and port 7006.
+
+### Alternative: a hostname with a valid certificate
+
+If your devices should reach the broker by name, e.g. from outside your network, they verify the certificate and need the full chain including the root:
+
+1. Get a certificate for a DynDNS address, e.g. with the DuckDNS add-on. It ends up in `/ssl/fullchain.pem` and `/ssl/privkey.pem`. Add the root as described in the [certificate guide](CERTIFICATES.md), then use these files in step 2.
+2. Open port **7006** in your router and redirect it to your Home Assistant. Example on a FritzBox:
+   ![Open the port](assets/example_setup_1.png)
+   An open port makes your broker reachable from the internet, so only allow the logins from step 2. To stay local instead, let a DNS server (like AdGuard) rewrite your `*.duckdns.org` address to the IP of your Home Assistant, then you don't need the open port.
+3. In MQTT Explorer, enable **Validate certificate**. In GroBro and on your devices, use the hostname instead of the IP address.
+   ![Check the broker](assets/example_setup_4.png)
 
 ## Path B: Docker Compose
 

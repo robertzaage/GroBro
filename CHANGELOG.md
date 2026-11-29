@@ -3,9 +3,10 @@
 + A `Fault` event entity for inverters and SPF devices, for automations that react to faults, warnings and cleared faults
 + The container image has a health check
 + New [register maps](https://robertzaage.github.io/GroBro/registers/) site listing every value and control per device
-+ The certificate guide explains the simpler setup without a domain: devices set to the IP address of the broker accept any certificate, also a self-signed one
++ Simpler setup without a domain or open port: devices set to the IP address of the broker accept any certificate, so the configuration guide now uses a self-signed one
 
 ### Bug Fixes
++ The `Broker Certificate` sensor no longer warns about a missing root or an expiring certificate when all devices are set to the IP address of the broker, they don't check the certificate then
 + Fixed the log filling up with `Parsing GrowattModbusBlock` and `'NoneType' object has no attribute 'size'` warnings for messages GroBro can't read
 
 ## v3.1.0

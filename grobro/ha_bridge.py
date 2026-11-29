@@ -79,8 +79,11 @@ if __name__ == "__main__":
     certificate_monitor = None
     if GROBRO_MQTT_CONFIG.use_tls:
         stats.certificate_check = True
-        certificate_monitor = CertificateMonitor(GROBRO_MQTT_CONFIG.host, GROBRO_MQTT_CONFIG.port, stats)
     ha_client = ha.Client(HA_MQTT_CONFIG, stats=stats)
+    if GROBRO_MQTT_CONFIG.use_tls:
+        certificate_monitor = CertificateMonitor(
+            GROBRO_MQTT_CONFIG.host, GROBRO_MQTT_CONFIG.port, stats, ha_client.devices_verify_certificate
+        )
     grobro_client = grobro.Client(GROBRO_MQTT_CONFIG, FORWARD_MQTT_CONFIG, stats=stats)
 
     # setup com: grobro -> ha

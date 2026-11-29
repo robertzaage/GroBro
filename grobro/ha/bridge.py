@@ -8,7 +8,7 @@ import os
 from datetime import UTC, datetime
 from threading import Timer
 
-from grobro import settings, support, version
+from grobro import certcheck, settings, support, version
 from grobro.ha.base import ClientState
 from grobro.model.growatt_registers import INVERTER_SERIALS, get_device_type_name
 
@@ -164,7 +164,7 @@ class BridgeMixin(ClientState):
             if device_id in INVERTER_SERIALS:
                 entry["inverter_serial"] = INVERTER_SERIALS[device_id]
             attributes[device_id] = entry
-        certificate = stats.broker_certificate
+        certificate = certcheck.for_devices(stats.broker_certificate, self.devices_verify_certificate())
         if stats.certificate_check:
             state["certificate"] = certificate.get("status") if certificate else None
             state["certificate_expires"] = certificate.get("expires") if certificate else None
@@ -172,6 +172,11 @@ class BridgeMixin(ClientState):
         if certificate is not None:
             self._client.publish(self._bridge_topic("certificate"), json.dumps(certificate, sort_keys=True), retain=True)
         self._client.publish(self._bridge_topic("devices"), json.dumps(attributes, sort_keys=True), retain=True)
+
+    def devices_verify_certificate(self) -> bool | None:
+        """Whether the devices verify the broker certificate, see certcheck.devices_verify."""
+        hosts = [config.remote_ip or config.remote_url for config in list(self._config_cache.values())]
+        return certcheck.devices_verify(hosts)
 
     def _handle_bridge_command(self, cmd_name: str):
         if cmd_name != "support_bundle":

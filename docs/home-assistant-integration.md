@@ -160,7 +160,11 @@ With TLS to the device broker, `CertificateMonitor` (`grobro/certcheck.py`) conn
 (`get_unverified_chain`, Python 3.13+, older versions only see the server certificate) and parses
 expiry, names and key type with a minimal DER reader, so no extra dependency is needed. The result
 lands in `BridgeStats.broker_certificate` and is published with the bridge state (`certificate`,
-`certificate_expires`) and as attributes on `<base>/grobro/<bridge_id>/certificate`. The test
+`certificate_expires`) and as attributes on `<base>/grobro/<bridge_id>/certificate`. Growatt dataloggers
+skip the verification when set to an IP address, so before publishing, `certcheck.for_devices` looks at
+the broker host in the config of every device (`remote_ip`, else `remote_url`). When all known hosts
+are IP addresses, the status is `ok` and `verified_by_devices` is `false`, and the monitor doesn't log
+a warning. The test
 certificates in `tests/data/certs` (test CA, EC server key) only exist for the tests.
 
 The grobro client records the last 50 register frames of every device (also unknown ones) before

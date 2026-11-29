@@ -164,3 +164,65 @@ def test_no_certificate_entities_without_tls():
 def test_now_is_timezone_aware():
     assert certcheck.evaluate(_chain("leaf.pem", "root.pem"), True)["days_left"] > 0
     assert datetime.now(UTC).tzinfo
+
+
+@pytest.mark.parametrize(
+    ("hosts", "expected"),
+    [
+        (["192.168.1.10"], False),
+        (["192.168.1.10", "fd00::10"], False),
+        (["192.168.1.10", "mqtt.example.com"], True),
+        (["homeassistant.local"], True),
+        ([None, "192.168.1.10"], False),
+        ([None, ""], None),
+        ([], None),
+    ],
+)
+def test_devices_verify_unless_all_use_an_ip(hosts, expected):
+    assert certcheck.devices_verify(hosts) is expected
+
+
+def test_no_warning_when_the_devices_dont_verify():
+    result = {"status": "root_missing", "expires": "2030-01-01T00:00:00+00:00"}
+    assert certcheck.for_devices(result, False) == {**result, "status": "ok", "verified_by_devices": False}
+    assert certcheck.for_devices(result, True) == {**result, "verified_by_devices": True}
+    assert certcheck.for_devices(result, None) is result
+    unreachable = {"status": "unreachable", "error": "timeout"}
+    assert certcheck.for_devices(unreachable, False) is unreachable
+
+
+def test_monitor_doesnt_warn_when_the_devices_dont_verify():
+    timers = []
+
+    def make(interval, function):
+        timer = MagicMock(interval=interval, function=function)
+        timers.append(timer)
+        return timer
+
+    with patch.object(certcheck, "Timer", make), patch.object(certcheck, "check", return_value={"status": "ok"}) as check:
+        monitor = certcheck.CertificateMonitor("broker", 7006, BridgeStats(), lambda: False)
+        monitor.start()
+        timers[0].function()
+        check.assert_called_once_with("broker", 7006, warn=False)
+        monitor.stop()
+
+
+def test_grobro_device_shows_ok_when_all_devices_use_an_ip():
+    from grobro import ha, model
+    from grobro.model.mqtt_config import MQTTConfig
+    stats = BridgeStats()
+    stats.certificate_check = True
+    stats.broker_certificate = {"status": "root_missing", "expires": "2030-01-01T00:00:00+00:00"}
+    with patch("paho.mqtt.client.Client", return_value=MagicMock()):
+        client = ha.Client(MQTTConfig(host="localhost", port=1883), stats=stats)
+    client._config_cache["QMN000TEST"] = model.DeviceConfig(serial_number="QMN000TEST", remote_ip="192.168.1.10")
+    client._publish_bridge_state()
+    published = {c.args[0]: c.args[1] for c in client._client.publish.call_args_list}
+    assert json.loads(published["homeassistant/grobro/grobro_bridge/state"])["certificate"] == "ok"
+    attributes = json.loads(published["homeassistant/grobro/grobro_bridge/certificate"])
+    assert attributes["verified_by_devices"] is False
+    # The stored result stays untouched, a device set to a hostname brings the warning back
+    client._config_cache["0PVPTEST"] = model.DeviceConfig(serial_number="0PVPTEST", remote_ip="mqtt.example.com")
+    client._publish_bridge_state()
+    published = {c.args[0]: c.args[1] for c in client._client.publish.call_args_list}
+    assert json.loads(published["homeassistant/grobro/grobro_bridge/state"])["certificate"] == "root_missing"
