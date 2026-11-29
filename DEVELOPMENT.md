@@ -72,18 +72,30 @@ graph TD
         HA["MQTT Auto-Discovery"]
     end
 
+    CLOUD["Growatt Cloud<br/>(optional)"]
+
     NEO --> SRC_BROKER
     NOAH --> SRC_BROKER
     NEXA --> SRC_BROKER
     SPF --> SRC_BROKER
     XH2 --> SRC_BROKER
     MOD --> SRC_BROKER
-    SWX --> NEO_L --> SRC_BROKER
+    NEO_L -->|LoRa| SWX --> SRC_BROKER
     SRC_BROKER --> GC
     GC --> HC
     HC --> TGT_BROKER
     TGT_BROKER --> HA
     HA -.->|commands| HC -.->|forward| GC -.-> SRC_BROKER
+    GC <-.->|GROWATT_CLOUD| CLOUD
+
+    classDef device fill:#2e9e5b33,stroke:#2e9e5b,stroke-width:2px
+    classDef target fill:#3b7dd833,stroke:#3b7dd8,stroke-width:2px
+    classDef optional stroke-dasharray:4 3
+    class NEO,NOAH,NEXA,SPF,XH2,MOD,SWX,NEO_L,SRC_BROKER device
+    class TGT_BROKER,HA target
+    class CLOUD optional
+    linkStyle 0,1,2,3,4,5,6,7,8 stroke:#2e9e5b,stroke-width:2px
+    linkStyle 10,11 stroke:#3b7dd8,stroke-width:2px
 ```
 
 ### ShineWeLink / LoRa bridge topology

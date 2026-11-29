@@ -73,7 +73,7 @@ Example of a Growatt NEO 800M-X sending its data to Home Assistant:
 2. Configure your Growatt device to send its data to this broker
 3. Run GroBro as Home Assistant add-on or container
 
-See the [Configuration Guide](https://github.com/robertzaage/GroBro/blob/main/CONFIGURATION.md) for details.
+See the [Configuration Guide](https://github.com/robertzaage/GroBro/blob/main/CONFIGURATION.md) for details and a [diagram of the whole setup](https://github.com/robertzaage/GroBro/blob/main/CONFIGURATION.md#how-it-fits-together).
 
 ### Minimal Example
 Mosquitto TLS for Growatt to plain Mosquitto configured in Home Assistant
