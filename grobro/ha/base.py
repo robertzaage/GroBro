@@ -36,6 +36,7 @@ class ClientState:
     _config_cache: dict[str, model.DeviceConfig]
     _discovery_cache: list[str]
     _discovery_payload_cache: dict[str, str]
+    _migrated_devices: set[str]
     _combined_firmware_versions: dict[str, str]
     _neo_pv_count: dict[str, int]
     _device_timers: dict[str, Timer]

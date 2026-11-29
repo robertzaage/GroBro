@@ -605,6 +605,30 @@ class TestClientDiscovery:
         assert any("Fac/config" in t for t in topics)
         assert any("Inverter_Status/config" in t for t in topics)
 
+    @staticmethod
+    def _migration_stubs(ha_client):
+        return [
+            c for c in ha_client._client.publish.call_args_list
+            if c.args[1] == json.dumps({"migrate_discovery": True})
+        ]
+
+    def test_migration_stubs_sent_once_per_device(self, ha_client):
+        ha_client._client.publish.reset_mock()
+        ha_client._publish_device_discovery("QMN000ABC1D2E3FG")
+        first = len(self._migration_stubs(ha_client))
+        assert first > 0
+        ha_client._publish_device_discovery("QMN000ABC1D2E3FG")
+        ha_client._republish_after_ha_restart()
+        assert len(self._migration_stubs(ha_client)) == first
+
+    def test_migration_stubs_sent_again_after_reconnect(self, ha_client):
+        ha_client._client.publish.reset_mock()
+        ha_client._publish_device_discovery("QMN000ABC1D2E3FG")
+        first = len(self._migration_stubs(ha_client))
+        ha_client._on_connect(None, None, None, MagicMock(is_failure=False), None)
+        ha_client._publish_device_discovery("QMN000ABC1D2E3FG")
+        assert len(self._migration_stubs(ha_client)) == 2 * first
+
 
 class TestNeoPvCountDetection:
     def test_neo2000_detects_4_inputs_from_fixture(self, ha_client):

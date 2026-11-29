@@ -85,7 +85,11 @@ class DiscoveryMixin(ClientState):
         # them as orphans. Skipped while the count is only a guess.
         remove_extra_bats = _bat_count_known(device_id)
 
-        self._migrate_entity_discovery(device_id, known_registers)
+        # The stubs are retained, so once per device and connection is enough. This runs for
+        # every frame, and resending them each time put one message per entity on the broker.
+        if device_id not in self._migrated_devices:
+            self._migrate_entity_discovery(device_id, known_registers)
+            self._migrated_devices.add(device_id)
 
         topic = f"{settings.HA_BASE_TOPIC}/device/{device_id}/config"
 
