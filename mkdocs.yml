@@ -4,14 +4,13 @@ site_url: https://robertzaage.github.io/GroBro/
 repo_url: https://github.com/robertzaage/GroBro
 repo_name: robertzaage/GroBro
 edit_uri: ""
+# Built with Zensical, which reads this file. The register pages are generated into
+# website/registers first: python -m grobro.tools.register_docs website/registers
 docs_dir: website
-exclude_docs: |
-  hooks/
-hooks:
-  - website/hooks/registers.py
 
 theme:
   name: material
+  variant: classic
   logo: assets/icon.svg
   favicon: assets/icon.svg
   font:
@@ -55,7 +54,11 @@ extra_css:
 plugins:
   - search
   # Serves the fonts from the site instead of Google
-  - privacy
+  - privacy:
+      # Skip the video player bundled with the theme, it pulls in ad scripts
+      assets_exclude:
+        - cdn.plyr.io/*
+        - unpkg.com/*
 
 markdown_extensions:
   - admonition

@@ -1,2 +1,2 @@
 -r requirements.txt
-mkdocs-material>=9.6,<10
+zensical>=0.1.4,<0.2

@@ -9,7 +9,7 @@
 
 Reference:
 - [Message protocol and register system](docs/protocol.md): message framing, message types, config TLVs, Modbus blocks, register JSON schema and data types
-- [Register maps](https://robertzaage.github.io/GroBro/registers/): every value and control per device family, generated from the JSON maps. Preview with `pip install -r requirements-docs.txt && PYTHONPATH=. mkdocs serve`
+- [Register maps](https://robertzaage.github.io/GroBro/registers/): every value and control per device family, generated from the JSON maps. Preview with `pip install -r requirements-docs.txt`, `python -m grobro.tools.register_docs website/registers` and `zensical serve`
 - [Home Assistant integration](docs/home-assistant-integration.md): discovery payloads, built-in controls, availability, status sensor, meter readings, the GroBro device and the support bundle
 
 ## Getting started

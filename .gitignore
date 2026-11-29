@@ -7,6 +7,7 @@ coverage.xml
 htmlcov/
 .venv/
 
-# Docs site build output and font cache
+# Docs site build output, generated register pages and font cache
 site/
+website/registers/
 .cache/

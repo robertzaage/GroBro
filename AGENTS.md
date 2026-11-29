@@ -32,8 +32,9 @@ MQTT output (discovery, states, commands), so an unexpected diff is a regression
 - `grobro/settings.py`: every option, read once from the environment.
 - `tests/model/data/*.bin`: real captured messages. Every fixture needs a test.
 - `docs/`: protocol, register system and Home Assistant internals.
-- `website/` + `mkdocs.yml`: the docs site. Its register pages are generated from the maps by
-  `grobro/tools/register_docs.py` at build time, never edit or commit them.
+- `website/` + `mkdocs.yml`: the docs site, built with Zensical. Its register pages are generated
+  into `website/registers/` by `grobro/tools/register_docs.py` before the build, never edit or
+  commit them.
 
 ## Rules
 
