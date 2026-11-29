@@ -278,7 +278,7 @@ class CommandsMixin(ClientState):
         elif cmd_type != "button":
             return
         LOG.debug("Supplying smart meter reading %s W to %s", watts, device_id)
-        self._send_command(make_meter_reading_command(device_id, watts))
+        self._write_meter_reading(device_id, watts)
 
     def _handle_config(self, device_id: str, register_no: int, raw_value: str):
         # Special case: Sync Time (register 31) sends the current time

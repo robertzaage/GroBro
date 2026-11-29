@@ -81,6 +81,29 @@ def test_number_command_sends_reading(client, device_id):
     assert client.on_command.call_count == 1
 
 
+def test_readings_from_home_assistant_are_rate_limited_258(client, monkeypatch):
+    """A Shelly changes every second, the NEXA takes about one write every 4-5 s."""
+    from grobro.ha import meter
+
+    now = [1000.0]
+    timers = []
+    monkeypatch.setattr(meter.time, "monotonic", lambda: now[0])
+    monkeypatch.setattr(meter, "Timer", lambda interval, function, args: timers.append((interval, function, args)) or MagicMock())
+    topic = f"homeassistant/number/grobro/{NEXA_ID}/meter_reading/set"
+    for value in (b"100", b"110", b"120"):
+        client._client.on_message(None, None, _msg(topic, value))
+        now[0] += 1
+    assert [_values(c.args[0]) for c in client.on_command.call_args_list] == [(0, 100, 1)]
+    # One timer sends the latest reading once the interval is over
+    assert len(timers) == 1 and timers[0][0] == meter.METER_MIN_INTERVAL - 1
+    _, function, args = timers[0]
+    function(*args)
+    assert [_values(c.args[0]) for c in client.on_command.call_args_list] == [(0, 100, 1), (0, 120, 1)]
+    # Withdrawing is never delayed
+    client._client.on_message(None, None, _msg(f"homeassistant/button/grobro/{NEXA_ID}/meter_reading/set", b"PRESS"))
+    assert _values(client.on_command.call_args.args[0]) == (0, 0, 0)
+
+
 def test_clear_button_withdraws_reading(client):
     client._client.on_message(None, None, _msg(f"homeassistant/button/grobro/{NEXA_ID}/meter_reading/set", b"PRESS"))
     assert _values(client.on_command.call_args.args[0]) == (0, 0, 0)

@@ -72,7 +72,7 @@ If your meter publishes to the Home Assistant broker (e.g. a Shelly with MQTT en
 | `METER_DEVICE` | `0HVRXXXXXXXXXXXX` | Serial of the NOAH or NEXA, only one device |
 | `METER_INVERT` | `false` | `true` if your meter reports export as positive |
 
-GroBro passes each new value (at most every 2 seconds) and repeats it every 30 seconds. When the meter stops publishing for a minute, GroBro stops repeating the last value, so the device falls back after about two minutes instead of acting on an old reading. When GroBro stops, it withdraws the reading. Don't use the automation below at the same time.
+GroBro passes each new value (at most every 5 seconds, the NEXA can't take more) and repeats it every 30 seconds. When the meter stops publishing for a minute, GroBro stops repeating the last value, so the device falls back after about two minutes instead of acting on an old reading. When GroBro stops, it withdraws the reading. Don't use the automation below at the same time.
 
 ### Option B: with an automation
 
@@ -81,7 +81,7 @@ Import the blueprint [![Import blueprint](https://my.home-assistant.io/badges/bl
 - `Smart Meter Reading`: the power at your grid connection in W, **positive for import, negative for export**
 - `Clear Smart Meter Reading`: withdraws the reading
 
-The device uses a reading for about two minutes. An automation has to send the current value whenever it changes and at least every 30 seconds:
+The device uses a reading for about two minutes. An automation has to send the current value whenever it changes and at least every 30 seconds. GroBro passes at most one reading every 5 seconds, always the newest one:
 
 ```yaml
 alias: Pass grid power to the NEXA

@@ -130,12 +130,14 @@ for a valid reading. All zero withdraws it (`Clear Smart Meter Reading`). The co
 before the holding register lookup in `_handle_command`, they have no state topic and no read-back.
 The device drops a reading after about 120 s and reports in input register 6 whether it holds one.
 The `Smart Meter Reading` control never repeats a reading by itself: only the sender of the
-measurement knows it is current.
+measurement knows it is current. Both ways pass at most one reading per device every
+`METER_MIN_INTERVAL` (`_write_meter_reading`), the latest wins: the NEXA confirms about one write
+every 4-5 s and faster writes pile up in the datalogger (#258).
 
 With `METER_TOPIC`, `MeterMixin` (`grobro/ha/meter.py`) subscribes to the meter topic on the Home
 Assistant broker and is that sender itself. It parses a plain number or a JSON value
 (`METER_JSON_PATH`, dot path with list indices), sends a new reading at most every
-`METER_MIN_INTERVAL` (2 s, the latest wins), repeats it every `METER_KEEPALIVE` (30 s) and stops
+`METER_MIN_INTERVAL` (5 s, the latest wins), repeats it every `METER_KEEPALIVE` (30 s) and stops
 repeating once the last meter message is older than `METER_MAX_AGE` (60 s). On stop it withdraws
 the reading. Only one device (`METER_DEVICE`) receives the readings: two devices following the same
 reading would both correct the same difference and overshoot.

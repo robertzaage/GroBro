@@ -1,3 +1,6 @@
+### Bug Fixes
++ GroBro passes at most one smart meter reading every 5 seconds to a NOAH or NEXA, also from the `Smart Meter Reading` control. Faster readings piled up in the NEXA, which only takes about one every 4–5 seconds (#258)
+
 ## v3.2.0
 
 ### New Features

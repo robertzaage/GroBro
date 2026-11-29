@@ -1,7 +1,7 @@
 """METER_TOPIC: passes the readings of a meter that publishes to MQTT to a NOAH or NEXA.
 
 Same as the `Smart Meter Reading` control, without an automation. A new reading is sent at
-most every METER_MIN_INTERVAL seconds and repeated every METER_KEEPALIVE seconds, so the
+most every METER_MIN_INTERVAL seconds (also those from the control, see _write_meter_reading) and repeated every METER_KEEPALIVE seconds, so the
 device keeps it (it drops a reading after about two minutes). When the meter stops
 publishing, GroBro stops repeating the last reading: the device must never act on an old one.
 """
@@ -12,6 +12,7 @@ import json
 import logging
 import math
 import time
+from dataclasses import dataclass
 from threading import Lock, Timer
 
 import paho.mqtt.client as mqtt
@@ -23,7 +24,8 @@ from grobro.model.growatt_registers import get_known_registers
 
 LOG = logging.getLogger(__name__)
 
-METER_MIN_INTERVAL = 2
+# The NEXA confirms about one write every 4-5 s, faster writes pile up in the datalogger (#258)
+METER_MIN_INTERVAL = 5
 METER_KEEPALIVE = 30
 # A reading older than this isn't sent any more
 METER_MAX_AGE = 60
@@ -57,6 +59,13 @@ def parse_meter_payload(payload: bytes, json_path: str = "") -> float | None:
     return float(value)
 
 
+@dataclass
+class _MeterGate:
+    sent_at: float | None = None
+    watts: int | None = None
+    timer: Timer | None = None
+
+
 class MeterMixin(ClientState):
     """Forwards meter readings from METER_TOPIC to METER_DEVICE."""
 
@@ -69,6 +78,7 @@ class MeterMixin(ClientState):
         self._meter_active = False
         self._meter_timer: Timer | None = None
         self._meter_warned: set[str] = set()
+        self._meter_gates: dict[str, _MeterGate] = {}
 
     @staticmethod
     def _meter_enabled() -> bool:
@@ -118,7 +128,42 @@ class MeterMixin(ClientState):
             return
         LOG.debug("Passing meter reading %s W to %s", watts, device_id)
         self._meter_active = True
+        self._write_meter_reading(device_id, watts)
+
+    def _write_meter_reading(self, device_id: str, watts: int | None):
+        """Send a reading at most every METER_MIN_INTERVAL seconds per device, the latest one wins.
+
+        Withdrawing a reading (None) is sent right away.
+        """
+        now = time.monotonic()
+        with self._meter_lock:
+            gate = self._meter_gates.setdefault(device_id, _MeterGate())
+            if watts is not None and gate.sent_at is not None and now - gate.sent_at < METER_MIN_INTERVAL:
+                gate.watts = watts
+                if gate.timer is None:
+                    gate.timer = Timer(METER_MIN_INTERVAL - (now - gate.sent_at), self._flush_meter_reading, (device_id,))
+                    gate.timer.daemon = True
+                    gate.timer.start()
+                return
+            if gate.timer is not None:
+                gate.timer.cancel()
+                gate.timer = None
+            gate.sent_at = now
         self._send_command(make_meter_reading_command(device_id, watts))
+
+    def _flush_meter_reading(self, device_id: str):
+        """Send the latest reading that came in while the last one was too recent."""
+        try:
+            with self._meter_lock:
+                gate = self._meter_gates.get(device_id)
+                if gate is None or gate.timer is None:
+                    return
+                gate.timer = None
+                gate.sent_at = time.monotonic()
+                watts = gate.watts
+            self._send_command(make_meter_reading_command(device_id, watts))
+        except Exception:  # never raise in a timer
+            LOG.exception("Passing the meter reading failed")
 
     def _schedule_meter_tick(self):
         if not self._meter_enabled() or getattr(self, "_stopped", False):
@@ -138,6 +183,11 @@ class MeterMixin(ClientState):
     def _stop_meter(self):
         if self._meter_timer:
             self._meter_timer.cancel()
+        with self._meter_lock:
+            for gate in self._meter_gates.values():
+                if gate.timer is not None:
+                    gate.timer.cancel()
+                    gate.timer = None
         if self._meter_active and self.on_command:
             # Hand control back to the device right away instead of after two minutes
             try:
