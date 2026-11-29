@@ -143,7 +143,7 @@ class Client(ConfigMixin, ModbusMixin, CloudForwardMixin):
                 self._handle_smart_meter(unscrambled)
             elif self._handle_noah_config(device_id, unscrambled):
                 pass
-            elif self._handle_neo_preset_response(device_id, unscrambled):
+            elif self._handle_preset_response(device_id, unscrambled):
                 pass
             elif not self._handle_modbus(device_id, unscrambled):
                 # NOAH: msg type 37 is the response when setting a register was successful,

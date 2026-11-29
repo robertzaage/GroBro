@@ -9,7 +9,6 @@ from grobro.grobro.base import DeviceClientState
 from grobro.model.growatt_registers import (
     DEVICE_TYPE_CODE_REGISTERS,
     GENERIC_DATALOGGER_PREFIXES,
-    KNOWN_NEO_REGISTERS,
     GrowattRegisterPosition,
     HomeAssistantHoldingRegisterInput,
     HomeAssistantHoldingRegisterValue,
@@ -21,7 +20,7 @@ from grobro.model.growatt_registers import (
     remember_inverter_serial,
 )
 from grobro.model.modbus_function import GrowattModbusFunctionSingle
-from grobro.model.modbus_message import GrowattModbusFunction, GrowattModbusMessage
+from grobro.model.modbus_message import GrowattModbusBlock, GrowattModbusFunction, GrowattModbusMessage
 
 LOG = logging.getLogger(__name__)
 
@@ -41,30 +40,26 @@ def _device_type_code(modbus_message: GrowattModbusMessage):
 
 
 class ModbusMixin(DeviceClientState):
-    def _handle_neo_preset_response(self, device_id: str, unscrambled: bytes) -> bool:
-        """NEO preset-single responses carry the confirmed register value after
-        a one-byte status field, unlike standard Modbus register blocks."""
+    def _handle_preset_response(self, device_id: str, unscrambled: bytes) -> bool:
+        """Write acknowledgements of NEO, NEXA and others carry the confirmed register value
+        after a one-byte status field, unlike standard Modbus register blocks."""
         preset_response = GrowattModbusFunctionSingle.parse_response_grobro(unscrambled)
-        if not (preset_response and device_id.startswith("QMN")):
+        if not preset_response:
             return False
-        state = HomeAssistantHoldingRegisterInput(device_id=device_id)
-        for name, register in KNOWN_NEO_REGISTERS.holding_registers.items():
-            if register.growatt.position.register_no != preset_response.register_no:
-                continue
-            value = register.growatt.data.parse(preset_response.value.to_bytes(2, "big"))
-            if name == "output_power_limit":
-                value = _normalize_neo_output_power_limit(value)
-            if value is not None:
-                state.payload.append(
-                    HomeAssistantHoldingRegisterValue(
-                        name=name,
-                        value=value,
-                        register_def=register.homeassistant,
-                    )
-                )
-            break
-        if state.payload:
-            self._deliver(self.on_holding_register_input, state)
+        modbus_device_id = self._ptq_for_raq.get(device_id) or device_id
+        known_registers = get_known_registers(modbus_device_id)
+        if known_registers:
+            register_no = preset_response.register_no
+            message = GrowattModbusMessage(
+                transaction_id=0,
+                metadata=None,
+                device_id=modbus_device_id,
+                function=GrowattModbusFunction.PRESET_SINGLE_REGISTER,
+                register_blocks=[
+                    GrowattModbusBlock(start=register_no, end=register_no, values=preset_response.value.to_bytes(2, "big"))
+                ],
+            )
+            self._publish_holding_registers(modbus_device_id, known_registers, message)
         return True
 
     def _handle_modbus(self, device_id: str, unscrambled: bytes) -> bool:
@@ -149,7 +144,8 @@ class ModbusMixin(DeviceClientState):
                     register_def=register.homeassistant,
                 )
             )
-        self._deliver(self.on_holding_register_input, state)
+        if state.payload:
+            self._deliver(self.on_holding_register_input, state)
 
     def _publish_input_registers(self, device_id: str, modbus_device_id: str, known_registers, modbus_message: GrowattModbusMessage):
         state = HomeAssistantInputRegister(device_id=modbus_device_id)

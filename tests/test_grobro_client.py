@@ -262,6 +262,28 @@ class TestClientOnMessage:
 
         client.on_holding_register_input.assert_not_called()
 
+    def test_modbus_preset_single_nexa_publishes_confirmed_value_259(self, client):
+        # Write acknowledgement of a NEXA 2000 for Default Out Power (register 322)
+        response = struct.pack(
+            ">HHHBB30sHBH",
+            1,
+            7,
+            37,
+            1,
+            6,
+            b"0HVR0000TEST0001".ljust(30, b"\x00"),
+            322,
+            0,
+            192,
+        ) + b"\x48\xf7"
+        msg = _msg("c/33/0HVR0000TEST0001", scramble(response))
+
+        client._client.on_message(None, None, msg)
+
+        state = client.on_holding_register_input.call_args.args[0]
+        assert state.device_id == "0HVR0000TEST0001"
+        assert [(v.name, v.value) for v in state.payload] == [("default_power", 192)]
+
     def test_modbus_preset_single_noah_uses_generic_parser(self, client):
         data = (Path(DATA_DIR) / "NoahPresetSingle_OutputLimit.bin").read_bytes()
         msg = _msg("c/33/0PVP0000TEST0001", data)
