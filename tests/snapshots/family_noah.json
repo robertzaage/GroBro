@@ -1552,8 +1552,13 @@ true
 true
 ],
 [
+"homeassistant/sensor/grobro/0PVP0000SNAP001_meter_power/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
 "homeassistant/device/0PVP0000SNAP001/config",
-"@05c5db6a7248",
+"@78083126d300",
 true
 ],
 [
@@ -1573,7 +1578,7 @@ true
 ],
 [
 "homeassistant/grobro/0PVP0000SNAP001/state",
-"@606c85a08a44",
+"@a297463d7508",
 false
 ],
 [
@@ -2303,6 +2308,11 @@ true
 ],
 [
 "homeassistant/sensor/grobro/0PVP0000SNAP001_bat_soh/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/sensor/grobro/0PVP0000SNAP001_meter_power/config",
 "{\"migrate_discovery\": true}",
 true
 ],
@@ -3312,8 +3322,13 @@ true
 true
 ],
 [
+"homeassistant/sensor/grobro/0PVP0000SNAP001_meter_power/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
 "homeassistant/device/0PVP0000SNAP001/config",
-"@05c5db6a7248",
+"@78083126d300",
 true
 ],
 [
@@ -3333,7 +3348,7 @@ false
 ]
 ],
 "payloads": {
-"@05c5db6a7248": {
+"@78083126d300": {
 "avty": [
 {
 "t": "homeassistant/grobro/0PVP0000SNAP001/availability"
@@ -4275,6 +4290,18 @@ false
 "unit_of_measurement": "V",
 "value_template": "{{ value_json['maxcvbat1'] }}"
 },
+"grobro_0PVP0000SNAP001_meter_power": {
+"device_class": "power",
+"icon": "mdi:meter-electric",
+"name": "Smart Meter Power",
+"platform": "sensor",
+"state_class": "measurement",
+"state_topic": "homeassistant/grobro/0PVP0000SNAP001/state",
+"suggested_display_precision": 0,
+"unique_id": "grobro_0PVP0000SNAP001_meter_power",
+"unit_of_measurement": "W",
+"value_template": "{{ value_json['meter_power'] }}"
+},
 "grobro_0PVP0000SNAP001_mincvbat1": {
 "device_class": "voltage",
 "icon": "mdi:flash",
@@ -4466,7 +4493,7 @@ false
 "url": "https://github.com/robertzaage/GroBro"
 }
 },
-"@606c85a08a44": {
+"@a297463d7508": {
 "Ipv1": 40.5,
 "Ipv2": 47.5,
 "Vpv1": 49.5,
@@ -4496,6 +4523,7 @@ false
 "fw_version_part_3": 82,
 "heater": "Off",
 "maxcvbat1": 84.5,
+"meter_power": 4.5,
 "mincvbat1": 91.5,
 "out_power": 63.5,
 "out_voltage": 70.5,

@@ -5,6 +5,7 @@
 + NEXA: `Battery 1–4 Serial` sensors show which pack sits in which slot (#257)
 + `KEEP_BATTERY_POSITION` now keeps every NOAH or NEXA battery pack in its slot by its serial, instead of only logging a warning when the device renumbers the packs. Their entities and history stay with the physical pack. This is experimental (#196, #257)
 + NEXA: a hidden `Stacked NOAH PV Power` sensor shows the PV of stacked NOAHs, which the NEXA only reports as part of its total. This is experimental (#243)
++ NOAH: a `Smart Meter Power` sensor shows the grid power the NOAH reads from its smart meter, positive for import and negative for export (#255)
 + New [register maps](https://robertzaage.github.io/GroBro/registers/) site listing every value and control per device
 + Simpler setup without a domain or open port: devices set to the IP address of the broker accept any certificate, so the configuration guide now uses a self-signed one
 + The certificate guide is updated after tests on a NEO: with a hostname a certificate from a public CA is needed, but adding the root certificate is not

@@ -732,8 +732,13 @@ true
 true
 ],
 [
+"homeassistant/sensor/grobro/0PVP0000TEST0001_meter_power/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
 "homeassistant/device/0PVP0000TEST0001/config",
-"@d7137d26d5f9",
+"@f3a6306c4c3e",
 true
 ],
 [
@@ -1487,8 +1492,13 @@ true
 true
 ],
 [
+"homeassistant/sensor/grobro/0PVP0000TEST0001_meter_power/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
 "homeassistant/device/0PVP0000TEST0001/config",
-"@546b223a0ca7",
+"@8f4875d96c0b",
 true
 ],
 [
@@ -1508,7 +1518,7 @@ true
 ],
 [
 "homeassistant/grobro/0PVP0000TEST0001/state",
-"@243cfafbdf74",
+"@15f8998130a8",
 false
 ],
 [
@@ -1753,7 +1763,7 @@ true
 ]
 ],
 "payloads": {
-"@243cfafbdf74": {
+"@15f8998130a8": {
 "Ipv1": 7.03,
 "Ipv2": 4.73,
 "Vpv1": 30.05,
@@ -1774,6 +1784,7 @@ true
 "fw_version_part_3": 0,
 "heater": "Off",
 "maxcvbat1": 3.328,
+"meter_power": -30000.0,
 "mincvbat1": 3.327,
 "out_power": 356.0,
 "out_voltage": 27.97,
@@ -1787,7 +1798,7 @@ true
 "system_temp": 32.7,
 "tot_bat_soc_pct": 100
 },
-"@546b223a0ca7": {
+"@8f4875d96c0b": {
 "avty": [
 {
 "t": "homeassistant/grobro/0PVP0000TEST0001/availability"
@@ -2212,6 +2223,18 @@ true
 "unit_of_measurement": "V",
 "value_template": "{{ value_json['maxcvbat1'] }}"
 },
+"grobro_0PVP0000TEST0001_meter_power": {
+"device_class": "power",
+"icon": "mdi:meter-electric",
+"name": "Smart Meter Power",
+"platform": "sensor",
+"state_class": "measurement",
+"state_topic": "homeassistant/grobro/0PVP0000TEST0001/state",
+"suggested_display_precision": 0,
+"unique_id": "grobro_0PVP0000TEST0001_meter_power",
+"unit_of_measurement": "W",
+"value_template": "{{ value_json['meter_power'] }}"
+},
 "grobro_0PVP0000TEST0001_mincvbat1": {
 "device_class": "voltage",
 "icon": "mdi:flash",
@@ -2403,7 +2426,7 @@ true
 "url": "https://github.com/robertzaage/GroBro"
 }
 },
-"@d7137d26d5f9": {
+"@f3a6306c4c3e": {
 "avty": [
 {
 "t": "homeassistant/grobro/0PVP0000TEST0001/availability"
@@ -2800,6 +2823,18 @@ true
 "unique_id": "grobro_0PVP0000TEST0001_maxcvbat1",
 "unit_of_measurement": "V",
 "value_template": "{{ value_json['maxcvbat1'] }}"
+},
+"grobro_0PVP0000TEST0001_meter_power": {
+"device_class": "power",
+"icon": "mdi:meter-electric",
+"name": "Smart Meter Power",
+"platform": "sensor",
+"state_class": "measurement",
+"state_topic": "homeassistant/grobro/0PVP0000TEST0001/state",
+"suggested_display_precision": 0,
+"unique_id": "grobro_0PVP0000TEST0001_meter_power",
+"unit_of_measurement": "W",
+"value_template": "{{ value_json['meter_power'] }}"
 },
 "grobro_0PVP0000TEST0001_mincvbat1": {
 "device_class": "voltage",
