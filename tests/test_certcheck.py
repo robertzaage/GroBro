@@ -53,9 +53,15 @@ def test_complete_chain_is_ok():
     assert result["key_type"] == "ECDSA"
 
 
-def test_missing_root():
+def test_missing_root_is_fine():
+    # Devices have the root built in, the broker doesn't need to send it
     result = certcheck.evaluate(_chain("leaf.pem"), complete=True)
-    assert result["status"] == "root_missing"
+    assert result["status"] == "ok"
+    assert result["root_included"] is False
+
+
+def test_self_signed():
+    assert certcheck.evaluate(_chain("root.pem"), complete=True)["status"] == "self_signed"
 
 
 def test_expiry():
@@ -137,7 +143,7 @@ def test_grobro_device_shows_the_certificate():
     from grobro.model.mqtt_config import MQTTConfig
     stats = BridgeStats()
     stats.certificate_check = True
-    stats.broker_certificate = {"status": "root_missing", "expires": "2030-01-01T00:00:00+00:00"}
+    stats.broker_certificate = {"status": "self_signed", "expires": "2030-01-01T00:00:00+00:00"}
     with patch("paho.mqtt.client.Client", return_value=MagicMock()):
         client = ha.Client(MQTTConfig(host="localhost", port=1883), stats=stats)
     client._publish_bridge_discovery()
@@ -146,9 +152,9 @@ def test_grobro_device_shows_the_certificate():
     discovery = json.loads(published["homeassistant/device/grobro_bridge/config"])
     assert {"grobro_bridge_certificate", "grobro_bridge_certificate_expires"} <= set(discovery["cmps"])
     state = json.loads(published["homeassistant/grobro/grobro_bridge/state"])
-    assert state["certificate"] == "root_missing"
+    assert state["certificate"] == "self_signed"
     assert state["certificate_expires"] == "2030-01-01T00:00:00+00:00"
-    assert json.loads(published["homeassistant/grobro/grobro_bridge/certificate"])["status"] == "root_missing"
+    assert json.loads(published["homeassistant/grobro/grobro_bridge/certificate"])["status"] == "self_signed"
 
 
 def test_no_certificate_entities_without_tls():
@@ -183,7 +189,7 @@ def test_devices_verify_unless_all_use_an_ip(hosts, expected):
 
 
 def test_no_warning_when_the_devices_dont_verify():
-    result = {"status": "root_missing", "expires": "2030-01-01T00:00:00+00:00"}
+    result = {"status": "self_signed", "expires": "2030-01-01T00:00:00+00:00"}
     assert certcheck.for_devices(result, False) == {**result, "status": "ok", "verified_by_devices": False}
     assert certcheck.for_devices(result, True) == {**result, "verified_by_devices": True}
     assert certcheck.for_devices(result, None) is result
@@ -212,7 +218,7 @@ def test_grobro_device_shows_ok_when_all_devices_use_an_ip():
     from grobro.model.mqtt_config import MQTTConfig
     stats = BridgeStats()
     stats.certificate_check = True
-    stats.broker_certificate = {"status": "root_missing", "expires": "2030-01-01T00:00:00+00:00"}
+    stats.broker_certificate = {"status": "self_signed", "expires": "2030-01-01T00:00:00+00:00"}
     with patch("paho.mqtt.client.Client", return_value=MagicMock()):
         client = ha.Client(MQTTConfig(host="localhost", port=1883), stats=stats)
     client._config_cache["QMN000TEST"] = model.DeviceConfig(serial_number="QMN000TEST", remote_ip="192.168.1.10")
@@ -225,4 +231,4 @@ def test_grobro_device_shows_ok_when_all_devices_use_an_ip():
     client._config_cache["0PVPTEST"] = model.DeviceConfig(serial_number="0PVPTEST", remote_ip="mqtt.example.com")
     client._publish_bridge_state()
     published = {c.args[0]: c.args[1] for c in client._client.publish.call_args_list}
-    assert json.loads(published["homeassistant/grobro/grobro_bridge/state"])["certificate"] == "root_missing"
+    assert json.loads(published["homeassistant/grobro/grobro_bridge/state"])["certificate"] == "self_signed"

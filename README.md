@@ -103,7 +103,7 @@ The add-on runs on 64-bit systems (`aarch64`, `amd64`), like Home Assistant itse
 
 ## Documentation
 - [Configuration](https://github.com/robertzaage/GroBro/blob/main/CONFIGURATION.md): broker, device setup and all options
-- [Certificates](https://github.com/robertzaage/GroBro/blob/main/CERTIFICATES.md): any certificate when your devices use the IP address of the broker, the full chain including the root for a hostname
+- [Certificates](https://github.com/robertzaage/GroBro/blob/main/CERTIFICATES.md): any certificate when your devices use the IP address of the broker, a certificate from a public CA for a hostname
 - [Using GroBro in Home Assistant](https://github.com/robertzaage/GroBro/blob/main/HOME_ASSISTANT.md): GroBro device, Energy dashboard, smart meter readings, support bundle
 - [Troubleshooting](https://github.com/robertzaage/GroBro/blob/main/TROUBLESHOOTING.md): connection and TLS problems
 - [Developer documentation](https://github.com/robertzaage/GroBro/blob/main/DEVELOPMENT.md): setup, architecture and tests

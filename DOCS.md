@@ -10,7 +10,7 @@ Growatt devices only connect to a broker **with TLS**. Set to the IP address of 
 2. In the Mosquitto add-on, add one login per device: the serial number as user name and `Growatt` as password. Add a separate login for GroBro.
 3. Let Mosquitto listen with TLS on port 7006 with that certificate.
 
-Set to a hostname instead, the devices need a valid certificate with the complete chain including the root, see the [certificate guide](https://github.com/robertzaage/GroBro/blob/main/CERTIFICATES.md).
+Set to a hostname instead, the devices need a certificate from a public CA like Let's Encrypt, a self-signed one is rejected, see the [certificate guide](https://github.com/robertzaage/GroBro/blob/main/CERTIFICATES.md).
 
 Some dataloggers (e.g. ShineWeLink, MIN TL-XH, MOD) are dropped by Mosquitto. For them use EMQX, see [troubleshooting](https://github.com/robertzaage/GroBro/blob/main/TROUBLESHOOTING.md#device-connects-but-mosquitto-drops-it).
 

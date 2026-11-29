@@ -23,13 +23,13 @@ Besides your Growatt devices GroBro adds a device called **GroBro**. Your Growat
 | Messages Received | Messages received from your devices since GroBro started |
 | Decode Errors | Messages GroBro could not process. If this keeps growing, please open an issue with a support bundle |
 | Started | When GroBro was started |
-| Broker Certificate | Only with TLS to the device broker: `ok`, `expires_soon` (less than 14 days), `expired`, `root_missing` (the broker doesn't send the root certificate, which Growatt devices need when set to a hostname) or `unreachable`. When all your devices are set to an IP address, it shows `ok`, because they don't check the certificate. Its attributes show the expiry, the certificate chain, the key type (RSA or ECDSA) and `verified_by_devices` |
+| Broker Certificate | Only with TLS to the device broker: `ok`, `expires_soon` (less than 14 days), `expired`, `self_signed` (devices set to a hostname reject it) or `unreachable`. When all your devices are set to an IP address, it shows `ok`, because they don't check the certificate. Its attributes show the expiry, the certificate chain, the key type (RSA or ECDSA) and `verified_by_devices` |
 | Update | Container only, with `UPDATE_CHECK=true`: shows when a new GroBro release is available, with a link to its release notes. Update the container yourself, the add-on gets its updates from Home Assistant |
 | Broker Certificate Expires | When the certificate of the device broker expires, e.g. for a reminder automation |
 | Create Support Bundle | Writes a support bundle, see [below](#support-bundle) |
 | Last Support Bundle | File name of the last support bundle |
 
-GroBro checks the certificate at start and every 12 hours, the same way your devices see it. A renewal that left out the root certificate shows up here before your devices disconnect.
+GroBro checks the certificate at start and every 12 hours, the same way your devices see it. An expiring certificate shows up here before your devices disconnect.
 
 If a device doesn't show up, check `Device Broker` and the `Devices` attributes first: when the device isn't listed there, it doesn't reach the broker and the problem is on the network or broker side (see [TROUBLESHOOTING.md](TROUBLESHOOTING.md)).
 
@@ -175,7 +175,7 @@ Devices with fault codes (inverters, SPF) have a `Fault` event entity: it fires 
 
 ## Dashboard examples
 
-Two dashboard views to start from: [balcony battery](docs/dashboards/balcony-battery.yaml) (NOAH, NEXA) and [inverter](docs/dashboards/inverter.yaml) (TL-XH, MIN, MOD, SPH). Replace `<serial>` with the serial of your device in lower case and paste the view in a dashboard (**Edit dashboard → three dots → Raw configuration editor**, under `views:`). If you renamed entities, adjust their IDs.
+Two dashboard views to start from: [balcony battery](docs/dashboards/balcony-battery.yaml) (NOAH, NEXA) and [inverter](docs/dashboards/inverter.yaml) (TL-XH, MIN, MOD, SPH). Replace `<serial>` with the serial of your device in lower case and paste the view in a dashboard (**Edit dashboard → three dots → Raw configuration editor**, under `views:`). The IDs follow the scheme of new installs, devices added by older GroBro versions may use IDs like `sensor.<serial>_ppv`, and renamed entities have their own. Adjust them where needed.
 
 ## Support bundle
 

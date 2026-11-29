@@ -1,8 +1,8 @@
 """Checks the TLS certificate the device broker presents, as the Growatt devices will see it.
 
-Growatt devices set to a hostname only connect when the broker sends a valid, complete chain
-including the root, and some dataloggers reject ECDSA keys. Devices set to an IP address don't
-verify the certificate at all. A renewal that breaks the chain disconnects every device,
+Growatt devices set to a hostname verify the certificate against the roots built into their
+firmware: a self-signed certificate is rejected, a chain from a public CA works without the root.
+Some dataloggers reject ECDSA keys. Devices set to an IP address don't verify the certificate. A renewal that breaks the chain disconnects every device,
 so GroBro shows the expiry, the chain and the key type on the GroBro device and warns early.
 
 Only the standard library is used. The chain needs Python 3.13 (`get_unverified_chain`), older
@@ -123,8 +123,8 @@ def evaluate(chain: list[CertificateInfo], complete: bool, now: datetime | None 
     root_included = chain[-1].self_signed if complete else None
     if days_left < 0:
         status = "expired"
-    elif complete and not root_included:
-        status = "root_missing"
+    elif leaf.self_signed:
+        status = "self_signed"
     elif days_left < EXPIRY_WARNING_DAYS:
         status = "expires_soon"
     else:

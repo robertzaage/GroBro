@@ -13,80 +13,20 @@ openssl req -x509 -newkey rsa:2048 -nodes -days 3650 -subj "/CN=grobro" \
 
 Use `fullchain.pem` as `certfile` and `privkey.pem` as `keyfile` in Mosquitto, then enter the IP address of your broker on your device (see [Point your device to the broker](CONFIGURATION.md#point-your-device-to-the-broker)).
 
-The connection is encrypted, but the device can't tell your broker from another device on your network that pretends to be it. Keep the logins on your broker. If you set a hostname instead, use a certificate with a complete chain as described below.
+The connection is encrypted, but the device can't tell your broker from another device on your network that pretends to be it. Keep the logins on your broker. If you set a hostname instead, you need a certificate from a public CA, see below.
 
-## Assembling a Complete Certificate Chain for TLS Verification
+## Broker set as a hostname
 
-When the broker is set as a hostname, Growatt devices are very strict when it comes to verifying TLS connections.
-These devices **require the full certificate chain**, from your server certificate all the way up to the trusted root certificate, in exactly the right order.
+Set to a hostname, Growatt devices verify the certificate against the root certificates built into their firmware (see the list below). A self-signed certificate or your own CA is rejected, even with the complete chain. A certificate from a public CA like Let's Encrypt works, and you don't need to add the root certificate: the device has it built in. This was tested on a NEO with a Let's Encrypt chain without the root and reported for a NOAH.
 
-If the chain is incomplete or incorrect, the device will refuse the connection—even if your certificate is technically valid and works fine in browsers.
-
-### The Problem
-
-When using Let's Encrypt certificates, the issued cert alone isn’t enough.
-Let’s Encrypt uses **intermediate CAs** and **root CAs** to sign your cert.
-The firmware may not have the full chain pre-installed, so you need to provide it explicitly.
-
-### Example Scenario
-
-Let’s say you’ve generated a certificate for `mqtt.example.com` via Let’s Encrypt. Check the chain your broker sends using `openssl`:
-
-```bash
-openssl s_client -showcerts -connect mqtt.example.com:7006
-```
-
-And you see this chain:
-1. Your server cert (CN=mqtt.example.com), issued by `E6`
-2. Intermediate CA: Let's Encrypt `E6`, issued by `ISRG Root X2`
-3. Root CA: `ISRG Root X2`
-
-### Required Chain
-
-To satisfy Growatt clients, you must provide a **fullchain.pem** that includes:
-1. Your certificate
-2. Intermediate certificate (`E6`)
-3. Root certificate (`ISRG Root X2`)
-
-![ISRG Hierarchy](./assets/isrg-hierarchy.png)
-*Let’s Encrypt Certificate Hierarchy as of June 2024, showing the relationship between root, intermediate, and subscriber certificates. Source: [letsencrypt.org/certificates](https://letsencrypt.org/certificates/)*
-
-### Step-by-Step: Building a Correct Chain
-
-1. **Get Your Certificate**
-   certbot creates `fullchain.pem` in `/etc/letsencrypt/live/<your-domain>/`. It already contains your certificate and the intermediate certificate, only the root is missing.
-
-2. **Find the Root of Your Chain**
-   Check which root issued the last certificate in `fullchain.pem`:
-   ```bash
-   openssl crl2pkcs7 -nocrl -certfile fullchain.pem | openssl pkcs7 -print_certs -noout
-   ```
-   The `issuer` of the last entry is your root, e.g. `ISRG Root X1` or `ISRG Root X2`.
-
-3. **Download the Matching Root Certificate**
-   ```bash
-   # ISRG Root X2 (ECDSA chains)
-   wget -O root.pem https://letsencrypt.org/certs/isrg-root-x2.pem
-   # ISRG Root X1 (RSA chains)
-   wget -O root.pem https://letsencrypt.org/certs/isrgrootx1.pem
-   ```
-
-4. **Create the Full Chain**
-   Append the root to your full chain:
-   ```bash
-   cat fullchain.pem root.pem > chain-full.pem
-   ```
-
-5. **Use the Full Chain**
-   Configure `chain-full.pem` as `certfile` in Mosquitto. Your Growatt device will now be able to verify the entire trust chain when connecting over TLS.
+Use the `fullchain.pem` your ACME client creates, e.g. certbot in `/etc/letsencrypt/live/<your-domain>/`. It contains your certificate and the intermediate certificate.
 
 ### Tips
 
-- Always verify the chain with `openssl s_client` after creating `chain-full.pem`. With TLS to the device broker, the `Broker Certificate` sensor of the GroBro device does this check every 12 hours.
-- Don't append a root that doesn't match your chain. If you're unsure, check the [Let’s Encrypt certificate list](https://letsencrypt.org/certificates/).
-- Renewed certificates may come from a different intermediate, so rebuild `chain-full.pem` after every renewal.
-- If the device is using a different root, make sure to follow the corresponding chain.
-- Some dataloggers were reported to reject ECDSA certificates (e.g. the ShineWeLink with a Let's Encrypt `E8` chain) and only connect with an RSA certificate (`R13` chain with `ISRG Root X1`). If the TLS handshake fails although the chain is complete, request an RSA certificate, e.g. with `certbot --key-type rsa`.
+- Check the chain your broker sends with `openssl s_client -showcerts -connect mqtt.example.com:7006`. It must contain at least your certificate and the intermediate. With TLS to the device broker, the `Broker Certificate` sensor of the GroBro device checks it every 12 hours.
+- Renewed certificates may come from a different intermediate. Make sure your broker picks up the new `fullchain.pem` after every renewal.
+- Some dataloggers were reported to reject ECDSA certificates (e.g. the ShineWeLink with a Let's Encrypt `E8` chain) and only connect with an RSA certificate (`R13` chain with `ISRG Root X1`). If the TLS handshake fails although the chain is fine, request an RSA certificate, e.g. with `certbot --key-type rsa`.
+- If a device still refuses the connection, append the root certificate of your chain as a last resort. The `issuer` of the last certificate in `fullchain.pem` names it, download it from the [Let's Encrypt certificate list](https://letsencrypt.org/certificates/) and run `cat fullchain.pem root.pem > chain-full.pem`.
 
 ## Supported Root Certificates
 

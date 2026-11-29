@@ -7,7 +7,7 @@ Some dataloggers (e.g. ShineWeLink, MIN TL-XH, MOD) are dropped by Mosquitto, us
 ## Setup
 
 1. Copy `.env.example` to `.env` and restrict its permissions (`chmod 600 .env`). Replace the example LAN address and hostname. Use an internal DNS record pointing your own certificate hostname to the LAN address. Keep the existing Growatt hostname unchanged.
-2. Install `chain-full.pem`, `root.pem` and `privkey.pem` in `mosquitto/certs/` as described in the [certificate guide](../../CERTIFICATES.md). Use the actual matching trust chain. Do not commit keys or password files.
+2. Install `fullchain.pem` and `privkey.pem` of a certificate from a public CA for your hostname in `mosquitto/certs/`, see the [certificate guide](../../CERTIFICATES.md). Do not commit keys or password files.
 3. Create the source broker password file interactively. Replace `DEVICE_SERIAL` with the actual MQTT username described in the [configuration guide](../../CONFIGURATION.md). Repeat without `-c` for each additional device. The device password is documented there. Use a separate strong password for the GroBro account.
 
 ```sh

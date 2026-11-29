@@ -59,9 +59,9 @@ Then [point your devices to the broker](#point-your-device-to-the-broker) with t
 
 ### Alternative: a hostname with a valid certificate
 
-If your devices should reach the broker by name, e.g. from outside your network, they verify the certificate and need the full chain including the root:
+If your devices should reach the broker by name, e.g. from outside your network, they verify the certificate and need one from a public CA:
 
-1. Get a certificate for a DynDNS address, e.g. with the DuckDNS add-on. It ends up in `/ssl/fullchain.pem` and `/ssl/privkey.pem`. Add the root as described in the [certificate guide](CERTIFICATES.md), then use these files in step 2.
+1. Get a certificate for a DynDNS address, e.g. with the DuckDNS add-on. It ends up in `/ssl/fullchain.pem` and `/ssl/privkey.pem`, use these files in step 2.
 2. Open port **7006** in your router and redirect it to your Home Assistant. Example on a FritzBox:
    ![Open the port](assets/example_setup_1.png)
    An open port makes your broker reachable from the internet, so only allow the logins from step 2. To stay local instead, let a DNS server (like AdGuard) rewrite your `*.duckdns.org` address to the IP of your Home Assistant, then you don't need the open port.
@@ -76,23 +76,14 @@ The [authenticated Docker Compose example](examples/authenticated-compose/README
 
 ### 1. Certificates
 
-You have a valid Let’s Encrypt certificate.
+If your devices use the IP address of the broker, create a self-signed certificate (see [Certificates](CERTIFICATES.md#broker-set-as-an-ip-address)):
 
-You have the following files:
-- `fullchain.pem` – contains server + intermediate certificates
-- `privkey.pem` – your private key
-
-These are usually located in `/etc/letsencrypt/live/<your-domain>/`
-
-Growatt devices need the full trust chain including the root. Check which root your certificate chains to in the [Certificates Guide](CERTIFICATES.md), for an ISRG Root X2 chain it looks like this:
 ```bash
-curl -o root.pem https://letsencrypt.org/certs/isrg-root-x2.pem
-cat fullchain.pem root.pem > chain-full.pem
+openssl req -x509 -newkey rsa:2048 -nodes -days 3650 -subj "/CN=grobro" \
+  -keyout privkey.pem -out fullchain.pem
 ```
 
-So now you have:
-- `chain-full.pem` (cert chain including ISRG Root X2 certificate)
-- `privkey.pem` (private key)
+If they use a hostname, take the `fullchain.pem` and `privkey.pem` of a certificate from a public CA, e.g. from certbot in `/etc/letsencrypt/live/<your-domain>/` (see [Certificates](CERTIFICATES.md#broker-set-as-a-hostname)).
 
 ### 2. Mosquitto TLS configuration
 
@@ -102,9 +93,8 @@ Create a Mosquitto config file:
 listener 7006
 
 # Path to certs and key
-certfile /mosquitto/certs/chain-full.pem
+certfile /mosquitto/certs/fullchain.pem
 keyfile /mosquitto/certs/privkey.pem
-cafile /mosquitto/certs/root.pem
 
 # Allow anonymous connections
 allow_anonymous true
@@ -118,9 +108,8 @@ Make sure your volume mounts place the certs and config properly:
 ├── config
 │   └── mosquitto.conf
 ├── certs
-│   ├── chain-full.pem
-│   ├── privkey.pem
-│   └── root.pem
+│   ├── fullchain.pem
+│   └── privkey.pem
 ```
 
 Now run the Mosquitto container like this and check the logs for any errors:

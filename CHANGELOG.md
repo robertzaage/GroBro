@@ -6,10 +6,11 @@
 + NEXA: a hidden `Stacked NOAH PV Power` sensor shows the PV of stacked NOAHs, which the NEXA only reports as part of its total. This is experimental (#243)
 + New [register maps](https://robertzaage.github.io/GroBro/registers/) site listing every value and control per device
 + Simpler setup without a domain or open port: devices set to the IP address of the broker accept any certificate, so the configuration guide now uses a self-signed one
++ The certificate guide is updated after tests on a NEO: with a hostname a certificate from a public CA is needed, but adding the root certificate is not
 
 ### Bug Fixes
 + The daily energy of a NEO without cloud now resets every day: with `AUTO_TIME_SYNC`, GroBro sets the clock of a device as soon as it sends again after a pause, e.g. in the morning (#87)
-+ The `Broker Certificate` sensor no longer warns about a missing root or an expiring certificate when all devices are set to the IP address of the broker, they don't check the certificate then
++ The `Broker Certificate` sensor no longer warns about a missing root certificate, the devices have it built in. It warns about a self-signed certificate instead, and not at all when all devices use the IP address of the broker, they don't check the certificate then
 + Fixed the log filling up with `Parsing GrowattModbusBlock` and `'NoneType' object has no attribute 'size'` warnings for messages GroBro can't read
 
 ## v3.1.0
