@@ -437,9 +437,8 @@ Docker tags:
 
 | Tool | Path | Purpose |
 |------|------|---------|
-| `grocli` | `grobro/tools/grocli.py` | Send commands (charge limit, output limit, slots, power set) to devices via MQTT |
 | `release_version` | `grobro/tools/release_version.py` | Sets the version in `config.yaml`, used by `release.yml` |
-| `reg_msg_decoder` | `grobro/tools/reg_msg_decoder.py` | Decode captured binary dumps — descrambles, identifies message type, parses payload |
+| `register_docs` | `grobro/tools/register_docs.py` | Generates the register pages of the docs site from the JSON maps |
 
 ### Versioning and releases
 
@@ -495,8 +494,8 @@ For example, a message on topic `c/33/QMN000ABC1D2E3FG` is saved as:
 /config/dump/c/33/QMN000ABC1D2E3FG/1700123456789.bin
 ```
 
-Because the payload is saved before unscrambling, you must call `unscramble()` on the
-file contents before parsing. The `reg_msg_decoder` tool handles this automatically.
+Because the payload is saved before unscrambling, call `grobro.grobro.parser.unscramble()` on the
+file contents before parsing.
 
 ### Testing with a second broker
 
