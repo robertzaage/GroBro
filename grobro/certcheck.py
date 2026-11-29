@@ -1,7 +1,8 @@
 """Checks the TLS certificate the device broker presents, as the Growatt devices will see it.
 
-Growatt devices only connect when the broker sends a valid, complete chain including the root,
-and some dataloggers reject ECDSA keys. A renewal that breaks the chain disconnects every device,
+Growatt devices set to a hostname only connect when the broker sends a valid, complete chain
+including the root, and some dataloggers reject ECDSA keys. A NEO set to an IP address doesn't
+verify the certificate at all. A renewal that breaks the chain disconnects every device,
 so GroBro shows the expiry, the chain and the key type on the GroBro device and warns early.
 
 Only the standard library is used. The chain needs Python 3.13 (`get_unverified_chain`), older

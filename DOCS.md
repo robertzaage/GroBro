@@ -10,6 +10,8 @@ Growatt devices only connect to a broker **with TLS** and a **complete certifica
 2. In the Mosquitto add-on, add one login per device: the serial number as user name and `Growatt` as password. Add a separate login for GroBro.
 3. Let Mosquitto listen with TLS on port 7006, see the [example setup](https://github.com/robertzaage/GroBro/blob/main/CONFIGURATION.md#path-a-home-assistant-add-on).
 
+For a NEO it's simpler: set it to the IP address of your Home Assistant and it accepts any certificate, also a self-signed one, see the [certificate guide](https://github.com/robertzaage/GroBro/blob/main/CERTIFICATES.md#neo-broker-set-as-an-ip-address).
+
 Some dataloggers (e.g. ShineWeLink, MIN TL-XH, MOD) are dropped by Mosquitto. For them use EMQX, see [troubleshooting](https://github.com/robertzaage/GroBro/blob/main/TROUBLESHOOTING.md#device-connects-but-mosquitto-drops-it).
 
 ## Configuration
