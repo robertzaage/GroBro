@@ -1,3 +1,5 @@
+## v3.2.0
+
 ### New Features
 + Blueprints for zero export, smart meter readings and fault notifications, and dashboard examples for balcony batteries and inverters
 + A `Fault` event entity for inverters and SPF devices, for automations that react to faults, warnings and cleared faults
