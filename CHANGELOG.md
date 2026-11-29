@@ -15,6 +15,7 @@
 + The datalogger settings (update interval, MQTT host and port, system time) show their values as soon as a device connects, instead of `unknown` until `Read All Values`
 + Fixed the `Power factor` of NEO, TL-XH and MOD inverters showing values like 19967 instead of 0.9967
 + Fixed the log filling up with `Parsing GrowattModbusBlock` and `'NoneType' object has no attribute 'size'` warnings for messages GroBro can't read
++ NEXA and other devices confirm a written setting, the control now shows the confirmed value right away instead of logging the confirmation as unknown message (#259)
 
 ## v3.1.0
 

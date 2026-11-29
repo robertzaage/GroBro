@@ -11,6 +11,7 @@ from grobro.ha.commands import make_modbus_command
 from grobro.ha.discovery import iter_command_registers
 from grobro.ha.state import (
     _BAT_SLOTS,
+    _LAST_BAT_LAYOUT,
     _LAST_BAT_MOVES,
     _MAX_BAT_CACHE,
     _detect_bat_count,
@@ -1260,6 +1261,7 @@ class TestKeepBatteryPosition:
     def setup_method(self):
         _BAT_SLOTS.clear()
         _LAST_BAT_MOVES.clear()
+        _LAST_BAT_LAYOUT.clear()
 
     def _publish(self, client, payload):
         client.publish_input_register(HomeAssistantInputRegister(device_id=self.DEVICE, payload=payload))
@@ -1269,11 +1271,16 @@ class TestKeepBatteryPosition:
         with patch("grobro.settings.KEEP_BATTERY_POSITION", True):
             state = self._publish(ha_client, {"bat2_ser_part_1": "SN002", "bat_2_soc_pct": 10, "bat3_ser_part_1": "SN003", "bat_3_soc_pct": 20})
             assert (state["bat2_serial"], state["bat_2_soc_pct"], state["bat_3_soc_pct"]) == ("SN002", 10, 20)
-            # SN002 dropped out, the NOAH reports SN003 as battery 2
-            state = self._publish(ha_client, {"bat2_ser_part_1": "SN003", "bat_2_soc_pct": 20, "bat3_ser_part_1": "", "bat_3_soc_pct": 0})
+            # SN002 dropped out, the NOAH reports SN003 as battery 2. The first frame after a change is held back.
+            moved = {"bat2_ser_part_1": "SN003", "bat_2_soc_pct": 20, "bat3_ser_part_1": "", "bat_3_soc_pct": 0}
+            state = self._publish(ha_client, moved)
+            assert (state["bat2_serial"], state["bat_2_soc_pct"], state["bat_3_soc_pct"]) == ("SN002", 10, 20)
+            state = self._publish(ha_client, moved)
             assert state["bat3_serial"] == "SN003"
             assert state["bat_3_soc_pct"] == 20
-            assert "bat_2_soc_pct" not in state
+            # The empty slot becomes unknown instead of keeping its last value
+            assert state["bat_2_soc_pct"] is None
+            assert state["bat2_serial"] is None
 
     def test_positions_stay_as_reported_without_the_option(self, ha_client):
         state = self._publish(ha_client, {"bat2_ser_part_1": "SN003", "bat_2_soc_pct": 20})
@@ -1287,9 +1294,10 @@ def test_nexa_packs_keep_their_slots_257(ha_client):
     topic = f"homeassistant/grobro/{device}/state"
     _BAT_SLOTS.clear()
     _LAST_BAT_MOVES.clear()
+    _LAST_BAT_LAYOUT.clear()
 
-    def publish(packs):
-        payload = {"batteryPackageQuantity": len([p for p in packs if p[0]])}
+    def publish(packs, count=None):
+        payload = {"batteryPackageQuantity": len([p for p in packs if p[0]]) if count is None else count}
         for n, (serial, soc) in enumerate(packs, start=1):
             payload[f"battery{n}Serial"] = serial
             payload[f"battery{n}Soc"] = soc
@@ -1300,9 +1308,13 @@ def test_nexa_packs_keep_their_slots_257(ha_client):
     with patch("grobro.settings.KEEP_BATTERY_POSITION", True):
         nexa, a, b = ("0HVR000TEST0257", 42), ("0PVP000PACKA001", 17), ("0PVP000PACKB002", 48)
         assert publish([nexa, a, b]) == {1: nexa, 2: a, 3: b}
-        # Pack A switched off: the NEXA moves B up and leaves block 3 empty
+        # Pack A switched off: the NEXA moves B up and leaves block 3 empty. It moves the data one
+        # frame before the serial, these frames keep the last values.
+        assert publish([nexa, (a[0], b[1]), ("", 0)], count=2) == {1: nexa, 2: a, 3: b}
+        assert publish([nexa, b, ("", 0)]) == {1: nexa, 2: a, 3: b}
         assert publish([nexa, b, ("", 0)]) == {1: nexa, 2: (None, None), 3: b}
         # Pack A back, now registered after B
+        assert publish([nexa, b, a]) == {1: nexa, 2: (None, None), 3: b}
         assert publish([nexa, b, a]) == {1: nexa, 2: a, 3: b}
 
 class TestStatusSummary:

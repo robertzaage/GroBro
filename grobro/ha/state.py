@@ -26,6 +26,7 @@ _BAT_COUNT_UNKNOWN: set[str] = set()
 # KEEP_BATTERY_POSITION: the slot every battery pack keeps, by its serial, per device
 _BAT_SLOTS: dict[str, dict[str, int]] = {}
 _LAST_BAT_MOVES: dict[str, dict[int, int]] = {}
+_LAST_BAT_LAYOUT: dict[str, tuple] = {}
 _BAT_KEY = re.compile(r"^(battery|bat_?)(\d+)")
 
 
@@ -256,12 +257,14 @@ def _pack_serial(payload: dict, position: int) -> str:
     return ""
 
 
-def _keep_battery_positions(device_id: str, known_registers, payload: dict, absent_keys: set[str]) -> bool:
+def _keep_battery_positions(
+    device_id: str, known_registers, payload: dict, absent_keys: set[str], last_state: str | None = None
+) -> bool:
     """KEEP_BATTERY_POSITION: publish every pack in the slot it had first, by its serial.
 
     NOAH and NEXA number stacked packs in the order they register and close gaps when one drops
     out (#196, #257). Positions without a serial register (the NOAH head unit) never move. A slot
-    whose pack is offline gets no values. Returns whether a new pack got a slot.
+    whose pack is offline gets unknown values. Returns whether a new pack got a slot.
     """
     serial_positions = _serial_slots(known_registers)
     if not serial_positions:
@@ -269,6 +272,31 @@ def _keep_battery_positions(device_id: str, known_registers, payload: dict, abse
     serials = {n: _pack_serial(payload, n) for n in serial_positions}
     if not any(serials.values()):
         return False
+
+    def pack_position(key: str) -> int | None:
+        match = _BAT_KEY.match(key)
+        if not match or _get_bat_number(key) != int(match.group(2)):
+            return None
+        position = int(match.group(2))
+        return position if position in serial_positions else None
+
+    # When packs come or go, the NEXA moves the data registers one frame before the serials (#257).
+    # The pack values of such a frame can't be trusted, the last published ones are kept instead.
+    layout = (payload.get("batteryPackageQuantity"), tuple(serials[n] for n in sorted(serials)))
+    previous_layout = _LAST_BAT_LAYOUT.get(device_id)
+    _LAST_BAT_LAYOUT[device_id] = layout
+    if previous_layout is not None and previous_layout != layout and last_state:
+        try:
+            previous = json.loads(last_state)
+        except ValueError:
+            previous = {}
+        for key in [key for key in payload if pack_position(key)]:
+            del payload[key]
+            absent_keys.discard(key)
+        payload.update({key: value for key, value in previous.items() if pack_position(key)})
+        return False
+
+    templates = {(m.group(1), key[m.end(2):]) for key in payload if pack_position(key) and (m := _BAT_KEY.match(key))}
     slots = _BAT_SLOTS.setdefault(device_id, {})
     used = set(slots.values()) | {n for n in range(1, 5) if n not in serial_positions}
     added = False
@@ -306,6 +334,10 @@ def _keep_battery_positions(device_id: str, known_registers, payload: dict, abse
             if new_key is not None:
                 remapped[new_key] = value
     payload.update(remapped)
+    # A slot without its pack gets unknown values, otherwise Home Assistant keeps the last state
+    for slot in serial_positions - set(moves.values()):
+        for prefix, suffix in templates:
+            payload.setdefault(f"{prefix}{slot}{suffix}", None)
     new_absent = {renamed(key) for key in absent_keys}
     absent_keys.clear()
     absent_keys.update(key for key in new_absent if key)
@@ -363,14 +395,16 @@ class StateMixin(ClientState):
         if settings.FILTER_DATA_GLITCHES and known_registers:
             self._filter_energy_glitches(device_id, payload, known_registers)
         _combine_battery_serials(payload)
-        if settings.KEEP_BATTERY_POSITION and _keep_battery_positions(device_id, known_registers, payload, absent_keys):
+        topic = f"{settings.HA_BASE_TOPIC}/grobro/{device_id}/state"
+        if settings.KEEP_BATTERY_POSITION and _keep_battery_positions(
+            device_id, known_registers, payload, absent_keys, self._last_states.get(topic)
+        ):
             self._save_value_cache(device_id)
 
         if settings.KEEP_LAST_VALUES:
             self._fill_in_last_values(device_id, known_registers, state.payload, payload, absent_keys, effective_max_bat)
         self._maybe_save_value_cache(device_id)
 
-        topic = f"{settings.HA_BASE_TOPIC}/grobro/{device_id}/state"
         state_str = json.dumps(payload, separators=(",", ":"))
         # Also used when Home Assistant restarts, see _republish_after_ha_restart
         self._last_states[topic] = state_str
