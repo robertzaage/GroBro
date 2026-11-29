@@ -93,6 +93,8 @@ class Client(DiscoveryMixin, StateMixin, ValueCacheMixin, CommandsMixin, BridgeM
         self._client.on_disconnect = self._on_disconnect
 
         self._discovery_payload_cache: dict[str, str] = {}
+        # Devices whose legacy per-entity discovery was already migrated, see _publish_device_discovery
+        self._migrated_devices: set[str] = set()
         # Firmware versions of NOAH and NEXA devices, see compose_combined_firmware
         self._combined_firmware_versions: dict[str, str] = {}
         # Last published holding register values, needed to update packed registers
@@ -200,6 +202,8 @@ class Client(DiscoveryMixin, StateMixin, ValueCacheMixin, CommandsMixin, BridgeM
     def _on_connect(self, client, userdata, flags, reason_code, properties):
         self._connected = not getattr(reason_code, "is_failure", False)
         LOG.info(f"Connected to HA MQTT server with result code {reason_code}")
+        # A restarted broker may have lost the retained migration stubs, send them once more
+        self._migrated_devices.clear()
         self._client.publish(settings.BRIDGE_AVAILABILITY_TOPIC, "online", retain=True)
         self._client.subscribe(settings.HA_STATUS_TOPIC)
         self._subscribe_commands()
