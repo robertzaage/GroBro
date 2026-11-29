@@ -39,19 +39,20 @@ All values and controls per device are listed in the [register maps](https://rob
 **Local first**
 - Works without the Growatt Cloud, optionally forwards to it so the ShinePhone app keeps working
 - Runs as Home Assistant add-on or as container
+- No domain or open port needed: with the IP address of your broker, a self-signed certificate is enough
 - Optional TLS certificate verification for the MQTT connections
 
 **Home Assistant**
 - MQTT auto-discovery, sensors split into measurements, diagnostics and configuration
-- Combined `Status` sensor with the derating reason, fault and warning texts, e.g. `Normal – Grid voltage high`
+- Combined `Status` sensor with the derating reason, fault and warning texts, e.g. `Normal – Grid voltage high`, and a `Fault` event for automations
 - Devices come back with their last values and settings right after a Home Assistant restart and become unavailable when GroBro stops
 - Smart meter readings reported by NOAH and NEXA (e.g. EcoTracker, Shelly) as sensors
-- Optionally keeps the last known values of disconnected batteries, also across restarts
+- Optionally keeps the last known values of disconnected batteries, also across restarts, and every stacked battery pack in its slot
 
 **Control**
 - Output power, charge and discharge limits, time slots, export limit, the inverter power switch and more. Battery controls for TL-XH, MOD, SPH and SPF are experimental
 - Reads all settings periodically if you like, so controls always show the current value
-- Optional automatic clock sync
+- Optional automatic clock sync, so daily energy also resets without the Growatt Cloud
 - Blueprints for zero export, smart meter readings and fault notifications, and dashboard examples
 - Smart Mode of NOAH and NEXA with the meter you already have: straight from MQTT (e.g. Shelly, Tasmota) or from Home Assistant (experimental)
 
@@ -68,7 +69,7 @@ Example of a Growatt NEO 800M-X sending its data to Home Assistant:
 
 ## Setup Instructions
 
-1. Set up an MQTT broker **with TLS** (Mosquitto, or EMQX for dataloggers Mosquitto rejects)
+1. Set up an MQTT broker **with TLS** (Mosquitto, or EMQX for dataloggers Mosquitto rejects). If your devices use its IP address, a self-signed certificate is enough
 2. Configure your Growatt device to send its data to this broker
 3. Run GroBro as Home Assistant add-on or container
 
