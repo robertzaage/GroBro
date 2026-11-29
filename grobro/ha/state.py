@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 
 from grobro import settings
 from grobro.ha.base import ClientState
@@ -22,8 +23,10 @@ LOG = logging.getLogger(__name__)
 _MAX_BAT_CACHE: dict[str, int] = {}
 # Devices whose payloads don't tell the battery count, all four are kept for them
 _BAT_COUNT_UNKNOWN: set[str] = set()
-# Battery serials per position, for KEEP_BATTERY_POSITION
-_LAST_BAT_SERIALS: dict[str, dict[int, str]] = {}
+# KEEP_BATTERY_POSITION: the slot every battery pack keeps, by its serial, per device
+_BAT_SLOTS: dict[str, dict[str, int]] = {}
+_LAST_BAT_MOVES: dict[str, dict[int, int]] = {}
+_BAT_KEY = re.compile(r"^(battery|bat_?)(\d+)")
 
 
 def _detect_bat_count(payload: dict) -> int:
@@ -235,24 +238,82 @@ def _combine_battery_serials(payload: dict):
             payload.pop(f"bat{bat_num}_serial", None)
 
 
-def _check_battery_positions(device_id: str, payload: dict):
-    """KEEP_BATTERY_POSITION: warn when a battery moved to another position."""
-    current_serials: dict[int, str] = {}
-    for bat_num in range(1, 5):
-        # NOAH: combined bat2-4 serials, NEXA: the serial of every pack block
-        for key in (f"bat{bat_num}_serial", f"battery{bat_num}Serial"):
-            if payload.get(key):
-                current_serials[bat_num] = str(payload[key])
-    prev_serials = _LAST_BAT_SERIALS.get(device_id, {})
-    if prev_serials and current_serials:
-        for pos, serial in current_serials.items():
-            for prev_pos, prev_serial in prev_serials.items():
-                if serial == prev_serial and pos != prev_pos:
-                    LOG.warning(
-                        "Battery %s moved from Bat%d to Bat%d for device %s — inverter re-enumeration detected",
-                        serial, prev_pos, pos, device_id,
-                    )
-    _LAST_BAT_SERIALS[device_id] = current_serials
+def _serial_slots(known_registers) -> set[int]:
+    """Battery positions that report a pack serial: NOAH bat2-4, NEXA battery1-4."""
+    slots = set()
+    for name in known_registers.input_registers if known_registers else ():
+        match = re.fullmatch(r"bat(\d+)_ser_part_1|battery(\d+)Serial", name)
+        if match:
+            slots.add(int(match.group(1) or match.group(2)))
+    return slots
+
+
+def _pack_serial(payload: dict, position: int) -> str:
+    for key in (f"bat{position}_serial", f"battery{position}Serial"):
+        value = payload.get(key)
+        if isinstance(value, str) and value.strip():
+            return value.strip()
+    return ""
+
+
+def _keep_battery_positions(device_id: str, known_registers, payload: dict, absent_keys: set[str]) -> bool:
+    """KEEP_BATTERY_POSITION: publish every pack in the slot it had first, by its serial.
+
+    NOAH and NEXA number stacked packs in the order they register and close gaps when one drops
+    out (#196, #257). Positions without a serial register (the NOAH head unit) never move. A slot
+    whose pack is offline gets no values. Returns whether a new pack got a slot.
+    """
+    serial_positions = _serial_slots(known_registers)
+    if not serial_positions:
+        return False
+    serials = {n: _pack_serial(payload, n) for n in serial_positions}
+    if not any(serials.values()):
+        return False
+    slots = _BAT_SLOTS.setdefault(device_id, {})
+    used = set(slots.values()) | {n for n in range(1, 5) if n not in serial_positions}
+    added = False
+    for position, serial in sorted(serials.items()):
+        if serial and serial not in slots:
+            free = [n for n in sorted(serial_positions) if n not in used]
+            slot = position if position not in used else (free[0] if free else None)
+            if slot is None:
+                LOG.warning("No free slot for battery %s of %s, keeping its position %d", serial, device_id, position)
+                continue
+            slots[serial] = slot
+            used.add(slot)
+            added = True
+    # Reported position -> slot. Positions with an empty serial are empty slots and dropped.
+    moves = {n: n for n in range(1, 5) if n not in serial_positions}
+    moves.update({n: slots[s] for n, s in serials.items() if s in slots})
+    if moves != _LAST_BAT_MOVES.get(device_id):
+        _LAST_BAT_MOVES[device_id] = moves
+        moved = {n: t for n, t in moves.items() if n != t}
+        if moved:
+            LOG.info("Keeping battery positions of %s: reported %s", device_id, ", ".join(f"Bat{n} as Bat{t}" for n, t in sorted(moved.items())))
+
+    def renamed(key: str) -> str | None:
+        match = _BAT_KEY.match(key)
+        if not match or _get_bat_number(key) != int(match.group(2)):
+            return key
+        target = moves.get(int(match.group(2)))
+        return None if target is None else f"{match.group(1)}{target}{key[match.end(2):]}"
+
+    remapped = {}
+    for key in list(payload):
+        new_key = renamed(key)
+        if new_key != key:
+            value = payload.pop(key)
+            if new_key is not None:
+                remapped[new_key] = value
+    payload.update(remapped)
+    new_absent = {renamed(key) for key in absent_keys}
+    absent_keys.clear()
+    absent_keys.update(key for key in new_absent if key)
+    return added
+
+
+def keeps_battery_positions(device_id: str) -> bool:
+    return settings.KEEP_BATTERY_POSITION and bool(_BAT_SLOTS.get(device_id))
 
 
 class StateMixin(ClientState):
@@ -302,8 +363,8 @@ class StateMixin(ClientState):
         if settings.FILTER_DATA_GLITCHES and known_registers:
             self._filter_energy_glitches(device_id, payload, known_registers)
         _combine_battery_serials(payload)
-        if settings.KEEP_BATTERY_POSITION:
-            _check_battery_positions(device_id, payload)
+        if settings.KEEP_BATTERY_POSITION and _keep_battery_positions(device_id, known_registers, payload, absent_keys):
+            self._save_value_cache(device_id)
 
         if settings.KEEP_LAST_VALUES:
             self._fill_in_last_values(device_id, known_registers, state.payload, payload, absent_keys, effective_max_bat)

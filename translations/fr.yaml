@@ -67,7 +67,7 @@ configuration:
     description: "Fuseau horaire local, p. ex. Europe/Berlin. Utilisé pour l'heure des journaux et pour l'heure que Sync Time et la synchronisation automatique envoient à vos appareils."
   KEEP_BATTERY_POSITION:
     name: KEEP_BATTERY_POSITION
-    description: "GroBro suit les numéros de série des batteries NOAH et NEXA et journalise un avertissement si une batterie change de position. Désactivé par défaut."
+    description: "Chaque batterie NOAH ou NEXA garde sa position (Battery 2, 3, ...) selon son numéro de série, même si l'appareil renumérote les batteries après une coupure. Expérimental. Désactivé par défaut."
   PUBLISH_SENSORS_RETAINED:
     name: PUBLISH_SENSORS_RETAINED
     description: "Publie les états des capteurs en messages MQTT retenus, ils sont ainsi restaurés après un redémarrage du broker MQTT ou de GroBro. Les redémarrages de Home Assistant sont gérés sans cette option. Désactivé par défaut."

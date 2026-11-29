@@ -1,5 +1,4 @@
 import json
-import logging
 import os
 from unittest.mock import MagicMock, patch
 
@@ -11,7 +10,8 @@ from grobro.ha.client import Client
 from grobro.ha.commands import make_modbus_command
 from grobro.ha.discovery import iter_command_registers
 from grobro.ha.state import (
-    _LAST_BAT_SERIALS,
+    _BAT_SLOTS,
+    _LAST_BAT_MOVES,
     _MAX_BAT_CACHE,
     _detect_bat_count,
     _get_bat_number,
@@ -1253,70 +1253,57 @@ class TestCombinedSerial:
         assert any("Bat4 Serial" in n for n in cmp_names)
 
 
-class TestBatteryPositionWatch:
+class TestKeepBatteryPosition:
+    DEVICE = "0PVP0000TEST0001"
+    TOPIC = f"homeassistant/grobro/{DEVICE}/state"
+
     def setup_method(self):
-        _LAST_BAT_SERIALS.clear()
+        _BAT_SLOTS.clear()
+        _LAST_BAT_MOVES.clear()
 
-    def test_position_change_detected(self, ha_client, caplog):
-        caplog.set_level(logging.WARNING)
+    def _publish(self, client, payload):
+        client.publish_input_register(HomeAssistantInputRegister(device_id=self.DEVICE, payload=payload))
+        return json.loads(next(c.args[1] for c in reversed(client._client.publish.call_args_list) if c.args[0] == self.TOPIC))
+
+    def test_noah_pack_keeps_its_slot(self, ha_client):
         with patch("grobro.settings.KEEP_BATTERY_POSITION", True):
-            # First call: SN002 at Bat2, SN003 at Bat3
-            state1 = HomeAssistantInputRegister(
-                device_id="0PVP0000TEST0001",
-                payload={"bat2_ser_part_1": "SN002", "bat3_ser_part_1": "SN003"},
-            )
-            ha_client.publish_input_register(state1)
-            caplog.clear()
+            state = self._publish(ha_client, {"bat2_ser_part_1": "SN002", "bat_2_soc_pct": 10, "bat3_ser_part_1": "SN003", "bat_3_soc_pct": 20})
+            assert (state["bat2_serial"], state["bat_2_soc_pct"], state["bat_3_soc_pct"]) == ("SN002", 10, 20)
+            # SN002 dropped out, the NOAH reports SN003 as battery 2
+            state = self._publish(ha_client, {"bat2_ser_part_1": "SN003", "bat_2_soc_pct": 20, "bat3_ser_part_1": "", "bat_3_soc_pct": 0})
+            assert state["bat3_serial"] == "SN003"
+            assert state["bat_3_soc_pct"] == 20
+            assert "bat_2_soc_pct" not in state
 
-            # Second call: SN003 now at Bat2 (moved from Bat3)
-            state2 = HomeAssistantInputRegister(
-                device_id="0PVP0000TEST0001",
-                payload={"bat2_ser_part_1": "SN003"},
-            )
-            ha_client.publish_input_register(state2)
+    def test_positions_stay_as_reported_without_the_option(self, ha_client):
+        state = self._publish(ha_client, {"bat2_ser_part_1": "SN003", "bat_2_soc_pct": 20})
+        assert state["bat_2_soc_pct"] == 20
+        assert not _BAT_SLOTS
 
-        assert "SN003" in caplog.text
-        assert "Bat3" in caplog.text
-        assert "Bat2" in caplog.text
-        assert "re-enumeration" in caplog.text
 
-    def test_no_warning_stable_positions(self, ha_client, caplog):
-        caplog.set_level(logging.WARNING)
-        with patch("grobro.settings.KEEP_BATTERY_POSITION", True):
-            state1 = HomeAssistantInputRegister(
-                device_id="0PVP0000TEST0001",
-                payload={"bat2_ser_part_1": "SN002", "bat3_ser_part_1": "SN003"},
-            )
-            ha_client.publish_input_register(state1)
-            caplog.clear()
+def test_nexa_packs_keep_their_slots_257(ha_client):
+    """The swap from #257 (serials anonymized): pack B drops out and comes back before pack A."""
+    device = "0HVR000TEST0257"
+    topic = f"homeassistant/grobro/{device}/state"
+    _BAT_SLOTS.clear()
+    _LAST_BAT_MOVES.clear()
 
-            state2 = HomeAssistantInputRegister(
-                device_id="0PVP0000TEST0001",
-                payload={"bat2_ser_part_1": "SN002", "bat3_ser_part_1": "SN003"},
-            )
-            ha_client.publish_input_register(state2)
+    def publish(packs):
+        payload = {"batteryPackageQuantity": len([p for p in packs if p[0]])}
+        for n, (serial, soc) in enumerate(packs, start=1):
+            payload[f"battery{n}Serial"] = serial
+            payload[f"battery{n}Soc"] = soc
+        ha_client.publish_input_register(HomeAssistantInputRegister(device_id=device, payload=payload))
+        state = json.loads(next(c.args[1] for c in reversed(ha_client._client.publish.call_args_list) if c.args[0] == topic))
+        return {n: (state.get(f"battery{n}Serial"), state.get(f"battery{n}Soc")) for n in range(1, 4)}
 
-        assert "moved" not in caplog.text
-        assert "re-enumeration" not in caplog.text
-
-    def test_disabled_by_default(self, ha_client, caplog):
-        caplog.set_level(logging.WARNING)
-        state1 = HomeAssistantInputRegister(
-            device_id="0PVP0000TEST0001",
-            payload={"bat2_ser_part_1": "SN002", "bat3_ser_part_1": "SN003"},
-        )
-        ha_client.publish_input_register(state1)
-        caplog.clear()
-
-        state2 = HomeAssistantInputRegister(
-            device_id="0PVP0000TEST0001",
-            payload={"bat2_ser_part_1": "SN003"},
-        )
-        ha_client.publish_input_register(state2)
-
-        assert "moved" not in caplog.text
-        assert "re-enumeration" not in caplog.text
-
+    with patch("grobro.settings.KEEP_BATTERY_POSITION", True):
+        nexa, a, b = ("0HVR000TEST0257", 42), ("0PVP000PACKA001", 17), ("0PVP000PACKB002", 48)
+        assert publish([nexa, a, b]) == {1: nexa, 2: a, 3: b}
+        # Pack A switched off: the NEXA moves B up and leaves block 3 empty
+        assert publish([nexa, b, ("", 0)]) == {1: nexa, 2: (None, None), 3: b}
+        # Pack A back, now registered after B
+        assert publish([nexa, b, a]) == {1: nexa, 2: a, 3: b}
 
 class TestStatusSummary:
     @pytest.mark.parametrize(
@@ -1721,19 +1708,6 @@ def test_stacked_noah_pv_power():
     assert stacked_pv_power({k: v for k, v in payload.items() if k != "pv2Current"}) is None
 
 
-def test_nexa_pack_serials_and_position_warning(caplog):
-    """NEXA renumbers stacked packs when one drops out, values from #257 (serials anonymized)."""
-    from grobro.ha.state import _check_battery_positions
-    device = "0HVR000TEST0257"
-    before = {"battery1Serial": "0HVR000TEST0257", "battery2Serial": "0PVP000PACKA001", "battery3Serial": "0PVP000PACKB002"}
-    after = {"battery1Serial": "0HVR000TEST0257", "battery2Serial": "0PVP000PACKB002", "battery3Serial": "0PVP000PACKA001"}
-    _check_battery_positions(device, before)
-    with caplog.at_level("WARNING"):
-        _check_battery_positions(device, after)
-    assert "moved from Bat2 to Bat3" in caplog.text
-    assert "moved from Bat3 to Bat2" in caplog.text
-
-
 def test_nexa_pack_serial_registers():
     from grobro.model.growatt_registers import KNOWN_NEXA_REGISTERS
     regs = KNOWN_NEXA_REGISTERS.input_registers
@@ -1782,3 +1756,16 @@ def test_config_message_fills_datalogger_settings(ha_client):
     assert published["homeassistant/config/grobro/QMN000ABC1D2E3FG/4/get"] == "5"
     assert published["homeassistant/config/grobro/QMN000ABC1D2E3FG/19/get"] == "mqtt.example.com"
     assert "secret" not in published.values()
+
+
+def test_battery_slots_survive_a_restart(mock_mqtt, _tmp_config_dir):
+    from grobro.ha.state import _BAT_SLOTS
+    _BAT_SLOTS.clear()
+    _BAT_SLOTS["0HVR000TEST0257"] = {"0PVP000PACKA001": 2, "0PVP000PACKB002": 3}
+    with patch("grobro.ha.client.os.listdir", return_value=[]):
+        client = Client(MQTTConfig(host="localhost", port=1883))
+    client._save_value_cache("0HVR000TEST0257")
+    _BAT_SLOTS.clear()
+    client._load_value_cache(["state_cache_0HVR000TEST0257.json"])
+    assert _BAT_SLOTS["0HVR000TEST0257"] == {"0PVP000PACKA001": 2, "0PVP000PACKB002": 3}
+    _BAT_SLOTS.clear()

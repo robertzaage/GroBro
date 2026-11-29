@@ -67,7 +67,7 @@ configuration:
     description: "Your local timezone, e.g. Europe/Berlin. Used for log timestamps and for the time that Sync Time and the automatic time sync send to your devices."
   KEEP_BATTERY_POSITION:
     name: KEEP_BATTERY_POSITION
-    description: When enabled, GroBro tracks NOAH and NEXA battery serial numbers across position changes and logs a warning if a battery moves to a different slot. Default is false.
+    description: When enabled, every NOAH or NEXA battery pack keeps its slot (Battery 2, 3, ...) by its serial number, also when the device renumbers the packs after one dropped out. Experimental. Default is false.
   PUBLISH_SENSORS_RETAINED:
     name: PUBLISH_SENSORS_RETAINED
     description: When enabled, sensor states are published as MQTT retained messages, so they are also restored after a restart of the MQTT broker or GroBro. Restarts of Home Assistant are handled without this option, GroBro republishes the last states then. Default is false.

@@ -9,7 +9,14 @@ import time
 
 from grobro import settings
 from grobro.ha.base import ClientState
-from grobro.ha.state import _MAX_BAT_CACHE, _detect_bat_count, _get_bat_number, _has_bat_info
+from grobro.ha.state import (
+    _BAT_SLOTS,
+    _MAX_BAT_CACHE,
+    _detect_bat_count,
+    _get_bat_number,
+    _has_bat_info,
+    keeps_battery_positions,
+)
 from grobro.model.growatt_registers import (
     get_known_registers,
 )
@@ -77,6 +84,9 @@ class ValueCacheMixin(ClientState):
                     continue
                 if isinstance(data.get("max_bat"), int):
                     _MAX_BAT_CACHE[device_id] = data["max_bat"]
+                slots = data.get("bat_slots")
+                if isinstance(slots, dict):
+                    _BAT_SLOTS[device_id] = {str(k): v for k, v in slots.items() if isinstance(v, int)}
                 if not settings.KEEP_LAST_VALUES:
                     continue
                 # Live readings are not restored: they were only valid at the
@@ -119,7 +129,8 @@ class ValueCacheMixin(ClientState):
         # ones) still show up as 0 / empty registers: treat those as missing
         # so their SoC and serial keep the last known value. Their
         # temperatures are absent sensors and become unknown.
-        if _has_bat_info(raw_payload):
+        # With KEEP_BATTERY_POSITION the payload is already sorted into slots, offline packs are missing
+        if _has_bat_info(raw_payload) and not keeps_battery_positions(device_id):
             reported_bat_cnt = _detect_bat_count(raw_payload)
             for key in list(payload):
                 bat_num = _get_bat_number(key)
@@ -172,7 +183,10 @@ class ValueCacheMixin(ClientState):
         self._value_cache_saved_at[device_id] = time.monotonic()
         try:
             with open(tmp_path, "w") as f:
-                json.dump({"values": self._value_cache.get(device_id, {}), "max_bat": _MAX_BAT_CACHE.get(device_id)}, f)
+                data = {"values": self._value_cache.get(device_id, {}), "max_bat": _MAX_BAT_CACHE.get(device_id)}
+                if _BAT_SLOTS.get(device_id):
+                    data["bat_slots"] = _BAT_SLOTS[device_id]
+                json.dump(data, f)
             os.replace(tmp_path, path)
             self._value_cache_dirty.discard(device_id)
         except Exception as e:

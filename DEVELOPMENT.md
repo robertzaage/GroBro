@@ -198,7 +198,9 @@ creating a minimal config with just the serial number. Config files are written 
 `DeviceConfig.to_file()` and read via `DeviceConfig.from_file()`.
 
 The same `/config` directory also holds `state_cache_{device_id}.json` files with the
-persisted battery count (`max_bat`, see [MAX_BAT](docs/protocol.md#_get_bat_number-and-max_bat)) and, with
+persisted battery count (`max_bat`, see [MAX_BAT](docs/protocol.md#_get_bat_number-and-max_bat)), with
+`KEEP_BATTERY_POSITION` the slot of every battery pack by its serial (`bat_slots`, see
+`_keep_battery_positions` in `grobro/ha/state.py`) and, with
 `KEEP_LAST_VALUES` enabled, the value to publish per input register while it is missing from
 a payload (absent or `None`, e.g. a disconnected battery no longer reporting `bat*`
 registers), so Home Assistant entities don't drop to "unknown". Without the option, payloads
