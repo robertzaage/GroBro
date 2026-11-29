@@ -42,8 +42,7 @@ The password is **Growatt**.
 
 With more than one device, create one user per device, each named after its serial with the password **Growatt**. GroBro itself only needs one user (`SOURCE_MQTT_USER`), it receives the messages of all devices on the broker. If a device is still missing, check the `Devices` attributes of the GroBro device in Home Assistant: a device that isn't listed there doesn't reach the broker, so check its server settings in the ShinePhone app.
 
-Enter the certificate files from step 1, `grobro-cert.pem` and `grobro-key.pem`, instead of the `fullchain.pem` and `privkey.pem` shown here:
-![Step 2](assets/example_setup_2.png)
+In the add-on options, set the certificate file to `grobro-cert.pem` and the private key file to `grobro-key.pem` from step 1.
 
 Start your MQTT server on port **7006**:
 ![Step 2](assets/example_setup_3.png)
@@ -66,7 +65,6 @@ If your devices should reach the broker by name, e.g. from outside your network,
    ![Open the port](assets/example_setup_1.png)
    An open port makes your broker reachable from the internet, so only allow the logins from step 2. To stay local instead, let a DNS server (like AdGuard) rewrite your `*.duckdns.org` address to the IP of your Home Assistant, then you don't need the open port.
 3. In MQTT Explorer, enable **Validate certificate**. In GroBro and on your devices, use the hostname instead of the IP address.
-   ![Check the broker](assets/example_setup_4.png)
 
 ## Path B: Docker Compose
 
