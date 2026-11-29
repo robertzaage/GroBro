@@ -48,3 +48,12 @@ def test_docs_fields_stay_out_of_discovery():
     entry = gr.KNOWN_NEXA_REGISTERS.holding_registers["slot1_monday"]
     assert entry.experimental
     assert "experimental" not in entry.homeassistant.model_dump()
+
+
+def test_power_factor_data_type():
+    data = gr.GrowattRegisterDataType(data_type="POWER_FACTOR")
+    assert data.parse((19967).to_bytes(2, "big")) == 0.9967
+    assert data.parse((20000).to_bytes(2, "big")) == 1.0
+    assert data.parse((9950).to_bytes(2, "big")) == 0.995
+    assert data.parse((0xFFFF).to_bytes(2, "big")) is None
+    assert register_docs._data_type(data) == "POWER_FACTOR"

@@ -343,6 +343,7 @@ Three sections mirror the three modbus register spaces:
 | `SIGNED_INT` | `signed short` | — | raw -67 → -67 dBm |
 | `STRING` | ASCII, `size` bytes, trailing `\0` stripped | — | raw `0x4E 0x41` → `"NA"` |
 | `TIME_HHMM` | hi byte = hours, lo byte = minutes | — | raw `0x17 0x2D` → `"23:45"` |
+| `POWER_FACTOR` | power factor × 10000, 0-10000 underexcited, 10000-20000 overexcited | — | raw 19967 → 0.9967 |
 | `ENUM` | mapped via `INT_MAP` or `BITFIELD` | — | `{ "0": "Normal", "1": "Fault" }` |
 
 **Packed registers**: some registers hold several fields, e.g. the TL-XH/MOD time slots

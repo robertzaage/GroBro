@@ -36,6 +36,8 @@ LOG = logging.getLogger(__name__)
 
 def display_precision(data) -> int | None:
     """Decimals a scaled value really has, e.g. 1 for a value in 0.1 steps."""
+    if data.data_type == "POWER_FACTOR":
+        return 3
     if data.data_type not in ("FLOAT", "SIGNED_FLOAT"):
         return None
     multiplier = data.mult if data.mult is not None else (data.float_options.multiplier if data.float_options else 1)

@@ -15,6 +15,8 @@ class GrowattRegisterDataTypes(str, Enum):
     SIGNED_FLOAT = "SIGNED_FLOAT"
     SIGNED_INT = "SIGNED_INT"
     TIME_HHMM = "TIME_HHMM"
+    # Power factor x 10000: 0-10000 underexcited, 10000-20000 overexcited (Growatt protocol v1.20)
+    POWER_FACTOR = "POWER_FACTOR"
 
 
 class GrowattRegisterEnumTypes(str, Enum):
@@ -63,6 +65,11 @@ class GrowattRegisterDataType(BaseModel):
                 value *= self.float_options.multiplier
                 value += self.float_options.delta
             return round(value, 3)
+        elif self.data_type == GrowattRegisterDataTypes.POWER_FACTOR:
+            value = struct.unpack(unpack_type, data_raw)[0]
+            if value > 20000:
+                return None
+            return round((value - 10000 if value > 10000 else value) / 10000, 4)
         elif self.data_type == GrowattRegisterDataTypes.TIME_HHMM:
             value = self.extract_bits(struct.unpack(unpack_type, data_raw)[0])
             hour = (value >> 8) & 0xFF

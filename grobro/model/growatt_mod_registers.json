@@ -2759,18 +2759,14 @@
           "size": 2
         },
         "data": {
-          "data_type": "FLOAT",
-          "float_options": {
-            "delta": 0.0,
-            "multiplier": 1.0
-          }
+          "data_type": "POWER_FACTOR"
         }
       },
       "homeassistant": {
         "name": "Power factor",
         "publish": true,
         "state_class": "measurement",
-        "icon": "mdi:information-outline"
+        "device_class": "power_factor"
       }
     },
     "RealOPPercent": {

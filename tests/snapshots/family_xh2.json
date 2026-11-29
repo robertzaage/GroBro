@@ -2108,7 +2108,7 @@ true
 ],
 [
 "homeassistant/device/ZGQ000SNAP00001/config",
-"@18688cd94957",
+"@a3786ec255d3",
 true
 ],
 [
@@ -2133,7 +2133,7 @@ false
 ],
 [
 "homeassistant/grobro/ZGQ000SNAP00001/state",
-"@dcf8b2eeaeca",
+"@e34fc0040e9c",
 false
 ],
 [
@@ -4858,7 +4858,7 @@ true
 ],
 [
 "homeassistant/device/ZGQ000SNAP00001/config",
-"@18688cd94957",
+"@a3786ec255d3",
 true
 ],
 [
@@ -4878,7 +4878,7 @@ false
 ]
 ],
 "payloads": {
-"@18688cd94957": {
+"@a3786ec255d3": {
 "avty": [
 {
 "t": "homeassistant/grobro/ZGQ000SNAP00001/availability"
@@ -5245,8 +5245,8 @@ false
 "value_template": "{{ value_json['Fault_code'] }}"
 },
 "grobro_ZGQ000SNAP00001_IPF": {
-"device_class": null,
-"icon": "mdi:information-outline",
+"device_class": "power_factor",
+"icon": null,
 "name": "Power factor",
 "platform": "sensor",
 "state_class": "measurement",
@@ -6457,7 +6457,7 @@ false
 "url": "https://github.com/robertzaage/GroBro"
 }
 },
-"@dcf8b2eeaeca": {
+"@e34fc0040e9c": {
 "AFCI_Status": "Waiting",
 "BDC1_Flag": 0,
 "BDC2_Flag": 0,
@@ -6522,7 +6522,7 @@ false
 "FaultCode": 29.5,
 "Fault_code": 3.5,
 "GFCI": 32.5,
-"IPF": 88.5,
+"IPF": 88,
 "Iac1": 13.5,
 "Iac2": 34.5,
 "Iac3": 55.5,
