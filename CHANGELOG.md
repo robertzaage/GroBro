@@ -10,6 +10,7 @@
 + The certificate guide is updated after tests on a NEO: with a hostname a certificate from a public CA is needed, but adding the root certificate is not
 
 ### Bug Fixes
++ The support bundle no longer masks a firmware version such as `4.0.2.6` as an IP address
 + The daily energy of a NEO without cloud now resets every day: with `AUTO_TIME_SYNC`, GroBro sets the clock of a device as soon as it sends again after a pause, e.g. in the morning (#87)
 + The `Broker Certificate` sensor no longer warns about a missing root certificate, the devices have it built in. It warns about a self-signed certificate instead, and not at all when all devices use the IP address of the broker, they don't check the certificate then
 + The datalogger settings (update interval, MQTT host and port, system time) show their values as soon as a device connects, instead of `unknown` until `Read All Values`

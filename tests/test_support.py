@@ -62,6 +62,12 @@ class TestAnonymizer:
         anon.add(value)
         assert anon.text("abc has space") == "abc has space"
 
+    def test_log_masks_ips_but_keeps_versions(self):
+        anon = support.Anonymizer()
+        line = anon.log_line("Received config for QMN0XXXXXXXXXXX1 (sw_version=4.0.2.6) from 192.168.1.20")
+        assert "sw_version=4.0.2.6" in line
+        assert "192.168.1.20" not in line and "<ip>" in line
+
 
 class TestFrameRecorder:
     def test_keeps_last_frames(self):
