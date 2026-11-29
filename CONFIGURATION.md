@@ -12,11 +12,56 @@ Pick the path that fits your setup:
 - [Path B: Docker Compose](#path-b-docker-compose), a dedicated broker and GroBro next to an existing Home Assistant
 - [Path C: Docker by hand](#path-c-docker-by-hand), the same with plain `docker run`
 
-Then [point your device to the broker](#point-your-device-to-the-broker). All options are listed in the [option reference](#environment-variable-reference).
+Then [point your device to the broker](#point-your-device-to-the-broker). [How it fits together](#how-it-fits-together) shows the whole setup in one diagram. All options are listed in the [option reference](#environment-variable-reference).
 
 Devices set to the IP address of your broker accept any certificate, also a self-signed one. Then you don't need a DynDNS address or an open port, see [Certificates](CERTIFICATES.md#broker-set-as-an-ip-address).
 
 Some dataloggers (e.g. ShineWeLink, MIN TL-XH, MOD) are dropped by Mosquitto. For them use EMQX as broker, see [troubleshooting](TROUBLESHOOTING.md#device-connects-but-mosquitto-drops-it).
+
+## How it fits together
+
+```mermaid
+flowchart LR
+    device["Growatt device<br/>NEO, NOAH, NEXA, datalogger"]
+    subgraph broker["MQTT broker, e.g. Mosquitto"]
+        tls["Port 7006<br/>with TLS"]
+        plain["Port 1883<br/>without TLS"]
+    end
+    grobro["GroBro<br/>decrypts and decodes"]
+    ha["Home Assistant"]
+    other["ioBroker, Node-RED, …"]
+    cloud["Growatt Cloud"]
+
+    device <-->|"encrypted data and commands"| tls
+    plain <-->|"device data in<br/>values and controls out"| grobro
+    plain <-->|"auto-discovery, values, controls"| ha
+    plain -.->|"optional, JSON state topic"| other
+    grobro <-.->|"optional, GROWATT_CLOUD"| cloud
+
+    classDef tlsPath fill:#2e9e5b33,stroke:#2e9e5b,stroke-width:2px
+    classDef plainPath fill:#3b7dd833,stroke:#3b7dd8,stroke-width:2px
+    classDef optional stroke-dasharray:4 3
+    style broker fill:#8881,stroke:#888
+    class device,tls tlsPath
+    class plain,grobro,ha plainPath
+    class other,cloud optional
+    linkStyle 0 stroke:#2e9e5b,stroke-width:2px
+    linkStyle 1,2 stroke:#3b7dd8,stroke-width:2px
+```
+
+Your device sends its data to a TLS port of your broker. GroBro reads it, decodes it and publishes the values back to the broker in the format of Home Assistant MQTT discovery. Controls take the same way back to the device. Nothing needs the internet.
+
+What you need:
+
+- **A broker with a TLS port** for your devices. Set to the IP address of the broker, any certificate works, also a self-signed one. Set to a hostname, the device needs a certificate from a public CA, see [Certificates](CERTIFICATES.md).
+- **A login per device** on that broker: the serial as user and `Growatt` as password. GroBro uses its own login.
+- **GroBro** with `SOURCE_*` set to the broker of your devices and `TARGET_*` to the broker of Home Assistant. One broker for both is fine, as above: GroBro then uses the port without TLS for both. GroBro talks MQTT 5 to the device broker. Mosquitto and EMQX support it.
+- **`AUTO_TIME_SYNC=true`** if your devices have no internet. Otherwise a NEO falls back to an old time and its daily energy never resets.
+
+Optional:
+
+- **Without Home Assistant**: GroBro publishes all values of a device as JSON to `homeassistant/grobro/<serial>/state`. Any MQTT client can subscribe to it.
+- **Growatt Cloud**: with `GROWATT_CLOUD=true` GroBro forwards the messages, so the ShinePhone app keeps working.
 
 ## Path A: Home Assistant add-on
 
