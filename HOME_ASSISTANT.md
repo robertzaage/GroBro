@@ -23,7 +23,7 @@ Besides your Growatt devices GroBro adds a device called **GroBro**. Your Growat
 | Messages Received | Messages received from your devices since GroBro started |
 | Decode Errors | Messages GroBro could not process. If this keeps growing, please open an issue with a support bundle |
 | Started | When GroBro was started |
-| Broker Certificate | Only with TLS to the device broker: `ok`, `expires_soon` (less than 14 days), `expired`, `root_missing` (the broker doesn't send the root certificate, which Growatt devices need when set to a hostname; a NEO set to an IP address doesn't check it) or `unreachable`. Its attributes show the expiry, the certificate chain and the key type (RSA or ECDSA) |
+| Broker Certificate | Only with TLS to the device broker: `ok`, `expires_soon` (less than 14 days), `expired`, `root_missing` (the broker doesn't send the root certificate, which Growatt devices need when set to a hostname; set to an IP address, they don't check it) or `unreachable`. Its attributes show the expiry, the certificate chain and the key type (RSA or ECDSA) |
 | Update | Container only, with `UPDATE_CHECK=true`: shows when a new GroBro release is available, with a link to its release notes. Update the container yourself, the add-on gets its updates from Home Assistant |
 | Broker Certificate Expires | When the certificate of the device broker expires, e.g. for a reminder automation |
 | Create Support Bundle | Writes a support bundle, see [below](#support-bundle) |

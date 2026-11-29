@@ -3,7 +3,7 @@
 + A `Fault` event entity for inverters and SPF devices, for automations that react to faults, warnings and cleared faults
 + The container image has a health check
 + New [register maps](https://robertzaage.github.io/GroBro/registers/) site listing every value and control per device
-+ The certificate guide explains the simpler setup for the NEO: set to an IP address, it accepts any certificate, also a self-signed one
++ The certificate guide explains the simpler setup without a domain: devices set to the IP address of the broker accept any certificate, also a self-signed one
 
 ### Bug Fixes
 + Fixed the log filling up with `Parsing GrowattModbusBlock` and `'NoneType' object has no attribute 'size'` warnings for messages GroBro can't read

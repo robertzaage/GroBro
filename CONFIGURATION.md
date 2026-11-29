@@ -14,7 +14,7 @@ Pick the path that fits your setup:
 
 Then [point your device to the broker](#point-your-device-to-the-broker). All options are listed in the [option reference](#environment-variable-reference).
 
-A NEO set to the IP address of your broker accepts any certificate, also a self-signed one. Then you don't need a DynDNS address or an open port, see [Certificates](CERTIFICATES.md#neo-broker-set-as-an-ip-address).
+Devices set to the IP address of your broker accept any certificate, also a self-signed one. Then you don't need a DynDNS address or an open port, see [Certificates](CERTIFICATES.md#broker-set-as-an-ip-address).
 
 Some dataloggers (e.g. ShineWeLink, MIN TL-XH, MOD) are dropped by Mosquitto. For them use EMQX as broker, see [troubleshooting](TROUBLESHOOTING.md#device-connects-but-mosquitto-drops-it).
 
@@ -154,7 +154,7 @@ The ShinePhone app connects to the device via Bluetooth, so you need to be close
 - **NEO and NOAH:** Open the device settings, tap `Wifi configuration` -> `Configuration` -> `Connect device` and open the `Advanced` settings.
 - **NEXA:** Go to `Grohome`, tap `+` in the upper right corner -> `Add device` -> `Balcony storage` -> `Nexa` and select the device you want to reconfigure. Open the `Advanced` settings.
 
-Replace `mqtt.growatt.com` with the address of your broker configured for TLS and set the port. Use the hostname of your certificate, or for a NEO with a self-signed certificate the IP address of the broker.
+Replace `mqtt.growatt.com` with the address of your broker configured for TLS and set the port. Use the hostname of your certificate, or with a self-signed certificate the IP address of the broker.
 
 ### Option B: openapi.growatt.com
 

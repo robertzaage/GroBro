@@ -1,8 +1,8 @@
 # Certificates
 
-## NEO: broker set as an IP address
+## Broker set as an IP address
 
-The NEO datalogger doesn't verify the certificate when its broker is set as an IP address instead of a hostname: the firmware turns verification off (`MBEDTLS_SSL_VERIFY_NONE`). TLS is still required, but any certificate works, also a self-signed one. You don't need a domain, a DynDNS address or an open port.
+Growatt dataloggers don't verify the certificate when their broker is set as an IP address instead of a hostname: the firmware turns verification off (`MBEDTLS_SSL_VERIFY_NONE`). TLS is still required, but any certificate works, also a self-signed one. You don't need a domain, a DynDNS address or an open port.
 
 Create a self-signed certificate for your broker, valid for ten years:
 
@@ -11,9 +11,9 @@ openssl req -x509 -newkey rsa:2048 -nodes -days 3650 -subj "/CN=grobro" \
   -keyout privkey.pem -out fullchain.pem
 ```
 
-Use `fullchain.pem` as `certfile` and `privkey.pem` as `keyfile` in Mosquitto, then enter the IP address of your broker on the NEO (see [Point your device to the broker](CONFIGURATION.md#point-your-device-to-the-broker)).
+Use `fullchain.pem` as `certfile` and `privkey.pem` as `keyfile` in Mosquitto, then enter the IP address of your broker on your device (see [Point your device to the broker](CONFIGURATION.md#point-your-device-to-the-broker)).
 
-The connection is encrypted, but the NEO can't tell your broker from another device on your network that pretends to be it. Keep the logins on your broker. For other devices, and for the NEO with a hostname, use a certificate with a complete chain as described below.
+The connection is encrypted, but the device can't tell your broker from another device on your network that pretends to be it. Keep the logins on your broker. If you set a hostname instead, use a certificate with a complete chain as described below.
 
 ## Assembling a Complete Certificate Chain for TLS Verification
 
