@@ -41,6 +41,7 @@ flowchart LR
     classDef tlsPath fill:#2e9e5b33,stroke:#2e9e5b,stroke-width:2px
     classDef plainPath fill:#3b7dd833,stroke:#3b7dd8,stroke-width:2px
     classDef optional stroke-dasharray:4 3
+    style broker fill:#8881,stroke:#888
     class device,tls tlsPath
     class plain,grobro,ha plainPath
     class other,cloud optional

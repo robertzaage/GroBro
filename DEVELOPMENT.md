@@ -44,7 +44,7 @@ it back into a binary MQTT packet the device understands.
 
 ```mermaid
 graph TD
-    subgraph "Growatt Devices"
+    subgraph devices ["Growatt Devices"]
         NEO["NEO Inverter<br/>(QMN serial)"]
         NOAH["NOAH Battery<br/>(0PVP serial)"]
         NEXA["NEXA Battery<br/>(0HVR serial)"]
@@ -55,20 +55,20 @@ graph TD
         NEO_L["NEO 1000M-X<br/>(PTQ serial, via LoRa)"]
     end
 
-    subgraph "Source MQTT"
+    subgraph source ["Source MQTT"]
         SRC_BROKER["Mosquitto"]
     end
 
-    subgraph "GroBro Bridge"
+    subgraph bridge ["GroBro Bridge"]
         GC["grobro.Client<br/>descramble + route"]
         HC["ha.Client<br/>discovery + state"]
     end
 
-    subgraph "Target MQTT (port 1883)"
+    subgraph target ["Target MQTT (port 1883)"]
         TGT_BROKER["Mosquitto"]
     end
 
-    subgraph "Home Assistant"
+    subgraph homeassistant ["Home Assistant"]
         HA["MQTT Auto-Discovery"]
     end
 
@@ -94,6 +94,8 @@ graph TD
     class NEO,NOAH,NEXA,SPF,XH2,MOD,SWX,NEO_L,SRC_BROKER device
     class TGT_BROKER,HA target
     class CLOUD optional
+    classDef group fill:#8881,stroke:#888
+    class devices,source,bridge,target,homeassistant group
     linkStyle 0,1,2,3,4,5,6,7,8 stroke:#2e9e5b,stroke-width:2px
     linkStyle 10,11 stroke:#3b7dd8,stroke-width:2px
 ```
