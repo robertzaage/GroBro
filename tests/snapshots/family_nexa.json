@@ -3289,6 +3289,26 @@ true
 true
 ],
 [
+"homeassistant/sensor/grobro/0HVR000SNAP0001_battery1Serial/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/sensor/grobro/0HVR000SNAP0001_battery2Serial/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/sensor/grobro/0HVR000SNAP0001_battery3Serial/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/sensor/grobro/0HVR000SNAP0001_battery4Serial/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
 "homeassistant/sensor/grobro/0HVR000SNAP0001_battery1Soc/config",
 "{\"migrate_discovery\": true}",
 true
@@ -3590,7 +3610,7 @@ true
 ],
 [
 "homeassistant/device/0HVR000SNAP0001/config",
-"@98580d62bab8",
+"@7c0a570c296a",
 true
 ],
 [
@@ -3610,7 +3630,7 @@ true
 ],
 [
 "homeassistant/grobro/0HVR000SNAP0001/state",
-"@27932042a9c9",
+"@7c5bc35ae11f",
 false
 ],
 [
@@ -4915,6 +4935,26 @@ true
 ],
 [
 "homeassistant/sensor/grobro/0HVR000SNAP0001_ser_part_4/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/sensor/grobro/0HVR000SNAP0001_battery1Serial/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/sensor/grobro/0HVR000SNAP0001_battery2Serial/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/sensor/grobro/0HVR000SNAP0001_battery3Serial/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/sensor/grobro/0HVR000SNAP0001_battery4Serial/config",
 "{\"migrate_discovery\": true}",
 true
 ],
@@ -7159,6 +7199,26 @@ true
 true
 ],
 [
+"homeassistant/sensor/grobro/0HVR000SNAP0001_battery1Serial/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/sensor/grobro/0HVR000SNAP0001_battery2Serial/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/sensor/grobro/0HVR000SNAP0001_battery3Serial/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/sensor/grobro/0HVR000SNAP0001_battery4Serial/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
 "homeassistant/sensor/grobro/0HVR000SNAP0001_battery1Soc/config",
 "{\"migrate_discovery\": true}",
 true
@@ -7460,7 +7520,7 @@ true
 ],
 [
 "homeassistant/device/0HVR000SNAP0001/config",
-"@98580d62bab8",
+"@7c0a570c296a",
 true
 ],
 [
@@ -7480,91 +7540,7 @@ false
 ]
 ],
 "payloads": {
-"@27932042a9c9": {
-"Stacked_PV_Power": 0.0,
-"acOutputEnergyToday": 104.5,
-"battery1Alarm": 38,
-"battery1Protection": 45,
-"battery1Soc": 27.5,
-"battery1Temp": 46.5,
-"battery2Alarm": 52,
-"battery2Protection": 59,
-"battery2Soc": 34.5,
-"battery2Temp": 53.5,
-"battery3Alarm": 66,
-"battery3Protection": 73,
-"battery3Soc": 41.5,
-"battery3Temp": 60.5,
-"battery4Alarm": 80,
-"battery4Protection": 87,
-"battery4Soc": 48.5,
-"battery4Temp": 67.5,
-"batteryChargeEnergyToday": 97.5,
-"batteryCurrent": 109.5,
-"batteryCycles": 75,
-"batteryDischargeEnergyToday": 90.5,
-"batteryFaults": 31,
-"batteryPackageQuantity": 63,
-"batterySoh": 82.5,
-"chargeSocLimit": 5.5,
-"dischargeSocLimit": 111.5,
-"eacMonth": 69.5,
-"eacToday": 62.5,
-"eacTotal": 83.5,
-"eacYear": 76.5,
-"fw_version": "3.10.17.24",
-"fw_version_part_1": 3,
-"fw_version_part_2": 10,
-"fw_version_part_3": 17,
-"fw_version_part_4": 24,
-"gridFaults": 7,
-"heater": "Off",
-"householdLoadApartFromGroplug": 91.5,
-"internalFaults": 0,
-"inverterTemp": 74.5,
-"maxCellVoltage": 61.5,
-"meterConnected": 28,
-"meterPower": 105.5,
-"minCellVoltage": 68.5,
-"offGridModeActive": 98,
-"offGridVoltage": 18.5,
-"onGridPower": 95.5,
-"onGridVoltage": 88.5,
-"outputFaults": 14,
-"pac": 21.5,
-"ppv": 35.5,
-"pv1Current": 19.5,
-"pv1Temp": 26.5,
-"pv1Voltage": 12.5,
-"pv2Current": 40.5,
-"pv2Temp": 47.5,
-"pv2Voltage": 33.5,
-"pv3Current": 96.5,
-"pv3Temp": 103.5,
-"pv3Voltage": 89.5,
-"pv4Current": 4.5,
-"pv4Temp": 11.5,
-"pv4Voltage": 110.5,
-"register_110": 25.5,
-"register_111": 32.5,
-"register_112": 39.5,
-"register_114": 81.5,
-"register_117": 102.5,
-"register_71": 55.5,
-"ser_part_1": "S016",
-"ser_part_2": "S017",
-"ser_part_3": "S018",
-"ser_part_4": "S019",
-"smartPlugConnected": 94,
-"smartPlugPower": 101,
-"systemTemp": 54.5,
-"totalBatteryPackChargingPower": 56.5,
-"totalBatteryPackChargingStatus": "Idle",
-"totalBatteryPackSoc": 70.5,
-"totalHouseholdLoad": 84.5,
-"workMode": "Load First"
-},
-"@98580d62bab8": {
+"@7c0a570c296a": {
 "avty": [
 {
 "t": "homeassistant/grobro/0HVR000SNAP0001/availability"
@@ -7624,6 +7600,18 @@ false
 "unit_of_measurement": null,
 "value_template": "{{ value_json['battery1Protection'] }}"
 },
+"grobro_0HVR000SNAP0001_battery1Serial": {
+"device_class": null,
+"entity_category": "diagnostic",
+"icon": "mdi:identifier",
+"name": "Battery 1 Serial",
+"platform": "sensor",
+"state_class": null,
+"state_topic": "homeassistant/grobro/0HVR000SNAP0001/state",
+"unique_id": "grobro_0HVR000SNAP0001_battery1Serial",
+"unit_of_measurement": null,
+"value_template": "{{ value_json['battery1Serial'] }}"
+},
 "grobro_0HVR000SNAP0001_battery1Soc": {
 "device_class": "battery",
 "icon": "mdi:battery",
@@ -7671,6 +7659,18 @@ false
 "unique_id": "grobro_0HVR000SNAP0001_battery2Protection",
 "unit_of_measurement": null,
 "value_template": "{{ value_json['battery2Protection'] }}"
+},
+"grobro_0HVR000SNAP0001_battery2Serial": {
+"device_class": null,
+"entity_category": "diagnostic",
+"icon": "mdi:identifier",
+"name": "Battery 2 Serial",
+"platform": "sensor",
+"state_class": null,
+"state_topic": "homeassistant/grobro/0HVR000SNAP0001/state",
+"unique_id": "grobro_0HVR000SNAP0001_battery2Serial",
+"unit_of_measurement": null,
+"value_template": "{{ value_json['battery2Serial'] }}"
 },
 "grobro_0HVR000SNAP0001_battery2Soc": {
 "device_class": "battery",
@@ -7720,6 +7720,18 @@ false
 "unit_of_measurement": null,
 "value_template": "{{ value_json['battery3Protection'] }}"
 },
+"grobro_0HVR000SNAP0001_battery3Serial": {
+"device_class": null,
+"entity_category": "diagnostic",
+"icon": "mdi:identifier",
+"name": "Battery 3 Serial",
+"platform": "sensor",
+"state_class": null,
+"state_topic": "homeassistant/grobro/0HVR000SNAP0001/state",
+"unique_id": "grobro_0HVR000SNAP0001_battery3Serial",
+"unit_of_measurement": null,
+"value_template": "{{ value_json['battery3Serial'] }}"
+},
 "grobro_0HVR000SNAP0001_battery3Soc": {
 "device_class": "battery",
 "icon": "mdi:battery",
@@ -7767,6 +7779,18 @@ false
 "unique_id": "grobro_0HVR000SNAP0001_battery4Protection",
 "unit_of_measurement": null,
 "value_template": "{{ value_json['battery4Protection'] }}"
+},
+"grobro_0HVR000SNAP0001_battery4Serial": {
+"device_class": null,
+"entity_category": "diagnostic",
+"icon": "mdi:identifier",
+"name": "Battery 4 Serial",
+"platform": "sensor",
+"state_class": null,
+"state_topic": "homeassistant/grobro/0HVR000SNAP0001/state",
+"unique_id": "grobro_0HVR000SNAP0001_battery4Serial",
+"unit_of_measurement": null,
+"value_template": "{{ value_json['battery4Serial'] }}"
 },
 "grobro_0HVR000SNAP0001_battery4Soc": {
 "device_class": "battery",
@@ -9872,7 +9896,7 @@ false
 "model": "NEXA-series",
 "name": "Growatt 0HVR000SNAP0001",
 "serial_number": "0HVR000SNAP0001",
-"sw_version": "3.10.17.24",
+"sw_version": "31.38.45.52",
 "via_device": "grobro_bridge"
 },
 "o": {
@@ -9880,6 +9904,94 @@ false
 "sw": "0.0.0-test",
 "url": "https://github.com/robertzaage/GroBro"
 }
+},
+"@7c5bc35ae11f": {
+"Stacked_PV_Power": 0.0,
+"acOutputEnergyToday": 19.5,
+"battery1Alarm": 66,
+"battery1Protection": 73,
+"battery1Serial": "S020",
+"battery1Soc": 55.5,
+"battery1Temp": 74.5,
+"battery2Alarm": 80,
+"battery2Protection": 87,
+"battery2Serial": "S021",
+"battery2Soc": 62.5,
+"battery2Temp": 81.5,
+"battery3Alarm": 94,
+"battery3Protection": 101,
+"battery3Serial": "S022",
+"battery3Soc": 69.5,
+"battery3Temp": 88.5,
+"battery4Alarm": 108,
+"battery4Protection": 2,
+"battery4Serial": "S023",
+"battery4Soc": 76.5,
+"battery4Temp": 95.5,
+"batteryChargeEnergyToday": 12.5,
+"batteryCurrent": 24.5,
+"batteryCycles": 103,
+"batteryDischargeEnergyToday": 5.5,
+"batteryFaults": 59,
+"batteryPackageQuantity": 63,
+"batterySoh": 110.5,
+"chargeSocLimit": 33.5,
+"dischargeSocLimit": 26.5,
+"eacMonth": 97.5,
+"eacToday": 90.5,
+"eacTotal": 111.5,
+"eacYear": 104.5,
+"fw_version": "31.38.45.52",
+"fw_version_part_1": 31,
+"fw_version_part_2": 38,
+"fw_version_part_3": 45,
+"fw_version_part_4": 52,
+"gridFaults": 7,
+"heater": "Off",
+"householdLoadApartFromGroplug": 91.5,
+"internalFaults": 0,
+"inverterTemp": 102.5,
+"maxCellVoltage": 89.5,
+"meterConnected": 28,
+"meterPower": 105.5,
+"minCellVoltage": 96.5,
+"offGridModeActive": 98,
+"offGridVoltage": 46.5,
+"onGridPower": 10.5,
+"onGridVoltage": 3.5,
+"outputFaults": 14,
+"pac": 21.5,
+"ppv": 35.5,
+"pv1Current": 47.5,
+"pv1Temp": 54.5,
+"pv1Voltage": 40.5,
+"pv2Current": 68.5,
+"pv2Temp": 75.5,
+"pv2Voltage": 61.5,
+"pv3Current": 11.5,
+"pv3Temp": 18.5,
+"pv3Voltage": 4.5,
+"pv4Current": 32.5,
+"pv4Temp": 39.5,
+"pv4Voltage": 25.5,
+"register_110": 53.5,
+"register_111": 60.5,
+"register_112": 67.5,
+"register_114": 109.5,
+"register_117": 17.5,
+"register_71": 83.5,
+"ser_part_1": "S016",
+"ser_part_2": "S017",
+"ser_part_3": "S018",
+"ser_part_4": "S019",
+"smartPlugConnected": 9,
+"smartPlugPower": 16,
+"systemTemp": 82.5,
+"totalBatteryPackChargingPower": 56.5,
+"totalBatteryPackChargingStatus": "Idle",
+"totalBatteryPackSoc": 70.5,
+"totalHouseholdLoad": 84.5,
+"workMode": "Load First"
 },
 "@cdd5d97498d4": {
 "avty": [

@@ -3056,6 +3056,78 @@
         "icon": "mdi:identifier"
       }
     },
+    "battery1Serial": {
+      "growatt": {
+        "position": {
+          "register_no": 21,
+          "offset": 0,
+          "size": 16
+        },
+        "data": {
+          "data_type": "STRING"
+        }
+      },
+      "homeassistant": {
+        "name": "Battery 1 Serial",
+        "publish": true,
+        "icon": "mdi:identifier",
+        "entity_category": "diagnostic"
+      }
+    },
+    "battery2Serial": {
+      "growatt": {
+        "position": {
+          "register_no": 33,
+          "offset": 0,
+          "size": 16
+        },
+        "data": {
+          "data_type": "STRING"
+        }
+      },
+      "homeassistant": {
+        "name": "Battery 2 Serial",
+        "publish": true,
+        "icon": "mdi:identifier",
+        "entity_category": "diagnostic"
+      }
+    },
+    "battery3Serial": {
+      "growatt": {
+        "position": {
+          "register_no": 45,
+          "offset": 0,
+          "size": 16
+        },
+        "data": {
+          "data_type": "STRING"
+        }
+      },
+      "homeassistant": {
+        "name": "Battery 3 Serial",
+        "publish": true,
+        "icon": "mdi:identifier",
+        "entity_category": "diagnostic"
+      }
+    },
+    "battery4Serial": {
+      "growatt": {
+        "position": {
+          "register_no": 57,
+          "offset": 0,
+          "size": 16
+        },
+        "data": {
+          "data_type": "STRING"
+        }
+      },
+      "homeassistant": {
+        "name": "Battery 4 Serial",
+        "publish": true,
+        "icon": "mdi:identifier",
+        "entity_category": "diagnostic"
+      }
+    },
     "battery1Soc": {
       "growatt": {
         "position": {

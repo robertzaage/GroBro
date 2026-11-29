@@ -238,10 +238,11 @@ def _combine_battery_serials(payload: dict):
 def _check_battery_positions(device_id: str, payload: dict):
     """KEEP_BATTERY_POSITION: warn when a battery moved to another position."""
     current_serials: dict[int, str] = {}
-    for bat_num in range(2, 5):
-        key = f"bat{bat_num}_serial"
-        if key in payload and payload[key]:
-            current_serials[bat_num] = str(payload[key])
+    for bat_num in range(1, 5):
+        # NOAH: combined bat2-4 serials, NEXA: the serial of every pack block
+        for key in (f"bat{bat_num}_serial", f"battery{bat_num}Serial"):
+            if payload.get(key):
+                current_serials[bat_num] = str(payload[key])
     prev_serials = _LAST_BAT_SERIALS.get(device_id, {})
     if prev_serials and current_serials:
         for pos, serial in current_serials.items():

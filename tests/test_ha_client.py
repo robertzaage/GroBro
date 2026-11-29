@@ -1719,3 +1719,24 @@ def test_stacked_noah_pv_power():
     assert stacked_pv_power({**payload, "ppv": 20}) == 0.0
     assert stacked_pv_power({"batteryPackageQuantity": 3}) is None
     assert stacked_pv_power({k: v for k, v in payload.items() if k != "pv2Current"}) is None
+
+
+def test_nexa_pack_serials_and_position_warning(caplog):
+    """NEXA renumbers stacked packs when one drops out, values from #257 (serials anonymized)."""
+    from grobro.ha.state import _check_battery_positions
+    device = "0HVR000TEST0257"
+    before = {"battery1Serial": "0HVR000TEST0257", "battery2Serial": "0PVP000PACKA001", "battery3Serial": "0PVP000PACKB002"}
+    after = {"battery1Serial": "0HVR000TEST0257", "battery2Serial": "0PVP000PACKB002", "battery3Serial": "0PVP000PACKA001"}
+    _check_battery_positions(device, before)
+    with caplog.at_level("WARNING"):
+        _check_battery_positions(device, after)
+    assert "moved from Bat2 to Bat3" in caplog.text
+    assert "moved from Bat3 to Bat2" in caplog.text
+
+
+def test_nexa_pack_serial_registers():
+    from grobro.model.growatt_registers import KNOWN_NEXA_REGISTERS
+    regs = KNOWN_NEXA_REGISTERS.input_registers
+    assert [regs[f"battery{n}Serial"].growatt.position.register_no for n in range(1, 5)] == [21, 33, 45, 57]
+    raw = b"0PVP000PACKA001\x00"
+    assert regs["battery2Serial"].growatt.data.parse(raw) == "0PVP000PACKA001"
