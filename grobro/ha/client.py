@@ -28,6 +28,8 @@ from grobro.ha.meter import MeterMixin
 from grobro.ha.state import StateMixin
 from grobro.ha.update import UpdateMixin
 from grobro.ha.value_cache import ValueCacheMixin
+from grobro.model.device_config import CONFIG_REGISTER_FIELDS
+from grobro.model.growatt_registers import get_known_registers
 from grobro.model.modbus_function import GrowattModbusFunctionSingle
 from grobro.stats import BridgeStats
 
@@ -164,6 +166,20 @@ class Client(DiscoveryMixin, StateMixin, ValueCacheMixin, CommandsMixin, BridgeM
         if device_id in self._discovery_cache:
             self._discovery_cache.remove(device_id)
         self._publish_device_discovery(device_id)
+        self._publish_config_values(device_id, config)
+
+    def _publish_config_values(self, device_id: str, config: model.DeviceConfig):
+        """Fill the datalogger settings from its config message, so they don't stay unknown until a read."""
+        known_registers = get_known_registers(device_id)
+        if not known_registers:
+            return
+        for reg in known_registers.config_registers.values():
+            register_no = reg.growatt.register_no
+            field = CONFIG_REGISTER_FIELDS.get(register_no)
+            value = getattr(config, field, None) if field and field != "password" else None
+            if value not in (None, ""):
+                topic = f"{settings.HA_BASE_TOPIC}/config/grobro/{device_id}/{register_no}/get"
+                self._client.publish(topic, value, retain=True)
 
     def _save_config(self, config: model.DeviceConfig, path: str):
         try:

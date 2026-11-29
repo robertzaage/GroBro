@@ -1771,3 +1771,14 @@ class TestTimeSyncOnWake:
         ha_client.on_config_command.reset_mock()
         self._publish(ha_client)
         assert self._syncs(ha_client) == []
+
+
+def test_config_message_fills_datalogger_settings(ha_client):
+    from grobro.model.device_config import DeviceConfig
+    ha_client._client.publish.reset_mock()
+    config = DeviceConfig(serial_number="QMN000ABC1D2E3FG", data_interval="5", remote_url="mqtt.example.com", password="secret")
+    ha_client.set_config("QMN000ABC1D2E3FG", config)
+    published = {c.args[0]: c.args[1] for c in ha_client._client.publish.call_args_list}
+    assert published["homeassistant/config/grobro/QMN000ABC1D2E3FG/4/get"] == "5"
+    assert published["homeassistant/config/grobro/QMN000ABC1D2E3FG/19/get"] == "mqtt.example.com"
+    assert "secret" not in published.values()

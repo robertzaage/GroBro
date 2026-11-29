@@ -717,6 +717,26 @@ true
 true
 ],
 [
+"homeassistant/config/grobro/RAQ0E8H042/17/get",
+"server-cn.growatt.com",
+true
+],
+[
+"homeassistant/config/grobro/RAQ0E8H042/18/get",
+"7006",
+true
+],
+[
+"homeassistant/config/grobro/RAQ0E8H042/19/get",
+"server-cn.growatt.com",
+true
+],
+[
+"homeassistant/config/grobro/RAQ0E8H042/31/get",
+"2022-06-07 11:20:23",
+true
+],
+[
 "homeassistant/number/grobro/PTQ0TEST01_set_wirk/config",
 "{\"migrate_discovery\": true}",
 true

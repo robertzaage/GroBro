@@ -747,6 +747,16 @@ true
 true
 ],
 [
+"homeassistant/config/grobro/0PVP0000TEST0001/4/get",
+"5",
+true
+],
+[
+"homeassistant/config/grobro/0PVP0000TEST0001/17/get",
+"mqtt.example.",
+true
+],
+[
 "homeassistant/number/grobro/0PVP0000TEST0001_set_wirk/config",
 "{\"migrate_discovery\": true}",
 true

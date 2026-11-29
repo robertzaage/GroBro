@@ -11,6 +11,7 @@
 ### Bug Fixes
 + The daily energy of a NEO without cloud now resets every day: with `AUTO_TIME_SYNC`, GroBro sets the clock of a device as soon as it sends again after a pause, e.g. in the morning (#87)
 + The `Broker Certificate` sensor no longer warns about a missing root certificate, the devices have it built in. It warns about a self-signed certificate instead, and not at all when all devices use the IP address of the broker, they don't check the certificate then
++ The datalogger settings (update interval, MQTT host and port, system time) show their values as soon as a device connects, instead of `unknown` until `Read All Values`
 + Fixed the `Power factor` of NEO, TL-XH and MOD inverters showing values like 19967 instead of 0.9967
 + Fixed the log filling up with `Parsing GrowattModbusBlock` and `'NoneType' object has no attribute 'size'` warnings for messages GroBro can't read
 

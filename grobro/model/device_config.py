@@ -7,6 +7,39 @@ from pydantic import BaseModel
 
 LOG = logging.getLogger(__name__)
 
+# Config register number -> DeviceConfig field, as sent in the config message of a datalogger
+CONFIG_REGISTER_FIELDS = {
+    4: "data_interval",
+    5: "unknown_5",
+    6: "unknown_6",
+    7: "password",
+    8: "serial_number",
+    9: "protocol_version",
+    10: "unknown_10",
+    11: "unknown_11",
+    12: "dns_address",
+    13: "device_type",
+    14: "local_ip",
+    15: "unknown_port",
+    16: "mac_address",
+    17: "remote_ip",
+    18: "remote_port",
+    19: "remote_url",
+    20: "model_id",
+    21: "sw_version",
+    22: "hw_version",
+    23: "unknown_23",
+    24: "unknown_24",
+    25: "subnet_mask",
+    26: "default_gateway",
+    27: "unknown_27",
+    28: "unknown_28",
+    29: "unknown_29",
+    30: "timezone",
+    31: "datetime",
+    76: "wifi_signal",
+}
+
 
 class DeviceConfig(BaseModel):
     data_interval: str | None = None

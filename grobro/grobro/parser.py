@@ -6,6 +6,7 @@ import struct
 from itertools import cycle
 
 import grobro.model as model
+from grobro.model.device_config import CONFIG_REGISTER_FIELDS
 
 LOG = logging.getLogger(__name__)
 
@@ -39,37 +40,7 @@ def parse_config_type(data, offset) -> model.DeviceConfig:
     raw_hex = data[offset:].hex()
     any_params = False
 
-    param_map = {
-        4: "data_interval",
-        5: "unknown_5",
-        6: "unknown_6",
-        7: "password",
-        8: "serial_number",
-        9: "protocol_version",
-        10: "unknown_10",
-        11: "unknown_11",
-        12: "dns_address",
-        13: "device_type",
-        14: "local_ip",
-        15: "unknown_port",
-        16: "mac_address",
-        17: "remote_ip",
-        18: "remote_port",
-        19: "remote_url",
-        20: "model_id",
-        21: "sw_version",
-        22: "hw_version",
-        23: "unknown_23",
-        24: "unknown_24",
-        25: "subnet_mask",
-        26: "default_gateway",
-        27: "unknown_27",
-        28: "unknown_28",
-        29: "unknown_29",
-        30: "timezone",
-        31: "datetime",
-        76: "wifi_signal",
-    }
+    param_map = CONFIG_REGISTER_FIELDS
 
     max_len = 512
 
