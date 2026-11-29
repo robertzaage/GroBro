@@ -28,6 +28,8 @@ FRAMES_PER_DEVICE = 50
 LOG_LINES = 300
 LOG_FORMAT = "%(asctime)s [%(levelname)s] %(message)s"
 IPV4 = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
+# A firmware version such as 4.0.2.6 looks like an IPv4 address
+VERSION_CONTEXT = re.compile(r"(?:^|[\s(])(?:sw_|fw_|hw_|datalogger_)?version\s*=\s*$", re.IGNORECASE)
 KEEP_PREFIX = 4
 # Serial-like ASCII runs in raw frames, e.g. battery serials the published state doesn't show
 SERIAL_RUN = re.compile(rb"[A-Za-z0-9]{8,}")
@@ -96,7 +98,13 @@ class Anonymizer:
         line = self.text(line)
         for value in sorted(self._literals, key=len, reverse=True):
             line = line.replace(value, self._literals[value])
-        return IPV4.sub("<ip>", line)
+
+        def mask_ip(match: re.Match[str]) -> str:
+            # A firmware version like 4.0.2.6 is not an IP address
+            before = match.string[max(0, match.start() - 40) : match.start()]
+            return match.group(0) if VERSION_CONTEXT.search(before) else "<ip>"
+
+        return IPV4.sub(mask_ip, line)
 
     def add(self, serial) -> None:
         if not isinstance(serial, str):
