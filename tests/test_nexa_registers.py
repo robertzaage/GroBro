@@ -107,6 +107,15 @@ def test_nexa_additional_sensors(key, register_no, raw, expected):
     assert reg.growatt.data.parse(struct.pack("!H", raw)) == pytest.approx(expected)
 
 
+@pytest.mark.parametrize("raw, expected", [(30282, 282.0), (30000, 0.0), (29966, -34.0)])
+def test_noah_meter_power_like_nexa(raw, expected):
+    # Captured on a NOAH 2000 with a Shelly Pro 3EM, positive is import, negative export
+    reg = KNOWN_NOAH_REGISTERS.input_registers["meter_power"]
+    assert reg.growatt.position.register_no == 19
+    assert reg.homeassistant.publish
+    assert reg.growatt.data.parse(struct.pack("!H", raw)) == pytest.approx(expected)
+
+
 def test_nexa_work_mode_2_is_smart_mode():
     reg = KNOWN_NEXA_REGISTERS.input_registers["workMode"]
     assert reg.growatt.data.parse(struct.pack("!H", 2)) == "Smart Mode"
