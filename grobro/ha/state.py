@@ -267,6 +267,7 @@ class StateMixin(ClientState):
         if _MAX_BAT_CACHE.get(device_id) != prev_max_bat:
             self._value_cache_dirty.add(device_id)
         self._detect_neo_pv_count(device_id, state.payload)
+        self._sync_time_on_wake(device_id)
         # discovery + availability
         self._publish_device_discovery(device_id, effective_max_bat)
         self._publish_availability(device_id, True)

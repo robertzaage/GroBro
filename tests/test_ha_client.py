@@ -1740,3 +1740,34 @@ def test_nexa_pack_serial_registers():
     assert [regs[f"battery{n}Serial"].growatt.position.register_no for n in range(1, 5)] == [21, 33, 45, 57]
     raw = b"0PVP000PACKA001\x00"
     assert regs["battery2Serial"].growatt.data.parse(raw) == "0PVP000PACKA001"
+
+class TestTimeSyncOnWake:
+    DEVICE = "QMN000ABC1D2E3FG"
+
+    def _publish(self, client):
+        client.publish_input_register(HomeAssistantInputRegister(device_id=self.DEVICE, payload={"Ppv": 10}))
+
+    def _syncs(self, client):
+        return [c for c in client.on_config_command.call_args_list if c.args[:2] == (self.DEVICE, 31)]
+
+    def test_syncs_on_first_message_and_after_a_pause(self, ha_client, monkeypatch):
+        monkeypatch.setattr("grobro.settings.AUTO_TIME_SYNC", True)
+        clock = [1000.0]
+        monkeypatch.setattr("grobro.ha.commands.time.monotonic", lambda: clock[0])
+        ha_client._last_message_at.clear()
+        ha_client.on_config_command.reset_mock()
+        self._publish(ha_client)
+        assert len(self._syncs(ha_client)) == 1
+        clock[0] += 300
+        self._publish(ha_client)
+        assert len(self._syncs(ha_client)) == 1
+        clock[0] += 15 * 60
+        self._publish(ha_client)
+        assert len(self._syncs(ha_client)) == 2
+
+    def test_off_without_auto_time_sync(self, ha_client, monkeypatch):
+        monkeypatch.setattr("grobro.settings.AUTO_TIME_SYNC", False)
+        ha_client._last_message_at.clear()
+        ha_client.on_config_command.reset_mock()
+        self._publish(ha_client)
+        assert self._syncs(ha_client) == []

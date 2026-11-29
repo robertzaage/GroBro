@@ -79,6 +79,7 @@ class Client(DiscoveryMixin, StateMixin, ValueCacheMixin, CommandsMixin, BridgeM
         self._client.will_set(settings.BRIDGE_AVAILABILITY_TOPIC, "offline", retain=True)
         self._last_states: dict[str, str] = {}
         self._time_sync_timer: Timer | None = None
+        self._last_message_at: dict[str, float] = {}
         if settings.AUTO_TIME_SYNC:
             self._schedule_time_sync()
         self._client.connect(mqtt_config.host, mqtt_config.port, 60)

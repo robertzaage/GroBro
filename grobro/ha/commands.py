@@ -5,6 +5,7 @@ from __future__ import annotations
 import logging
 import math
 import struct
+import time
 from collections import deque
 from datetime import datetime
 from threading import Timer
@@ -336,18 +337,28 @@ class CommandsMixin(ClientState):
 
     def sync_time_of_all_devices(self, reschedule: bool = False):
         """Write the current time to every known device that supports it (config register 31)."""
-        from datetime import datetime
-
-        value = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         for device_id in list(self._discovery_cache):
-            known_registers = get_known_registers(device_id)
-            if not known_registers or not self.on_config_command:
-                continue
-            if any(reg.growatt.register_no == 31 for reg in known_registers.config_registers.values()):
-                LOG.info("Synchronizing time of %s", device_id)
-                self.on_config_command(device_id, 31, value)
+            self._sync_time(device_id)
         if reschedule:
             self._schedule_time_sync()
+
+    def _sync_time(self, device_id: str) -> None:
+        known_registers = get_known_registers(device_id)
+        if not known_registers or not self.on_config_command:
+            return
+        if any(reg.growatt.register_no == 31 for reg in known_registers.config_registers.values()):
+            LOG.info("Synchronizing time of %s", device_id)
+            self.on_config_command(device_id, 31, datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
+
+    def _sync_time_on_wake(self, device_id: str) -> None:
+        """With AUTO_TIME_SYNC, set the clock of a device that sends again after a pause, see TIME_SYNC_WAKE_GAP."""
+        if not settings.AUTO_TIME_SYNC:
+            return
+        now = time.monotonic()
+        last = self._last_message_at.get(device_id)
+        self._last_message_at[device_id] = now
+        if last is None or now - last >= settings.TIME_SYNC_WAKE_GAP:
+            self._sync_time(device_id)
 
     def _kickoff_next_config_read(self, device_id: str):
         with self._config_read_lock:

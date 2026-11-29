@@ -8,6 +8,7 @@
 + Simpler setup without a domain or open port: devices set to the IP address of the broker accept any certificate, so the configuration guide now uses a self-signed one
 
 ### Bug Fixes
++ The daily energy of a NEO without cloud now resets every day: with `AUTO_TIME_SYNC`, GroBro sets the clock of a device as soon as it sends again after a pause, e.g. in the morning (#87)
 + The `Broker Certificate` sensor no longer warns about a missing root or an expiring certificate when all devices are set to the IP address of the broker, they don't check the certificate then
 + Fixed the log filling up with `Parsing GrowattModbusBlock` and `'NoneType' object has no attribute 'size'` warnings for messages GroBro can't read
 

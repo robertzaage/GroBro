@@ -73,7 +73,7 @@ configuration:
     description: "Publie les états des capteurs en messages MQTT retenus, ils sont ainsi restaurés après un redémarrage du broker MQTT ou de GroBro. Les redémarrages de Home Assistant sont gérés sans cette option. Désactivé par défaut."
   AUTO_TIME_SYNC:
     name: AUTO_TIME_SYNC
-    description: "GroBro synchronise l'heure de vos appareils à 00:00 et 12:00. Désactivé par défaut."
+    description: "GroBro synchronise l'heure de vos appareils à 00:00 et 12:00 et quand un appareil émet à nouveau après une pause, par ex. un NEO le matin. Désactivé par défaut."
   READ_ALL_INTERVAL:
     name: READ_ALL_INTERVAL
     description: "Lit tous les réglages de vos appareils toutes les X minutes, comme le bouton Read All Values, pour que les commandes affichent toujours les valeurs actuelles. Chaque appareil est aussi lu une fois peu après l'envoi de ses premières données. 0 le désactive, le minimum est 5. 0 par défaut."

@@ -92,3 +92,6 @@ METER_INVERT = env_bool("METER_INVERT")
 UPDATE_CHECK = env_bool("UPDATE_CHECK")
 RUNNING_AS_ADDON = env_bool("GROBRO_ADDON")
 TIME_SYNC_HOURS = (0, 12)
+# With AUTO_TIME_SYNC, a device that sends again after this pause gets its clock set right away.
+# A NEO falls back to a stale time when it starts in the morning and never resets its daily counters.
+TIME_SYNC_WAKE_GAP = 15 * 60
