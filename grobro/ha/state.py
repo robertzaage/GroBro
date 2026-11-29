@@ -116,6 +116,34 @@ def _has_status_summary(known_registers) -> bool:
 STATUS_KEYS = ("Inverter_Status", "System_Status", "Derating_Mode", "Fault_code")
 
 
+# NEXA: `PV total power` (ppv) includes the PV of NOAHs stacked under it, which the NEXA doesn't
+# report separately (#243). Their share is the total minus the NEXA's own PV1-PV4.
+STACKED_PV_KEY = "Stacked_PV_Power"
+_OWN_PV = tuple((f"pv{n}Voltage", f"pv{n}Current") for n in range(1, 5))
+
+
+def has_stacked_pv(known_registers) -> bool:
+    regs = known_registers.input_registers if known_registers else {}
+    return "ppv" in regs and "batteryPackageQuantity" in regs and all(v in regs and i in regs for v, i in _OWN_PV)
+
+
+def stacked_pv_power(payload: dict) -> float | None:
+    """PV power of stacked NOAHs, None if the frame doesn't carry the inputs."""
+    total = payload.get("ppv")
+    count = payload.get("batteryPackageQuantity")
+    if not isinstance(total, (int, float)) or not isinstance(count, (int, float)):
+        return None
+    if count <= 1:
+        return 0.0
+    own = 0.0
+    for voltage_key, current_key in _OWN_PV:
+        voltage, current = payload.get(voltage_key), payload.get(current_key)
+        if not isinstance(voltage, (int, float)) or not isinstance(current, (int, float)):
+            return None
+        own += voltage * current
+    return round(max(0.0, total - own), 1)
+
+
 def has_fault_events(known_registers) -> bool:
     return bool(known_registers) and "Fault_code" in known_registers.input_registers
 
@@ -264,6 +292,10 @@ class StateMixin(ClientState):
         self._publish_fault_events(device_id, status_inputs, known_registers)
         if status_summary:
             payload["Status_Summary"] = status_summary
+        if has_stacked_pv(known_registers):
+            stacked = stacked_pv_power(state.payload)
+            if stacked is not None:
+                payload[STACKED_PV_KEY] = stacked
 
         if settings.FILTER_DATA_GLITCHES and known_registers:
             self._filter_energy_glitches(device_id, payload, known_registers)

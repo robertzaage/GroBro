@@ -51,6 +51,8 @@ Pick these sensors in **Settings → Dashboards → Energy**. Counters that rese
 
 Balcony devices (NEO, NOAH, NEXA) don't measure the grid connection. Use the sensors of your smart meter for grid consumption and return to grid.
 
+NOAHs stacked under a NEXA don't report their own values, the NEXA's `PV total power` includes their PV. To see it separately, enable the hidden `Stacked NOAH PV Power` sensor of the NEXA (experimental) and turn it into energy with an **Integral** helper (Settings → Devices & services → Helpers), which you can then add as solar production.
+
 ## Smart meter readings for NOAH and NEXA
 
 > **Experimental.** This passes readings to the device the way the Growatt Cloud and a Growatt smart meter do. It was verified on a NEXA 2000, the NOAH support is based on the writes of the Growatt Cloud.

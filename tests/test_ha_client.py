@@ -1707,3 +1707,15 @@ class TestFaultEvents:
 
     def test_devices_without_fault_codes_get_no_events(self, ha_client, monkeypatch):
         assert self._events(ha_client, "0PVP0000TEST0011", [{"tot_bat_soc_pct": 50}], monkeypatch) == []
+
+
+def test_stacked_noah_pv_power():
+    """NEXA register 7 includes stacked NOAHs, values from the test in #243."""
+    from grobro.ha.state import stacked_pv_power
+    payload = {"ppv": 248, "batteryPackageQuantity": 3, "pv4Voltage": 38.17, "pv4Current": 0.77}
+    payload.update({f"pv{n}{q}": 0 for n in range(1, 4) for q in ("Voltage", "Current")})
+    assert stacked_pv_power(payload) == 218.6
+    assert stacked_pv_power({**payload, "batteryPackageQuantity": 1}) == 0.0
+    assert stacked_pv_power({**payload, "ppv": 20}) == 0.0
+    assert stacked_pv_power({"batteryPackageQuantity": 3}) is None
+    assert stacked_pv_power({k: v for k, v in payload.items() if k != "pv2Current"}) is None

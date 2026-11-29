@@ -2,6 +2,7 @@
 + Blueprints for zero export, smart meter readings and fault notifications, and dashboard examples for balcony batteries and inverters
 + A `Fault` event entity for inverters and SPF devices, for automations that react to faults, warnings and cleared faults
 + The container image has a health check
++ NEXA: a hidden `Stacked NOAH PV Power` sensor shows the PV of stacked NOAHs, which the NEXA only reports as part of its total. This is experimental (#243)
 + New [register maps](https://robertzaage.github.io/GroBro/registers/) site listing every value and control per device
 + Simpler setup without a domain or open port: devices set to the IP address of the broker accept any certificate, so the configuration guide now uses a self-signed one
 

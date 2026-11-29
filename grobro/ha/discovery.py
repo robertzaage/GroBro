@@ -13,7 +13,15 @@ from grobro.ha.base import ClientState
 from grobro.ha.bridge import bridge_id
 from grobro.ha.commands import supports_meter_reading
 from grobro.ha.firmware import _COMBINED_FIRMWARE_PREFIXES
-from grobro.ha.state import _bat_count_known, _get_bat_number, _has_status_summary, _resolve_max_bat, has_fault_events
+from grobro.ha.state import (
+    STACKED_PV_KEY,
+    _bat_count_known,
+    _get_bat_number,
+    _has_status_summary,
+    _resolve_max_bat,
+    has_fault_events,
+    has_stacked_pv,
+)
 from grobro.model.growatt_registers import (
     DETECTED_DEVICES,
     GENERIC_DATALOGGER_PREFIXES,
@@ -237,6 +245,23 @@ class DiscoveryMixin(ClientState):
                 "value_template": "{{ value_json['Status_Summary'] | default('unknown') }}",
                 "unique_id": summary_uid,
                 "icon": "mdi:information-outline",
+            }
+
+        # NEXA: PV of stacked NOAHs, hidden by default as most NEXAs have none
+        if has_stacked_pv(known_registers):
+            stacked_uid = f"grobro_{device_id}_{STACKED_PV_KEY}"
+            cmps[stacked_uid] = {
+                "platform": "sensor",
+                "name": "Stacked NOAH PV Power",
+                "state_topic": f"{settings.HA_BASE_TOPIC}/grobro/{device_id}/state",
+                "value_template": f"{{{{ value_json['{STACKED_PV_KEY}'] }}}}",
+                "unique_id": stacked_uid,
+                "device_class": "power",
+                "state_class": "measurement",
+                "unit_of_measurement": "W",
+                "icon": "mdi:solar-power-variant",
+                "suggested_display_precision": 0,
+                "enabled_by_default": False,
             }
 
         # Fault events for automations: a new fault code, new warnings or a cleared fault
