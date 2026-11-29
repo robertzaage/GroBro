@@ -138,10 +138,32 @@ def test_signed_export_limit_is_read_back():
     assert reg.growatt.data.parse(struct.pack(">H", (-125) & 0xFFFF)) == pytest.approx(-12.5)
 
 
+def _run_read_all(ha_client, device_id):
+    """Press Read All Values and run the spaced reads, returns the timer intervals."""
+    timers = []
+    with patch("grobro.ha.commands.Timer", side_effect=lambda i, f, args: timers.append((i, f, args)) or MagicMock()):
+        ha_client._client.on_message(None, None, _msg(f"homeassistant/button/grobro/{device_id}/read_all/read", b"PRESS"))
+        intervals = []
+        while reads := [t for t in timers if t[1] == ha_client._send_reads_safe]:
+            timers.remove(reads[0])
+            intervals.append(reads[0][0])
+            reads[0][1](*reads[0][2])
+    return intervals
+
+
 def test_read_all_reads_packed_registers_once(ha_client, monkeypatch):
     monkeypatch.setattr("grobro.settings.MAX_SLOTS", 9)
-    with patch("grobro.ha.commands.Timer"):
-        ha_client._client.on_message(None, None, _msg(f"homeassistant/button/grobro/{XH2_ID}/read_all/read", b"PRESS"))
+    _run_read_all(ha_client, XH2_ID)
     registers = [c.args[0].register_no for c in ha_client.on_command.call_args_list]
     assert len(registers) == len(set(registers))
     assert 3038 in registers
+
+
+def test_read_all_spaces_the_reads_241(ha_client):
+    """Dataloggers drop most reads sent back to back, they go out one per READ_SPACING."""
+    from grobro.ha.commands import READ_SPACING
+
+    intervals = _run_read_all(ha_client, XH2_ID)
+    sent = ha_client.on_command.call_count
+    assert sent > 1
+    assert intervals == [READ_SPACING] * (sent - 1)

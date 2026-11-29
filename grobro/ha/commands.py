@@ -23,6 +23,9 @@ from grobro.model.modbus_message import GrowattModbusFunction
 
 LOG = logging.getLogger(__name__)
 
+# Seconds between the reads of Read All Values
+READ_SPACING = 1.0
+
 
 def make_modbus_command(device_id: str, func: GrowattModbusFunction, register_no: int, value: int | None = None) -> GrowattModbusFunctionSingle:
     """Build a single register Modbus command."""
@@ -147,8 +150,8 @@ class CommandsMixin(ClientState):
 
     def _read_all(self, device_id: str, known_registers):
         """Read all holding registers and queue the config reads (Read All Values)."""
-        # Send all modbus reads first, packed registers only once
-        read_registers: set[int] = set()
+        # Packed registers are read only once
+        read_registers: list[int] = []
         for name, register in known_registers.holding_registers.items():
             if name.startswith("slot"):
                 try:
@@ -156,18 +159,11 @@ class CommandsMixin(ClientState):
                         continue
                 except ValueError:
                     continue
-
-            pos = register.growatt.position
-            if pos.register_no in read_registers:
-                continue
-            read_registers.add(pos.register_no)
-            self._send_command(
-                make_modbus_command(
-                    device_id,
-                    GrowattModbusFunction.READ_SINGLE_REGISTER,
-                    pos.register_no,
-                )
-            )
+            if register.growatt.position.register_no not in read_registers:
+                read_registers.append(register.growatt.position.register_no)
+        self._send_reads(
+            [make_modbus_command(device_id, GrowattModbusFunction.READ_SINGLE_REGISTER, n) for n in read_registers]
+        )
 
         # Queue config reads, unless the reads of an earlier request are still running
         if self.on_config_read and known_registers.config_registers:
@@ -180,9 +176,25 @@ class CommandsMixin(ClientState):
                     q.append(cfg.growatt.register_no)
 
             # give the datalogger time to answer modbus reads
-            kickoff = Timer(3.0, self._kickoff_next_config_read, args=(device_id,))
+            kickoff = Timer(3.0 + READ_SPACING * len(read_registers), self._kickoff_next_config_read, args=(device_id,))
             kickoff.daemon = True
             kickoff.start()
+
+    def _send_reads(self, commands: list):
+        """Send reads one after another: dataloggers drop most reads sent back to back (#241)."""
+        if not commands:
+            return
+        self._send_command(commands[0])
+        if len(commands) > 1:
+            timer = Timer(READ_SPACING, self._send_reads_safe, args=(commands[1:],))
+            timer.daemon = True
+            timer.start()
+
+    def _send_reads_safe(self, commands: list):
+        try:
+            self._send_reads(commands)
+        except Exception:  # never raise in a timer
+            LOG.exception("Reading the settings failed")
 
     def _schedule_read_all(self):
         """READ_ALL_INTERVAL: read all values of every device periodically."""

@@ -1,4 +1,5 @@
 ### Bug Fixes
++ `Read All Values` sends its reads one per second instead of all at once. Dataloggers like the one of the SPF answered only a few of them, so many controls stayed `unknown`
 + GroBro no longer resends the migration stubs for the old per-entity discovery with every message of a device. They are retained, so they now go out once per device and connection. Before, a NEO sending every second put about 200 extra messages per second on the broker
 + GroBro passes at most one smart meter reading every 5 seconds to a NOAH or NEXA, also from the `Smart Meter Reading` control. Faster readings piled up in the NEXA, which only takes about one every 4–5 seconds (#258)
 
