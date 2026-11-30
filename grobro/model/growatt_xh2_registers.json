@@ -3644,8 +3644,8 @@
     "SysState_Mode": {
       "growatt": {
         "position": {
-          "register_no": 3189,
-          "offset": 1,
+          "register_no": 3166,
+          "offset": 0,
           "size": 1
         },
         "data": {
@@ -3653,16 +3653,15 @@
           "enum_options": {
             "enum_type": "INT_MAP",
             "values": {
-              "0": "StandbyStatus",
-              "1": "NormalStatus",
-              "2": "FaultStatus",
-              "3": "FlashStatus"
+              "0": "No charge or discharge",
+              "1": "Charging",
+              "2": "Discharging"
             }
           }
         }
       },
       "homeassistant": {
-        "name": "System work State and mode",
+        "name": "Battery mode",
         "publish": false,
         "icon": "mdi:alert-circle"
       }
@@ -3672,23 +3671,23 @@
         "position": {
           "register_no": 3166,
           "offset": 1,
-          "size": 2
+          "size": 1
         },
         "data": {
           "data_type": "ENUM",
           "enum_options": {
             "enum_type": "INT_MAP",
             "values": {
-              "0": "StandbyStatus",
-              "1": "NormalStatus",
-              "2": "FaultStatus",
-              "3": "FlashStatus"
+              "0": "Standby",
+              "1": "Normal",
+              "2": "Fault",
+              "3": "Update"
             }
           }
         }
       },
       "homeassistant": {
-        "name": "System work State and mode",
+        "name": "Battery state",
         "publish": false,
         "icon": "mdi:alert-circle"
       }
@@ -3696,7 +3695,7 @@
     "FaultCode": {
       "growatt": {
         "position": {
-          "register_no": 3190,
+          "register_no": 3167,
           "offset": 0,
           "size": 2
         },
@@ -3709,7 +3708,7 @@
         }
       },
       "homeassistant": {
-        "name": "Storge device fault code",
+        "name": "Battery fault code",
         "publish": false,
         "icon": "mdi:alert-circle"
       }
@@ -3717,7 +3716,7 @@
     "WarnCode": {
       "growatt": {
         "position": {
-          "register_no": 3191,
+          "register_no": 3168,
           "offset": 0,
           "size": 2
         },
@@ -3730,7 +3729,7 @@
         }
       },
       "homeassistant": {
-        "name": "Storge device warning code",
+        "name": "Battery warning code",
         "publish": false,
         "state_class": "measurement",
         "icon": "mdi:information-outline"
@@ -3815,7 +3814,7 @@
     "Vbus1": {
       "growatt": {
         "position": {
-          "register_no": 3195,
+          "register_no": 3172,
           "offset": 0,
           "size": 2
         },
@@ -3828,7 +3827,7 @@
         }
       },
       "homeassistant": {
-        "name": "BUS1 voltage",
+        "name": "Total BUS voltage",
         "publish": false,
         "state_class": "measurement",
         "device_class": "voltage",
@@ -3839,7 +3838,7 @@
     "Vbus2": {
       "growatt": {
         "position": {
-          "register_no": 3196,
+          "register_no": 3173,
           "offset": 0,
           "size": 2
         },
@@ -3852,7 +3851,7 @@
         }
       },
       "homeassistant": {
-        "name": "BUS2 voltage",
+        "name": "Upper BUS voltage",
         "publish": false,
         "state_class": "measurement",
         "device_class": "voltage",
@@ -3863,7 +3862,7 @@
     "Ibb": {
       "growatt": {
         "position": {
-          "register_no": 3197,
+          "register_no": 3174,
           "offset": 0,
           "size": 2
         },
@@ -3887,7 +3886,7 @@
     "Illc": {
       "growatt": {
         "position": {
-          "register_no": 3198,
+          "register_no": 3175,
           "offset": 0,
           "size": 2
         },
@@ -3911,7 +3910,7 @@
     "TempA": {
       "growatt": {
         "position": {
-          "register_no": 3199,
+          "register_no": 3176,
           "offset": 0,
           "size": 2
         },
@@ -3924,7 +3923,7 @@
         }
       },
       "homeassistant": {
-        "name": "Temperture A",
+        "name": "Temperature A",
         "publish": false,
         "state_class": "measurement",
         "device_class": "temperature",
@@ -3935,7 +3934,7 @@
     "TempB": {
       "growatt": {
         "position": {
-          "register_no": 3200,
+          "register_no": 3177,
           "offset": 0,
           "size": 2
         },
@@ -3948,7 +3947,7 @@
         }
       },
       "homeassistant": {
-        "name": "Temperture B",
+        "name": "Temperature B",
         "publish": false,
         "state_class": "measurement",
         "device_class": "temperature",
@@ -4046,7 +4045,337 @@
       },
       "experimental": true
     },
-    "BDC2_Flag": {
+    "BMS_MaxVoltCellNo": {
+      "growatt": {
+        "position": {
+          "register_no": 3189,
+          "offset": 0,
+          "size": 2
+        },
+        "data": {
+          "data_type": "FLOAT",
+          "float_options": {
+            "delta": 0.0,
+            "multiplier": 1.0
+          }
+        }
+      },
+      "homeassistant": {
+        "name": "BMS cell with max. voltage",
+        "publish": false,
+        "state_class": "measurement",
+        "icon": "mdi:information-outline"
+      },
+      "experimental": true
+    },
+    "BMS_MinVoltCellNo": {
+      "growatt": {
+        "position": {
+          "register_no": 3190,
+          "offset": 0,
+          "size": 2
+        },
+        "data": {
+          "data_type": "FLOAT",
+          "float_options": {
+            "delta": 0.0,
+            "multiplier": 1.0
+          }
+        }
+      },
+      "homeassistant": {
+        "name": "BMS cell with min. voltage",
+        "publish": false,
+        "state_class": "measurement",
+        "icon": "mdi:information-outline"
+      },
+      "experimental": true
+    },
+    "BMS_MaxCellTemp": {
+      "growatt": {
+        "position": {
+          "register_no": 3192,
+          "offset": 0,
+          "size": 2
+        },
+        "data": {
+          "data_type": "FLOAT",
+          "float_options": {
+            "delta": 0.0,
+            "multiplier": 0.1
+          }
+        }
+      },
+      "homeassistant": {
+        "name": "BMS max. cell temperature",
+        "publish": false,
+        "state_class": "measurement",
+        "device_class": "temperature",
+        "unit_of_measurement": "°C",
+        "icon": "mdi:thermometer"
+      },
+      "experimental": true
+    },
+    "BMS_AvgTemp": {
+      "growatt": {
+        "position": {
+          "register_no": 3193,
+          "offset": 0,
+          "size": 2
+        },
+        "data": {
+          "data_type": "FLOAT",
+          "float_options": {
+            "delta": 0.0,
+            "multiplier": 0.1
+          }
+        }
+      },
+      "homeassistant": {
+        "name": "BMS average temperature",
+        "publish": false,
+        "state_class": "measurement",
+        "device_class": "temperature",
+        "unit_of_measurement": "°C",
+        "icon": "mdi:thermometer"
+      },
+      "experimental": true
+    },
+    "BMS_MaxSOC": {
+      "growatt": {
+        "position": {
+          "register_no": 3196,
+          "offset": 0,
+          "size": 2
+        },
+        "data": {
+          "data_type": "FLOAT",
+          "float_options": {
+            "delta": 0.0,
+            "multiplier": 1.0
+          }
+        }
+      },
+      "homeassistant": {
+        "name": "BMS max. SOC",
+        "publish": false,
+        "state_class": "measurement",
+        "unit_of_measurement": "%",
+        "icon": "mdi:battery"
+      },
+      "experimental": true
+    },
+    "BMS_MinSOC": {
+      "growatt": {
+        "position": {
+          "register_no": 3197,
+          "offset": 0,
+          "size": 2
+        },
+        "data": {
+          "data_type": "FLOAT",
+          "float_options": {
+            "delta": 0.0,
+            "multiplier": 1.0
+          }
+        }
+      },
+      "homeassistant": {
+        "name": "BMS min. SOC",
+        "publish": false,
+        "state_class": "measurement",
+        "unit_of_measurement": "%",
+        "icon": "mdi:battery"
+      },
+      "experimental": true
+    },
+    "BMS_PackCount": {
+      "growatt": {
+        "position": {
+          "register_no": 3198,
+          "offset": 0,
+          "size": 2
+        },
+        "data": {
+          "data_type": "FLOAT",
+          "float_options": {
+            "delta": 0.0,
+            "multiplier": 1.0
+          }
+        }
+      },
+      "homeassistant": {
+        "name": "BMS battery packs",
+        "publish": false,
+        "state_class": "measurement",
+        "icon": "mdi:information-outline"
+      },
+      "experimental": true
+    },
+    "BMS_DerateReason": {
+      "growatt": {
+        "position": {
+          "register_no": 3199,
+          "offset": 0,
+          "size": 2
+        },
+        "data": {
+          "data_type": "FLOAT",
+          "float_options": {
+            "delta": 0.0,
+            "multiplier": 1.0
+          }
+        }
+      },
+      "homeassistant": {
+        "name": "BMS derating reason",
+        "publish": false,
+        "state_class": "measurement",
+        "icon": "mdi:information-outline"
+      },
+      "experimental": true
+    },
+    "BMS_FullCapacity": {
+      "growatt": {
+        "position": {
+          "register_no": 3200,
+          "offset": 0,
+          "size": 2
+        },
+        "data": {
+          "data_type": "FLOAT",
+          "float_options": {
+            "delta": 0.0,
+            "multiplier": 1.0
+          }
+        }
+      },
+      "homeassistant": {
+        "name": "BMS full charge capacity",
+        "publish": false,
+        "state_class": "measurement",
+        "unit_of_measurement": "Ah",
+        "icon": "mdi:battery"
+      },
+      "experimental": true
+    },
+    "BMS_RemainingCapacity": {
+      "growatt": {
+        "position": {
+          "register_no": 3201,
+          "offset": 0,
+          "size": 2
+        },
+        "data": {
+          "data_type": "FLOAT",
+          "float_options": {
+            "delta": 0.0,
+            "multiplier": 1.0
+          }
+        }
+      },
+      "homeassistant": {
+        "name": "BMS remaining capacity",
+        "publish": false,
+        "state_class": "measurement",
+        "unit_of_measurement": "Ah",
+        "icon": "mdi:battery"
+      },
+      "experimental": true
+    },
+    "BMS_Protect1": {
+      "growatt": {
+        "position": {
+          "register_no": 3202,
+          "offset": 0,
+          "size": 2
+        },
+        "data": {
+          "data_type": "FLOAT",
+          "float_options": {
+            "delta": 0.0,
+            "multiplier": 1.0
+          }
+        }
+      },
+      "homeassistant": {
+        "name": "BMS protection 1",
+        "publish": false,
+        "state_class": "measurement",
+        "icon": "mdi:information-outline"
+      },
+      "experimental": true
+    },
+    "BMS_Warn1": {
+      "growatt": {
+        "position": {
+          "register_no": 3203,
+          "offset": 0,
+          "size": 2
+        },
+        "data": {
+          "data_type": "FLOAT",
+          "float_options": {
+            "delta": 0.0,
+            "multiplier": 1.0
+          }
+        }
+      },
+      "homeassistant": {
+        "name": "BMS warning 1",
+        "publish": false,
+        "state_class": "measurement",
+        "icon": "mdi:information-outline"
+      },
+      "experimental": true
+    },
+    "BMS_Fault1": {
+      "growatt": {
+        "position": {
+          "register_no": 3204,
+          "offset": 0,
+          "size": 2
+        },
+        "data": {
+          "data_type": "FLOAT",
+          "float_options": {
+            "delta": 0.0,
+            "multiplier": 1.0
+          }
+        }
+      },
+      "homeassistant": {
+        "name": "BMS fault 1",
+        "publish": false,
+        "state_class": "measurement",
+        "icon": "mdi:information-outline"
+      },
+      "experimental": true
+    },
+    "BMS_Fault2": {
+      "growatt": {
+        "position": {
+          "register_no": 3205,
+          "offset": 0,
+          "size": 2
+        },
+        "data": {
+          "data_type": "FLOAT",
+          "float_options": {
+            "delta": 0.0,
+            "multiplier": 1.0
+          }
+        }
+      },
+      "homeassistant": {
+        "name": "BMS fault 2",
+        "publish": false,
+        "state_class": "measurement",
+        "icon": "mdi:information-outline"
+      },
+      "experimental": true
+    },
+    "BatIsoStatus": {
       "growatt": {
         "position": {
           "register_no": 3210,
@@ -4056,30 +4385,38 @@
         "data": {
           "data_type": "ENUM",
           "enum_options": {
-            "enum_type": "BITFIELD",
+            "enum_type": "INT_MAP",
             "values": {
-              "0": "ChargeEn; BDC allows charging",
-              "1": "DischargeEn; BDC allows discharge",
-              "2": "Reserved",
-              "3": "Reserved",
-              "4": "Reserved",
-              "5": "Reserved",
-              "6": "Reserved",
-              "7": "Reserved",
-              "8": "WarnSubCode; BDC sub-warning code",
-              "9": "WarnSubCode; BDC sub-warning code",
-              "10": "WarnSubCode; BDC sub-warning code",
-              "11": "WarnSubCode; BDC sub-warning code",
-              "12": "FaultSubCode; BDC sub-error code",
-              "13": "FaultSubCode; BDC sub-error code",
-              "14": "FaultSubCode; BDC sub-error code",
-              "15": "FaultSubCode; BDC sub-error code"
+              "0": "Not detected",
+              "1": "Detection completed"
             }
           }
         }
       },
       "homeassistant": {
-        "name": "BDC mark (charge and discharge, fault alarm code)",
+        "name": "Battery isolation detection",
+        "publish": false,
+        "icon": "mdi:information-outline"
+      },
+      "experimental": true
+    },
+    "BMS_RequestFlag": {
+      "growatt": {
+        "position": {
+          "register_no": 3211,
+          "offset": 0,
+          "size": 2
+        },
+        "data": {
+          "data_type": "FLOAT",
+          "float_options": {
+            "delta": 0.0,
+            "multiplier": 1.0
+          }
+        }
+      },
+      "homeassistant": {
+        "name": "BMS charge and discharge request",
         "publish": false,
         "state_class": "measurement",
         "icon": "mdi:information-outline"
@@ -4133,7 +4470,7 @@
         }
       },
       "homeassistant": {
-        "name": "Error information from BMS",
+        "name": "BMS protection 2",
         "publish": false,
         "state_class": "measurement",
         "icon": "mdi:information-outline"
@@ -4156,7 +4493,7 @@
         }
       },
       "homeassistant": {
-        "name": "Warning information from BMS",
+        "name": "BMS warning 2",
         "publish": false,
         "state_class": "measurement",
         "icon": "mdi:information-outline"
@@ -4280,7 +4617,7 @@
         }
       },
       "homeassistant": {
-        "name": "Max. charge or discharge current from BMS (pylon)",
+        "name": "BMS max. charge current",
         "publish": false,
         "state_class": "measurement",
         "device_class": "current",
@@ -4289,7 +4626,7 @@
       },
       "experimental": true
     },
-    "BMS_DeltaVolt": {
+    "BMS_MaxDischrCurr": {
       "growatt": {
         "position": {
           "register_no": 3220,
@@ -4305,12 +4642,12 @@
         }
       },
       "homeassistant": {
-        "name": "Delta V from BMS",
+        "name": "BMS max. discharge current",
         "publish": false,
         "state_class": "measurement",
         "device_class": "current",
         "unit_of_measurement": "A",
-        "icon": "mdi:current-ac"
+        "icon": "mdi:current-dc"
       },
       "experimental": true
     },
@@ -4360,7 +4697,7 @@
       },
       "experimental": true
     },
-    "BMS_ConstantVolt": {
+    "BMS_ChargeVoltLimit": {
       "growatt": {
         "position": {
           "register_no": 3223,
@@ -4376,7 +4713,7 @@
         }
       },
       "homeassistant": {
-        "name": "CV voltage from BMS",
+        "name": "BMS charge voltage limit",
         "publish": false,
         "state_class": "measurement",
         "device_class": "voltage",
@@ -4386,7 +4723,7 @@
       },
       "experimental": true
     },
-    "BMS_BMSInfo": {
+    "BMS_DischrVoltLimit": {
       "growatt": {
         "position": {
           "register_no": 3224,
@@ -4397,19 +4734,22 @@
           "data_type": "FLOAT",
           "float_options": {
             "delta": 0.0,
-            "multiplier": 1.0
+            "multiplier": 0.01
           }
         }
       },
       "homeassistant": {
-        "name": "BMSInformation from BMS",
+        "name": "BMS discharge voltage limit",
         "publish": false,
         "state_class": "measurement",
-        "icon": "mdi:information-outline"
+        "device_class": "voltage",
+        "unit_of_measurement": "V",
+        "icon": "mdi:flash",
+        "offline": "hold"
       },
       "experimental": true
     },
-    "BMS_PackInfo": {
+    "BMS_Warn3": {
       "growatt": {
         "position": {
           "register_no": 3225,
@@ -4425,14 +4765,14 @@
         }
       },
       "homeassistant": {
-        "name": "Pack Information from BMS",
+        "name": "BMS warning 3",
         "publish": false,
         "state_class": "measurement",
         "icon": "mdi:information-outline"
       },
       "experimental": true
     },
-    "BMS_UsingCap": {
+    "BMS_Protect3": {
       "growatt": {
         "position": {
           "register_no": 3226,
@@ -4448,17 +4788,17 @@
         }
       },
       "homeassistant": {
-        "name": "Using Cap from BMS",
+        "name": "BMS protection 3",
         "publish": false,
         "state_class": "measurement",
         "icon": "mdi:information-outline"
       },
       "experimental": true
     },
-    "BMS_FW": {
+    "BMS_CellVoltMax": {
       "growatt": {
         "position": {
-          "register_no": 3227,
+          "register_no": 3230,
           "offset": 0,
           "size": 2
         },
@@ -4466,22 +4806,27 @@
           "data_type": "FLOAT",
           "float_options": {
             "delta": 0.0,
-            "multiplier": 1.0
+            "multiplier": 0.001
           }
         }
       },
       "homeassistant": {
-        "name": "BMS Firmware",
-        "publish": false,
+        "name": "Max. cell voltage",
+        "publish": true,
         "state_class": "measurement",
-        "icon": "mdi:information-outline"
+        "entity_category": "diagnostic",
+        "enabled_by_default": false,
+        "device_class": "voltage",
+        "unit_of_measurement": "V",
+        "icon": "mdi:flash",
+        "offline": "hold"
       },
       "experimental": true
     },
-    "BMS_MCUVersio": {
+    "BMS_CellVoltMin": {
       "growatt": {
         "position": {
-          "register_no": 3228,
+          "register_no": 3231,
           "offset": 0,
           "size": 2
         },
@@ -4489,41 +4834,46 @@
           "data_type": "FLOAT",
           "float_options": {
             "delta": 0.0,
-            "multiplier": 1.0
+            "multiplier": 0.001
           }
         }
       },
       "homeassistant": {
-        "name": "MCU Software version from BMS",
-        "publish": false,
+        "name": "Min. cell voltage",
+        "publish": true,
         "state_class": "measurement",
-        "icon": "mdi:information-outline"
+        "entity_category": "diagnostic",
+        "enabled_by_default": false,
+        "device_class": "voltage",
+        "unit_of_measurement": "V",
+        "icon": "mdi:flash",
+        "offline": "hold"
       },
       "experimental": true
     },
-    "BMSCommType": {
+    "BMS_LoadVolt": {
       "growatt": {
         "position": {
-          "register_no": 3229,
+          "register_no": 3232,
           "offset": 0,
           "size": 2
         },
         "data": {
-          "data_type": "ENUM",
-          "enum_options": {
-            "enum_type": "INT_MAP",
-            "values": {
-              "0": "RS485",
-              "1": "CAN"
-            }
+          "data_type": "FLOAT",
+          "float_options": {
+            "delta": 0.0,
+            "multiplier": 0.01
           }
         }
       },
       "homeassistant": {
-        "name": "BMS Communication Type",
+        "name": "Battery load voltage",
         "publish": false,
         "state_class": "measurement",
-        "icon": "mdi:information-outline"
+        "device_class": "voltage",
+        "unit_of_measurement": "V",
+        "icon": "mdi:flash",
+        "offline": "hold"
       },
       "experimental": true
     },
