@@ -99,9 +99,33 @@
 [
 {
 "device_id": "HAQ000SNAP00001",
+"function": 5,
+"register_no": 39,
+"value": 39
+}
+],
+[
+{
+"device_id": "HAQ000SNAP00001",
+"function": 5,
+"register_no": 39,
+"value": 39
+}
+],
+[
+{
+"device_id": "HAQ000SNAP00001",
+"function": 5,
+"register_no": 39,
+"value": 39
+}
+],
+[
+{
+"device_id": "HAQ000SNAP00001",
 "function": 6,
 "register_no": 37,
-"value": 6
+"value": 200
 }
 ],
 [
@@ -115,9 +139,17 @@
 [
 {
 "device_id": "HAQ000SNAP00001",
+"function": 5,
+"register_no": 39,
+"value": 39
+}
+],
+[
+{
+"device_id": "HAQ000SNAP00001",
 "function": 6,
 "register_no": 95,
-"value": 10
+"value": 200
 }
 ],
 [
@@ -131,9 +163,17 @@
 [
 {
 "device_id": "HAQ000SNAP00001",
+"function": 5,
+"register_no": 39,
+"value": 39
+}
+],
+[
+{
+"device_id": "HAQ000SNAP00001",
 "function": 6,
 "register_no": 82,
-"value": 5
+"value": 200
 }
 ],
 [
@@ -258,12 +298,52 @@ true
 true
 ],
 [
+"homeassistant/sensor/grobro/HAQ000SNAP00001_battery_type/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/sensor/grobro/HAQ000SNAP00001_battery_type_read/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/number/grobro/HAQ000SNAP00001_bulk_charge_voltage/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/number/grobro/HAQ000SNAP00001_bulk_charge_voltage_read/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/number/grobro/HAQ000SNAP00001_float_charge_voltage/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/number/grobro/HAQ000SNAP00001_float_charge_voltage_read/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
 "homeassistant/number/grobro/HAQ000SNAP00001_battery_to_grid_soc/config",
 "{\"migrate_discovery\": true}",
 true
 ],
 [
 "homeassistant/number/grobro/HAQ000SNAP00001_battery_to_grid_soc_read/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/number/grobro/HAQ000SNAP00001_battery_to_grid_voltage/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/number/grobro/HAQ000SNAP00001_battery_to_grid_voltage_read/config",
 "{\"migrate_discovery\": true}",
 true
 ],
@@ -278,12 +358,92 @@ true
 true
 ],
 [
+"homeassistant/number/grobro/HAQ000SNAP00001_grid_to_battery_voltage/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/number/grobro/HAQ000SNAP00001_grid_to_battery_voltage_read/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
 "homeassistant/number/grobro/HAQ000SNAP00001_battery_cutoff_soc/config",
 "{\"migrate_discovery\": true}",
 true
 ],
 [
 "homeassistant/number/grobro/HAQ000SNAP00001_battery_cutoff_soc_read/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/number/grobro/HAQ000SNAP00001_battery_cutoff_voltage/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/number/grobro/HAQ000SNAP00001_battery_cutoff_voltage_read/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/sensor/grobro/HAQ000SNAP00001_low_dc_cutoff_voltage/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/sensor/grobro/HAQ000SNAP00001_low_dc_cutoff_voltage_read/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/sensor/grobro/HAQ000SNAP00001_battery_feed_loss_voltage/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/sensor/grobro/HAQ000SNAP00001_battery_feed_loss_voltage_read/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/sensor/grobro/HAQ000SNAP00001_battery_feed_back_voltage/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/sensor/grobro/HAQ000SNAP00001_battery_feed_back_voltage_read/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/sensor/grobro/HAQ000SNAP00001_battery_feed_loss_soc/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/sensor/grobro/HAQ000SNAP00001_battery_feed_loss_soc_read/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/sensor/grobro/HAQ000SNAP00001_battery_feed_back_soc/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/sensor/grobro/HAQ000SNAP00001_battery_feed_back_soc_read/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/sensor/grobro/HAQ000SNAP00001_second_output_loss_voltage/config",
+"{\"migrate_discovery\": true}",
+true
+],
+[
+"homeassistant/sensor/grobro/HAQ000SNAP00001_second_output_loss_voltage_read/config",
 "{\"migrate_discovery\": true}",
 true
 ],
@@ -609,7 +769,7 @@ true
 ],
 [
 "homeassistant/device/HAQ000SNAP00001/config",
-"@84370f3886d2",
+"@ad456f9868cf",
 true
 ],
 [
@@ -698,18 +858,78 @@ true
 true
 ],
 [
+"homeassistant/sensor/grobro/HAQ000SNAP00001/battery_type/get",
+"AGM",
+true
+],
+[
+"homeassistant/number/grobro/HAQ000SNAP00001/bulk_charge_voltage/get",
+49.5,
+true
+],
+[
+"homeassistant/number/grobro/HAQ000SNAP00001/float_charge_voltage/get",
+56.5,
+true
+],
+[
 "homeassistant/number/grobro/HAQ000SNAP00001/battery_to_grid_soc/get",
-42,
+63.5,
+true
+],
+[
+"homeassistant/number/grobro/HAQ000SNAP00001/battery_to_grid_voltage/get",
+70.5,
 true
 ],
 [
 "homeassistant/number/grobro/HAQ000SNAP00001/grid_to_battery_soc/get",
-49,
+77.5,
+true
+],
+[
+"homeassistant/number/grobro/HAQ000SNAP00001/grid_to_battery_voltage/get",
+84.5,
 true
 ],
 [
 "homeassistant/number/grobro/HAQ000SNAP00001/battery_cutoff_soc/get",
-56,
+91.5,
+true
+],
+[
+"homeassistant/number/grobro/HAQ000SNAP00001/battery_cutoff_voltage/get",
+98.5,
+true
+],
+[
+"homeassistant/sensor/grobro/HAQ000SNAP00001/low_dc_cutoff_voltage/get",
+105.5,
+true
+],
+[
+"homeassistant/sensor/grobro/HAQ000SNAP00001/battery_feed_loss_voltage/get",
+112.5,
+true
+],
+[
+"homeassistant/sensor/grobro/HAQ000SNAP00001/battery_feed_back_voltage/get",
+6.5,
+true
+],
+[
+"homeassistant/sensor/grobro/HAQ000SNAP00001/battery_feed_loss_soc/get",
+13.5,
+true
+],
+[
+"homeassistant/sensor/grobro/HAQ000SNAP00001/battery_feed_back_soc/get",
+20.5,
+true
+],
+[
+"homeassistant/sensor/grobro/HAQ000SNAP00001/second_output_loss_voltage/get",
+27.5,
 true
 ],
 [
@@ -729,7 +949,7 @@ true
 ],
 [
 "homeassistant/device/HAQ000SNAP00001/config",
-"@84370f3886d2",
+"@ad456f9868cf",
 true
 ],
 [
@@ -930,7 +1150,7 @@ false
 "Status_Summary": "PV & Grid Supporting Loads – Battery voltage low (4) – Fan lock, Battery overcharged, Overload, Parallel version different, Host lost",
 "System_Status": "PV & Grid Supporting Loads"
 },
-"@84370f3886d2": {
+"@ad456f9868cf": {
 "avty": [
 {
 "t": "homeassistant/grobro/HAQ000SNAP00001/availability"
@@ -1687,6 +1907,19 @@ false
 "unit_of_measurement": "A"
 },
 "grobro_HAQ000SNAP00001_cmd_battery_cutoff_soc": {
+"avty": [
+{
+"t": "homeassistant/grobro/HAQ000SNAP00001/availability"
+},
+{
+"t": "homeassistant/grobro/bridge/availability"
+},
+{
+"t": "homeassistant/sensor/grobro/HAQ000SNAP00001/battery_type/get",
+"val_tpl": "{{ 'online' if value in [\"Lithium\"] else 'offline' }}"
+}
+],
+"avty_mode": "all",
 "command_topic": "homeassistant/number/grobro/HAQ000SNAP00001/battery_cutoff_soc/set",
 "device_class": "battery",
 "entity_category": "config",
@@ -1702,7 +1935,97 @@ false
 "unique_id": "grobro_HAQ000SNAP00001_cmd_battery_cutoff_soc",
 "unit_of_measurement": "%"
 },
+"grobro_HAQ000SNAP00001_cmd_battery_cutoff_voltage": {
+"avty": [
+{
+"t": "homeassistant/grobro/HAQ000SNAP00001/availability"
+},
+{
+"t": "homeassistant/grobro/bridge/availability"
+},
+{
+"t": "homeassistant/sensor/grobro/HAQ000SNAP00001/battery_type/get",
+"val_tpl": "{{ 'online' if value in [\"AGM\", \"Flooded\", \"User\", \"User 2\"] else 'offline' }}"
+}
+],
+"avty_mode": "all",
+"command_topic": "homeassistant/number/grobro/HAQ000SNAP00001/battery_cutoff_voltage/set",
+"device_class": "voltage",
+"entity_category": "config",
+"icon": "mdi:battery-off-outline",
+"max": 64.0,
+"min": 20.0,
+"name": "Battery Cut-off Voltage",
+"platform": "number",
+"publish": true,
+"state_topic": "homeassistant/number/grobro/HAQ000SNAP00001/battery_cutoff_voltage/get",
+"step": 0.1,
+"type": "number",
+"unique_id": "grobro_HAQ000SNAP00001_cmd_battery_cutoff_voltage",
+"unit_of_measurement": "V"
+},
+"grobro_HAQ000SNAP00001_cmd_battery_feed_back_soc": {
+"device_class": "battery",
+"entity_category": "diagnostic",
+"icon": "mdi:transmission-tower-export",
+"name": "Battery Feed Resume SoC",
+"platform": "sensor",
+"publish": true,
+"state_topic": "homeassistant/sensor/grobro/HAQ000SNAP00001/battery_feed_back_soc/get",
+"type": "sensor",
+"unique_id": "grobro_HAQ000SNAP00001_cmd_battery_feed_back_soc",
+"unit_of_measurement": "%"
+},
+"grobro_HAQ000SNAP00001_cmd_battery_feed_back_voltage": {
+"device_class": "voltage",
+"entity_category": "diagnostic",
+"icon": "mdi:transmission-tower-export",
+"name": "Battery Feed Resume Voltage",
+"platform": "sensor",
+"publish": true,
+"state_topic": "homeassistant/sensor/grobro/HAQ000SNAP00001/battery_feed_back_voltage/get",
+"type": "sensor",
+"unique_id": "grobro_HAQ000SNAP00001_cmd_battery_feed_back_voltage",
+"unit_of_measurement": "V"
+},
+"grobro_HAQ000SNAP00001_cmd_battery_feed_loss_soc": {
+"device_class": "battery",
+"entity_category": "diagnostic",
+"icon": "mdi:transmission-tower-export",
+"name": "Battery Feed Stop SoC",
+"platform": "sensor",
+"publish": true,
+"state_topic": "homeassistant/sensor/grobro/HAQ000SNAP00001/battery_feed_loss_soc/get",
+"type": "sensor",
+"unique_id": "grobro_HAQ000SNAP00001_cmd_battery_feed_loss_soc",
+"unit_of_measurement": "%"
+},
+"grobro_HAQ000SNAP00001_cmd_battery_feed_loss_voltage": {
+"device_class": "voltage",
+"entity_category": "diagnostic",
+"icon": "mdi:transmission-tower-export",
+"name": "Battery Feed Stop Voltage",
+"platform": "sensor",
+"publish": true,
+"state_topic": "homeassistant/sensor/grobro/HAQ000SNAP00001/battery_feed_loss_voltage/get",
+"type": "sensor",
+"unique_id": "grobro_HAQ000SNAP00001_cmd_battery_feed_loss_voltage",
+"unit_of_measurement": "V"
+},
 "grobro_HAQ000SNAP00001_cmd_battery_to_grid_soc": {
+"avty": [
+{
+"t": "homeassistant/grobro/HAQ000SNAP00001/availability"
+},
+{
+"t": "homeassistant/grobro/bridge/availability"
+},
+{
+"t": "homeassistant/sensor/grobro/HAQ000SNAP00001/battery_type/get",
+"val_tpl": "{{ 'online' if value in [\"Lithium\"] else 'offline' }}"
+}
+],
+"avty_mode": "all",
 "command_topic": "homeassistant/number/grobro/HAQ000SNAP00001/battery_to_grid_soc/set",
 "device_class": "battery",
 "entity_category": "config",
@@ -1717,6 +2040,74 @@ false
 "type": "number",
 "unique_id": "grobro_HAQ000SNAP00001_cmd_battery_to_grid_soc",
 "unit_of_measurement": "%"
+},
+"grobro_HAQ000SNAP00001_cmd_battery_to_grid_voltage": {
+"avty": [
+{
+"t": "homeassistant/grobro/HAQ000SNAP00001/availability"
+},
+{
+"t": "homeassistant/grobro/bridge/availability"
+},
+{
+"t": "homeassistant/sensor/grobro/HAQ000SNAP00001/battery_type/get",
+"val_tpl": "{{ 'online' if value in [\"AGM\", \"Flooded\", \"User\", \"User 2\"] else 'offline' }}"
+}
+],
+"avty_mode": "all",
+"command_topic": "homeassistant/number/grobro/HAQ000SNAP00001/battery_to_grid_voltage/set",
+"device_class": "voltage",
+"entity_category": "config",
+"icon": "mdi:battery-arrow-down",
+"max": 64.0,
+"min": 20.0,
+"name": "Switch to Grid Voltage",
+"platform": "number",
+"publish": true,
+"state_topic": "homeassistant/number/grobro/HAQ000SNAP00001/battery_to_grid_voltage/get",
+"step": 0.1,
+"type": "number",
+"unique_id": "grobro_HAQ000SNAP00001_cmd_battery_to_grid_voltage",
+"unit_of_measurement": "V"
+},
+"grobro_HAQ000SNAP00001_cmd_battery_type": {
+"entity_category": "diagnostic",
+"icon": "mdi:battery-heart-variant",
+"name": "Battery Type",
+"platform": "sensor",
+"publish": true,
+"state_topic": "homeassistant/sensor/grobro/HAQ000SNAP00001/battery_type/get",
+"type": "sensor",
+"unique_id": "grobro_HAQ000SNAP00001_cmd_battery_type"
+},
+"grobro_HAQ000SNAP00001_cmd_bulk_charge_voltage": {
+"avty": [
+{
+"t": "homeassistant/grobro/HAQ000SNAP00001/availability"
+},
+{
+"t": "homeassistant/grobro/bridge/availability"
+},
+{
+"t": "homeassistant/sensor/grobro/HAQ000SNAP00001/battery_type/get",
+"val_tpl": "{{ 'online' if value in [\"User\", \"User 2\"] else 'offline' }}"
+}
+],
+"avty_mode": "all",
+"command_topic": "homeassistant/number/grobro/HAQ000SNAP00001/bulk_charge_voltage/set",
+"device_class": "voltage",
+"entity_category": "config",
+"icon": "mdi:battery-charging-high",
+"max": 58.4,
+"min": 50.0,
+"name": "Bulk Charge Voltage",
+"platform": "number",
+"publish": true,
+"state_topic": "homeassistant/number/grobro/HAQ000SNAP00001/bulk_charge_voltage/get",
+"step": 0.1,
+"type": "number",
+"unique_id": "grobro_HAQ000SNAP00001_cmd_bulk_charge_voltage",
+"unit_of_measurement": "V"
 },
 "grobro_HAQ000SNAP00001_cmd_buzzer": {
 "command_topic": "homeassistant/switch/grobro/HAQ000SNAP00001/buzzer/set",
@@ -1758,6 +2149,35 @@ false
 "unique_id": "grobro_HAQ000SNAP00001_cmd_data_interval",
 "unit_of_measurement": "min"
 },
+"grobro_HAQ000SNAP00001_cmd_float_charge_voltage": {
+"avty": [
+{
+"t": "homeassistant/grobro/HAQ000SNAP00001/availability"
+},
+{
+"t": "homeassistant/grobro/bridge/availability"
+},
+{
+"t": "homeassistant/sensor/grobro/HAQ000SNAP00001/battery_type/get",
+"val_tpl": "{{ 'online' if value in [\"User\", \"User 2\"] else 'offline' }}"
+}
+],
+"avty_mode": "all",
+"command_topic": "homeassistant/number/grobro/HAQ000SNAP00001/float_charge_voltage/set",
+"device_class": "voltage",
+"entity_category": "config",
+"icon": "mdi:battery-charging-medium",
+"max": 56.0,
+"min": 50.0,
+"name": "Float Charge Voltage",
+"platform": "number",
+"publish": true,
+"state_topic": "homeassistant/number/grobro/HAQ000SNAP00001/float_charge_voltage/get",
+"step": 0.1,
+"type": "number",
+"unique_id": "grobro_HAQ000SNAP00001_cmd_float_charge_voltage",
+"unit_of_measurement": "V"
+},
 "grobro_HAQ000SNAP00001_cmd_generator_charge_current": {
 "command_topic": "homeassistant/number/grobro/HAQ000SNAP00001/generator_charge_current/set",
 "device_class": "current",
@@ -1774,6 +2194,19 @@ false
 "unit_of_measurement": "A"
 },
 "grobro_HAQ000SNAP00001_cmd_grid_to_battery_soc": {
+"avty": [
+{
+"t": "homeassistant/grobro/HAQ000SNAP00001/availability"
+},
+{
+"t": "homeassistant/grobro/bridge/availability"
+},
+{
+"t": "homeassistant/sensor/grobro/HAQ000SNAP00001/battery_type/get",
+"val_tpl": "{{ 'online' if value in [\"Lithium\"] else 'offline' }}"
+}
+],
+"avty_mode": "all",
 "command_topic": "homeassistant/number/grobro/HAQ000SNAP00001/grid_to_battery_soc/set",
 "device_class": "battery",
 "entity_category": "config",
@@ -1788,6 +2221,47 @@ false
 "type": "number",
 "unique_id": "grobro_HAQ000SNAP00001_cmd_grid_to_battery_soc",
 "unit_of_measurement": "%"
+},
+"grobro_HAQ000SNAP00001_cmd_grid_to_battery_voltage": {
+"avty": [
+{
+"t": "homeassistant/grobro/HAQ000SNAP00001/availability"
+},
+{
+"t": "homeassistant/grobro/bridge/availability"
+},
+{
+"t": "homeassistant/sensor/grobro/HAQ000SNAP00001/battery_type/get",
+"val_tpl": "{{ 'online' if value in [\"AGM\", \"Flooded\", \"User\", \"User 2\"] else 'offline' }}"
+}
+],
+"avty_mode": "all",
+"command_topic": "homeassistant/number/grobro/HAQ000SNAP00001/grid_to_battery_voltage/set",
+"device_class": "voltage",
+"entity_category": "config",
+"icon": "mdi:battery-arrow-up",
+"max": 64.0,
+"min": 20.0,
+"name": "Switch to Battery Voltage",
+"platform": "number",
+"publish": true,
+"state_topic": "homeassistant/number/grobro/HAQ000SNAP00001/grid_to_battery_voltage/get",
+"step": 0.1,
+"type": "number",
+"unique_id": "grobro_HAQ000SNAP00001_cmd_grid_to_battery_voltage",
+"unit_of_measurement": "V"
+},
+"grobro_HAQ000SNAP00001_cmd_low_dc_cutoff_voltage": {
+"device_class": "voltage",
+"entity_category": "diagnostic",
+"icon": "mdi:battery-off-outline",
+"name": "Low DC Cut-off Voltage",
+"platform": "sensor",
+"publish": true,
+"state_topic": "homeassistant/sensor/grobro/HAQ000SNAP00001/low_dc_cutoff_voltage/get",
+"type": "sensor",
+"unique_id": "grobro_HAQ000SNAP00001_cmd_low_dc_cutoff_voltage",
+"unit_of_measurement": "V"
 },
 "grobro_HAQ000SNAP00001_cmd_max_charge_current": {
 "command_topic": "homeassistant/number/grobro/HAQ000SNAP00001/max_charge_current/set",
@@ -1859,6 +2333,18 @@ false
 "name": "Read All Values",
 "platform": "button",
 "unique_id": "grobro_HAQ000SNAP00001_cmd_read_all"
+},
+"grobro_HAQ000SNAP00001_cmd_second_output_loss_voltage": {
+"device_class": "voltage",
+"entity_category": "diagnostic",
+"icon": "mdi:power-plug-off-outline",
+"name": "Second Output Off Voltage",
+"platform": "sensor",
+"publish": true,
+"state_topic": "homeassistant/sensor/grobro/HAQ000SNAP00001/second_output_loss_voltage/get",
+"type": "sensor",
+"unique_id": "grobro_HAQ000SNAP00001_cmd_second_output_loss_voltage",
+"unit_of_measurement": "V"
 },
 "grobro_HAQ000SNAP00001_cmd_system_time": {
 "command_topic": "homeassistant/config/grobro/HAQ000SNAP00001/31/set",

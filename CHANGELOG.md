@@ -1,4 +1,5 @@
 ### New Features
++ New experimental SPF controls for the bulk and float charge voltage (battery type User only), and sensors for the low DC cut-off voltage and the battery feed limits
 + A `Debug Logging` switch on the GroBro device turns on debug logging without a restart, until you turn it off or GroBro restarts
 + An `Auto Time Sync` switch on every device. `AUTO_TIME_SYNC` is now the default, the switch of a device overrides it and is kept across restarts. The sync at 00:00 and 12:00 skips devices that are asleep, like a NEO at night, they get the time when they wake up
 
@@ -8,6 +9,7 @@
 + `Read All Values` sends its reads one per second instead of all at once. Dataloggers like the one of the SPF answered only a few of them, so many controls stayed `unknown`
 + GroBro no longer resends the migration stubs for the old per-entity discovery with every message of a device. They are retained, so they now go out once per device and connection. Before, a NEO sending every second put about 200 extra messages per second on the broker
 + GroBro passes at most one smart meter reading every 5 seconds to a NOAH or NEXA, also from the `Smart Meter Reading` control. Faster readings piled up in the NEXA, which only takes about one every 4–5 seconds (#258)
++ The SPF battery limits use the right scale. `Switch to Grid SoC`, `Switch to Battery SoC` and `Battery Cut-off SoC` showed ten times the value and wrote a tenth of it. They only apply to lithium batteries now, other battery types get the same limits in volts. A new `Battery Type` sensor shows which one applies (#241)
 + The battery values of MIN TL-XH and TL-XH2 inverters follow the Growatt protocol. Many of them were read from the wrong registers and showed wrong values in the JSON state topic. New diagnostic sensors show the highest and lowest cell voltage
 
 ## v3.2.0

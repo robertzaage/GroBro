@@ -498,7 +498,7 @@ true
 ],
 [
 "homeassistant/device/QMN000ABC1D2E3FG/config",
-"@f18b3fed7f36",
+"@c1d7d9d75ca1",
 true
 ],
 [
@@ -914,7 +914,7 @@ true
 "Warning_code": 0.0,
 "inv_start_delay_time": "A"
 },
-"@f18b3fed7f36": {
+"@c1d7d9d75ca1": {
 "avty": [
 {
 "t": "homeassistant/grobro/QMN000ABC1D2E3FG/availability"
@@ -1380,7 +1380,6 @@ true
 "unique_id": "grobro_QMN000ABC1D2E3FG_cmd_system_time"
 },
 "grobro_QMN000ABC1D2E3FG_cmd_wifi_signal_strength": {
-"command_topic": "homeassistant/config/grobro/QMN000ABC1D2E3FG/76/set",
 "device_class": "signal_strength",
 "entity_category": "diagnostic",
 "icon": "mdi:wifi",

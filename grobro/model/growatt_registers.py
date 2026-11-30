@@ -105,6 +105,15 @@ class GrowattInputRegister(BaseModel):
     data: GrowattRegisterDataType
 
 
+class HoldingRegisterCondition(BaseModel):
+    """A control that only applies while another holding register of the device has one of these values."""
+
+    key: str
+    values: list[str]
+
+    model_config = ConfigDict(extra="forbid")
+
+
 class HomeAssistantHoldingRegister(BaseModel):
     name: str
     publish: bool
@@ -118,6 +127,8 @@ class HomeAssistantHoldingRegister(BaseModel):
     icon: str | None = None
     options: dict[str, str] | None = None
     entity_category: str | None = None
+    # Unavailable in Home Assistant and not written otherwise, e.g. SoC limits only apply to lithium batteries
+    available_if: HoldingRegisterCondition | None = None
 
     model_config = ConfigDict(extra="forbid")
 

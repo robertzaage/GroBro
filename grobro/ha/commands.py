@@ -238,6 +238,23 @@ class CommandsMixin(ClientState):
             LOG.error("Unknown holding register %s for device %s", cmd_name, device_id)
             return
 
+        condition = reg.homeassistant.available_if
+        if condition:
+            current = self._holding_values.get((device_id, condition.key))
+            if current not in condition.values:
+                # Same register, other meaning: a voltage written as SoC would set a wrong limit
+                LOG.warning(
+                    "Not writing %s of %s: it needs %s %s, the device reports %s",
+                    cmd_name, device_id, condition.key, " or ".join(condition.values), current or "nothing yet",
+                )
+                other = known_registers.holding_registers[condition.key]
+                self._send_command(
+                    make_modbus_command(
+                        device_id, GrowattModbusFunction.READ_SINGLE_REGISTER, other.growatt.position.register_no
+                    )
+                )
+                return
+
         try:
             parsed_value = _to_register_value(reg, cmd_type, raw_value)
         except ValueError as e:
