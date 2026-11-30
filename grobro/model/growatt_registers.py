@@ -219,9 +219,9 @@ with resources.files(__package__).joinpath("growatt_spf_registers.json").open("r
     KNOWN_SPF_REGISTERS = GroBroRegisters.model_validate(json.load(f))
 # MIN TL-XH2 hybrid inverter family (ShineWiFi-X2 dongle, ZGQ serial prefix).
 # This is gen-2 specifically — XH gen 1 (ShineWiFi-X) uses the legacy port-5279
-# protocol handled by Grott, not GroBro. Starts as a copy of NEO with the same
-# register layout for the inverter core (block 3000-3499); battery/BMS/EPS/BDC
-# register positions are unverified pending an XH2 owner with a battery installed.
+# protocol handled by Grott, not GroBro. Same register layout as NEO for the inverter
+# core (block 3000-3499). The battery and BMS block 3164-3232 follows Growatt protocol
+# v1.24 and was checked against a MIN 6000TL-XH, the EPS values are unverified.
 with resources.files(__package__).joinpath("growatt_xh2_registers.json").open("rb") as f:
     KNOWN_XH2_REGISTERS = GroBroRegisters.model_validate(json.load(f))
 # MOD 3-phase inverter family (ShineWiFi-X dongle).
