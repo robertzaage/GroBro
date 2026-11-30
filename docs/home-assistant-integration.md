@@ -69,6 +69,7 @@ homeassistant/device/<device_id>/config
 | Button | `read_all` | Read all holding registers + config registers |
 | Button | `restart_datalogger` | Restart the datalogger (register 32, value 1) |
 | Button | `sync_time` | Synchronise datalogger clock (register 31) |
+| Switch | `auto_time_sync` | Automatic clock sync of this device, `AUTO_TIME_SYNC` is the default, the setting is kept in `time_sync.json` (`grobro/ha/time_sync.py`) |
 | Number / Text / Sensor | *config registers* | Datalogger settings (update interval, MQTT host and port, Wi-Fi signal, etc.) |
 | Number / Select / Time | *holding registers* | Writable holding registers (slots, charge limits, output power, etc.) |
 | Switch | *boolean registers* | On/off toggles mapped to 1/0 values |
@@ -148,7 +149,9 @@ reading would both correct the same difference and overshoot.
 suffixed with `MQTT_CLIENT_SUFFIX`) on connect and after HA restarts, and its state every
 60 seconds to `<base>/grobro/grobro_bridge/state` (counts) and `.../devices` (attributes per
 device). The numbers come from the `BridgeStats` both clients share (wired in `ha_bridge.py`).
-Every Growatt device references it as `via_device`.
+Every Growatt device references it as `via_device`. Its `Debug Logging` switch
+(`<base>/switch/grobro/grobro_bridge/debug_logging/set`) calls `support.set_debug_logging()`,
+which sets the console handler to DEBUG until it is turned off or GroBro restarts.
 
 With `UPDATE_CHECK` (container installs, `run.sh` sets `GROBRO_ADDON` in the add-on, where it is
 never active), `UpdateMixin` (`grobro/ha/update.py`) adds a notify-only `update` component to the
@@ -174,7 +177,9 @@ identifying it. Config messages are never recorded. The `Create Support Bundle` 
 (`<base>/button/grobro/grobro_bridge/support_bundle/set`) builds a JSON file in
 `<CONFIG_DIR>/support` with the safe options (`SAFE_SETTINGS`), the last states, holding values and
 frames per device, and the last 300 log lines from `support.LOG_RECORDER` (INFO and above; the
-root logger runs at INFO at least, the console handler keeps `LOG_LEVEL`). `Anonymizer` masks device ids, inverter serials, serials in the frame headers and
+root logger runs at INFO at least, the console handler keeps `LOG_LEVEL`). The recorder stays at
+INFO with `Debug Logging` too: debug lines contain raw frames and config values the anonymizer
+can't mask, so those are only logged at DEBUG. `Anonymizer` masks device ids, inverter serials, serials in the frame headers and
 string values containing digits (battery serials) with same-length values, so the frames keep
 their layout, plus serial-like ASCII runs in the frames. In log lines it also replaces the
 configured broker hosts, users and passwords and IPv4 addresses. When adding options or values that may contain secrets or identifiers, check they

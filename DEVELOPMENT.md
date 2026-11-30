@@ -250,7 +250,7 @@ are published as received:
 ### Add a new register
 
 1. **Identify** the register number, offset, size, and data type from a real device log
-   (`LOG_LEVEL=DEBUG` shows unscrambled hex).
+   (`LOG_LEVEL=DEBUG` or the `Debug Logging` switch of the GroBro device shows unscrambled hex).
 2. **Edit** the appropriate `growatt_*_registers.json` file, adding an entry under
    `input_registers`, `holding_registers`, or `config_registers`.
 3. **Decide the data type**: `FLOAT` with `mult` for scaled values, `ENUM` with `INT_MAP`
@@ -346,9 +346,10 @@ a corresponding test. The `test_all_binary_files_exist` fixture enforces this.
 
 **Fixture creation workflow**:
 
-1. **Capture** a real packet: set `LOG_LEVEL=DEBUG` or copy a line from the log:
+1. **Capture** a real packet: set `LOG_LEVEL=DEBUG` or turn on `Debug Logging` on the GroBro
+   device, then copy a line from the log:
    ```
-   Received: c/33/RAQ0E8H042 00 00 00 07 02 41 01 04 …
+   Unscrambled c/33/RAQ0E8H042: 00 00 00 07 02 41 01 04 …
    ```
 2. **Extract the unscrambled hex** (everything after the topic).
 3. **Scramble** it: `scramble(bytes.fromhex("<hex>"))`.
@@ -359,7 +360,7 @@ a corresponding test. The `test_all_binary_files_exist` fixture enforces this.
 An existing file can be used as a reference for the correct format. The test
 `test_no_original_serial` verifies that no real serials leaked into the repository.
 
-**Important**: The `LOG.debug("Received: …")` output in `grobro/grobro/client.py` is **already
+**Important**: The `LOG.debug("Unscrambled …")` output in `grobro/grobro/client.py` is **already
 unscrambled**. Do not call `unscramble()` again on hex copied from the log. The `.bin`
 files store the scrambled payload as it arrives from MQTT.
 

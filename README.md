@@ -52,13 +52,14 @@ All values and controls per device are listed in the [register maps](https://rob
 **Control**
 - Output power, charge and discharge limits, time slots, export limit, the inverter power switch and more. Battery controls for TL-XH, MOD, SPH and SPF are experimental
 - Reads all settings periodically if you like, so controls always show the current value
-- Optional automatic clock sync, so daily energy also resets without the Growatt Cloud
+- Optional automatic clock sync, so daily energy also resets without the Growatt Cloud. It can be switched per device
 - Blueprints for zero export, smart meter readings and fault notifications, and dashboard examples
 - Smart Mode of NOAH and NEXA with the meter you already have: straight from MQTT (e.g. Shelly, Tasmota) or from Home Assistant (experimental)
 
 **Diagnostics**
 - A GroBro device in Home Assistant shows the broker connection, the devices GroBro sees, decoding errors and the certificate of your device broker
 - One click creates an anonymized support bundle with the last messages and log lines
+- Debug logging can be turned on from Home Assistant, without a restart
 - Container installs can get an update notification (opt-in)
 
 ---
