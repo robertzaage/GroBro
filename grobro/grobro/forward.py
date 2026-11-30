@@ -9,6 +9,7 @@ from paho.mqtt.client import MQTTMessage
 
 from grobro import settings
 from grobro.grobro import parser
+from grobro.stats import BridgeStats
 
 LOG = logging.getLogger(__name__)
 
@@ -22,6 +23,9 @@ MQTT_PROP_FORWARD_HA.UserProperty = [("forwarded-for", "ha")]
 
 # Config write messages and their acknowledgements
 CONFIG_WRITE_MESSAGE_TYPES = (0x0118, 0x0110)
+# Modbus reads and writes, the message type byte after the length. Config messages
+# (Wi-Fi, broker settings) are never recorded for the support bundle.
+MODBUS_FUNCTIONS = (3, 4, 5, 6, 16)
 
 
 def _forwarded(device_id: str) -> bool:
@@ -36,6 +40,7 @@ class CloudForwardMixin:
     # Set by Client
     _client: mqtt.Client
     _forward_clients: dict[str, mqtt.Client]
+    _stats: BridgeStats
 
     def _forward_to_cloud(self, msg: MQTTMessage, device_id: str):
         """Forward a device message to the Growatt Cloud, if enabled for this device."""
@@ -81,6 +86,8 @@ class CloudForwardMixin:
                 LOG.debug("Dropping a Growatt Cloud message for %s, it isn't in GROWATT_CLOUD", device_id)
                 return
             LOG.debug("Forwarding a Growatt Cloud message to %s", device_id)
+            if len(unscrambled) > 38 and unscrambled[7] in MODBUS_FUNCTIONS:
+                self._stats.cloud_frames.record(device_id, unscrambled)
             # We need to publish the messages from Growatt on the Topic
             # s/33/{deviceid}. Growatt sends them on Topic s/{deviceid}
             self._client.publish(

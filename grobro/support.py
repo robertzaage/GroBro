@@ -1,7 +1,7 @@
 """Support bundle: one anonymized file with what is needed to analyze a device in an issue.
 
 Only Modbus register frames are kept, never the datalogger config (Wi-Fi, IP addresses,
-broker settings). Serials of devices, inverters and battery packs are masked in all values
+broker settings). With GROWATT_CLOUD, also the Modbus frames the cloud sent to the devices. Serials of devices, inverters and battery packs are masked in all values
 and frames, keeping their first characters so the device family stays recognizable.
 """
 
@@ -191,8 +191,9 @@ def _mask(value, anonymizer: Anonymizer):
 def build_bundle(stats, last_states: dict[str, str], holding_values: dict[tuple[str, str], str]) -> dict:
     """Collect the bundle. last_states and holding_values are the HA client's caches."""
     frames = stats.frames.frames()
+    cloud_frames = stats.cloud_frames.frames()
     devices = stats.devices()
-    device_ids = sorted(set(devices) | set(frames))
+    device_ids = sorted(set(devices) | set(frames) | set(cloud_frames))
 
     states: dict[str, dict] = {}
     for device_id in device_ids:
@@ -208,7 +209,7 @@ def build_bundle(stats, last_states: dict[str, str], holding_values: dict[tuple[
     for device_id in device_ids:
         anonymizer.add(device_id)
         anonymizer.add(INVERTER_SERIALS.get(device_id))
-        for _, frame in frames.get(device_id, []):
+        for _, frame in frames.get(device_id, []) + cloud_frames.get(device_id, []):
             # Device serial and the inverter serial in the metadata of register frames
             anonymizer.add(frame[8:38].split(b"\x00")[0].decode("ascii", errors="ignore"))
             anonymizer.add(frame[38:68].split(b"\x00")[0].decode("ascii", errors="ignore"))
@@ -238,6 +239,10 @@ def build_bundle(stats, last_states: dict[str, str], holding_values: dict[tuple[
             "frames": [
                 {"time": ts, "hex": anonymizer.frame(frame).hex()}
                 for ts, frame in frames.get(device_id, [])
+            ],
+            "cloud_frames": [
+                {"time": ts, "hex": anonymizer.frame(frame).hex()}
+                for ts, frame in cloud_frames.get(device_id, [])
             ],
         }
 

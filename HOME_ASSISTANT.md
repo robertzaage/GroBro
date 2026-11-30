@@ -190,6 +190,7 @@ Press **Create Support Bundle** on the GroBro device to write a file with everyt
 
 - the GroBro version and your options without hosts, passwords and serials
 - per device: the detected type, the last decoded values and settings and the last 50 raw register messages
+- with `GROWATT_CLOUD`: the last 50 reads and writes the Growatt Cloud sent to each device
 - the last 300 log lines (info, warnings and errors), even if the log level is `ERROR`
 
 Serials of your devices, inverters and batteries are masked (e.g. `QMN0XXXXXXXXX1`), as well as broker hosts, user names and IP addresses in the log lines. Messages with network settings (Wi-Fi, IP addresses, broker) are not included at all. The file is written to the `support` folder of the GroBro config folder:

@@ -173,7 +173,8 @@ a warning. The test
 certificates in `tests/data/certs` (test CA, EC server key) only exist for the tests.
 
 The grobro client records the last 50 register frames of every device (also unknown ones) before
-identifying it. Config messages are never recorded. The `Create Support Bundle` button
+identifying it, and with `GROWATT_CLOUD` the last 50 Modbus frames the cloud sent to each device
+(`BridgeStats.cloud_frames`, recorded in `forward.py`). Config messages are never recorded. The `Create Support Bundle` button
 (`<base>/button/grobro/grobro_bridge/support_bundle/set`) builds a JSON file in
 `<CONFIG_DIR>/support` with the safe options (`SAFE_SETTINGS`), the last states, holding values and
 frames per device, and the last 300 log lines from `support.LOG_RECORDER` (INFO and above; the
