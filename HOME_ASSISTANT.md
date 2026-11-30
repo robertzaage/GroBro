@@ -27,11 +27,18 @@ Besides your Growatt devices GroBro adds a device called **GroBro**. Your Growat
 | Update | Container only, with `UPDATE_CHECK=true`: shows when a new GroBro release is available, with a link to its release notes. Update the container yourself, the add-on gets its updates from Home Assistant |
 | Broker Certificate Expires | When the certificate of the device broker expires, e.g. for a reminder automation |
 | Create Support Bundle | Writes a support bundle, see [below](#support-bundle) |
+| Debug Logging | Turns on `DEBUG` in the GroBro log, without a restart. It stays on until you turn it off or GroBro restarts, then `LOG_LEVEL` applies again. The support bundle keeps collecting info lines only, debug lines contain raw messages with serials |
 | Last Support Bundle | File name of the last support bundle |
 
 GroBro checks the certificate at start and every 12 hours, the same way your devices see it. An expiring certificate shows up here before your devices disconnect.
 
 If a device doesn't show up, check `Device Broker` and the `Devices` attributes first: when the device isn't listed there, it doesn't reach the broker and the problem is on the network or broker side (see [TROUBLESHOOTING.md](TROUBLESHOOTING.md)).
+
+## Clock of your devices
+
+Without the Growatt Cloud nobody sets the clock of your devices. A NEO then starts with an old time every morning and its daily energy never resets. `Sync Time` on a device sets its clock once.
+
+`Auto Time Sync` on a device does it automatically: when the device sends again after a pause of 15 minutes, e.g. a NEO in the morning, and at 00:00 and 12:00 while the device is awake. `AUTO_TIME_SYNC` sets the default for all devices, the switch of a device overrides it and is kept across restarts.
 
 ## Controls without a value
 

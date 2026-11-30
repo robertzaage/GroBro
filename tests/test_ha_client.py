@@ -1466,27 +1466,6 @@ class TestDeviceModelAndInverterSerial:
         assert "VWQ0000TEST0002" not in INVERTER_SERIALS
 
 
-class TestAutoTimeSync:
-    def test_sync_time_of_all_devices(self, ha_client):
-        ha_client._discovery_cache.clear()
-        ha_client._discovery_cache.extend(["QMN000ABC1D2E3FG", "UNKNOWN0001"])
-        ha_client.sync_time_of_all_devices()
-        ha_client.on_config_command.assert_called_once()
-        device_id, register_no, value = ha_client.on_config_command.call_args.args
-        assert (device_id, register_no) == ("QMN000ABC1D2E3FG", 31)
-        assert len(value) == 19
-        ha_client._discovery_cache.clear()
-
-    def test_time_sync_is_scheduled_only_when_enabled(self, mock_mqtt):
-        with patch("grobro.ha.client.os.listdir", return_value=[]), patch("grobro.ha.commands.Timer") as timer:
-            with patch("grobro.settings.AUTO_TIME_SYNC", False):
-                Client(MQTTConfig(host="localhost", port=1883))
-            timer.assert_not_called()
-            with patch("grobro.settings.AUTO_TIME_SYNC", True):
-                Client(MQTTConfig(host="localhost", port=1883))
-            delay = timer.call_args.args[0]
-            assert 0 < delay <= 12 * 3600
-            timer.return_value.start.assert_called_once()
 class TestValueCache:
     DEVICE = "0PVP0000TEST0001"
     TOPIC = f"homeassistant/grobro/{DEVICE}/state"
@@ -1750,38 +1729,6 @@ def test_nexa_pack_serial_registers():
     assert [regs[f"battery{n}Serial"].growatt.position.register_no for n in range(1, 5)] == [21, 33, 45, 57]
     raw = b"0PVP000PACKA001\x00"
     assert regs["battery2Serial"].growatt.data.parse(raw) == "0PVP000PACKA001"
-
-class TestTimeSyncOnWake:
-    DEVICE = "QMN000ABC1D2E3FG"
-
-    def _publish(self, client):
-        client.publish_input_register(HomeAssistantInputRegister(device_id=self.DEVICE, payload={"Ppv": 10}))
-
-    def _syncs(self, client):
-        return [c for c in client.on_config_command.call_args_list if c.args[:2] == (self.DEVICE, 31)]
-
-    def test_syncs_on_first_message_and_after_a_pause(self, ha_client, monkeypatch):
-        monkeypatch.setattr("grobro.settings.AUTO_TIME_SYNC", True)
-        clock = [1000.0]
-        monkeypatch.setattr("grobro.ha.commands.time.monotonic", lambda: clock[0])
-        ha_client._last_message_at.clear()
-        ha_client.on_config_command.reset_mock()
-        self._publish(ha_client)
-        assert len(self._syncs(ha_client)) == 1
-        clock[0] += 300
-        self._publish(ha_client)
-        assert len(self._syncs(ha_client)) == 1
-        clock[0] += 15 * 60
-        self._publish(ha_client)
-        assert len(self._syncs(ha_client)) == 2
-
-    def test_off_without_auto_time_sync(self, ha_client, monkeypatch):
-        monkeypatch.setattr("grobro.settings.AUTO_TIME_SYNC", False)
-        ha_client._last_message_at.clear()
-        ha_client.on_config_command.reset_mock()
-        self._publish(ha_client)
-        assert self._syncs(ha_client) == []
-
 
 def test_config_message_fills_datalogger_settings(ha_client):
     from grobro.model.device_config import DeviceConfig

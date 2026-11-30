@@ -43,7 +43,7 @@ configuration:
     description: Wenn aktiviert, werden Konfigurationsnachrichten der Growatt Cloud nicht weitergeleitet. Das schützt deine Geräte vor Einstellungsänderungen aus der Ferne durch die Growatt Cloud. Standard ist deaktiviert.
   LOG_LEVEL:
     name: LOG_LEVEL
-    description: Legt das Log-Level fest, ERROR, INFO oder DEBUG. Standard ist ERROR.
+    description: Legt das Log-Level fest, ERROR, INFO oder DEBUG. Der Schalter Debug Logging am GroBro-Gerät schaltet DEBUG bis zum nächsten Neustart ein. Standard ist ERROR.
   DUMP_MESSAGES:
     name: DUMP_MESSAGES
     description: Wenn aktiviert, wird jede empfangene Nachricht für eine spätere detaillierte Analyse in /config/dump gespeichert. Standard ist deaktiviert.
@@ -73,7 +73,7 @@ configuration:
     description: Wenn aktiviert, werden Sensorzustände als retained MQTT-Nachrichten veröffentlicht, sodass sie auch nach einem Neustart des MQTT-Brokers oder von GroBro wiederhergestellt werden. Neustarts von Home Assistant werden auch ohne diese Option abgefangen, GroBro sendet dann die letzten Zustände erneut. Standard ist deaktiviert.
   AUTO_TIME_SYNC:
     name: AUTO_TIME_SYNC
-    description: Wenn aktiviert, synchronisiert GroBro die Uhrzeit deiner Geräte um 00:00 und 12:00 Uhr und wenn ein Gerät nach einer Pause wieder sendet, z.B. ein NEO am Morgen. Standard ist deaktiviert.
+    description: Wenn aktiviert, synchronisiert GroBro die Uhrzeit deiner Geräte, wenn ein Gerät nach einer Pause wieder sendet, z.B. ein NEO am Morgen, und um 00:00 und 12:00 Uhr bei Geräten, die wach sind. Der Schalter Auto Time Sync eines Geräts hat Vorrang. Standard ist deaktiviert.
   READ_ALL_INTERVAL:
     name: READ_ALL_INTERVAL
     description: "Liest alle Einstellungen deiner Geräte im angegebenen Abstand in Minuten, wie der Button Read All Values, damit deine Steuerelemente immer die aktuellen Werte zeigen. Jedes Gerät wird außerdem einmal kurz nach seinen ersten Daten gelesen. 0 schaltet es aus, das Minimum ist 5. Standard ist 0."

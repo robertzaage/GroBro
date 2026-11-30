@@ -1,11 +1,10 @@
-"""Commands from Home Assistant, config reads and the time sync."""
+"""Commands from Home Assistant and config reads."""
 
 from __future__ import annotations
 
 import logging
 import math
 import struct
-import time
 from collections import deque
 from datetime import datetime
 from threading import Timer
@@ -13,6 +12,7 @@ from threading import Timer
 from grobro import settings
 from grobro.ha.base import ClientState
 from grobro.ha.bridge import bridge_id
+from grobro.ha.time_sync import SWITCH_NAME
 from grobro.model.growatt_registers import (
     KNOWN_NEXA_REGISTERS,
     KNOWN_NOAH_REGISTERS,
@@ -109,8 +109,8 @@ class CommandsMixin(ClientState):
         LOG.debug("Received %s %s command %s for device %s", cmd_type, action, cmd_name, device_id)
 
         if device_id == bridge_id():
-            if cmd_type == "button" and action == "set":
-                self._handle_bridge_command(cmd_name)
+            if action == "set":
+                self._handle_bridge_command(cmd_type, cmd_name, msg.payload.decode(errors="ignore").strip())
             return
 
         known_registers = get_known_registers(device_id)
@@ -118,7 +118,9 @@ class CommandsMixin(ClientState):
             LOG.info("Unknown device type: %s", device_id)
             return
 
-        if cmd_name == "meter_reading" and action == "set":
+        if cmd_type == "switch" and cmd_name == SWITCH_NAME and action == "set":
+            self._handle_time_sync_switch(device_id, msg.payload.decode(errors="ignore").strip())
+        elif cmd_name == "meter_reading" and action == "set":
             self._handle_meter_reading(device_id, known_registers, cmd_type, msg.payload.decode().strip())
         elif cmd_type == "button":
             self._handle_button(device_id, known_registers, cmd_name, action)
@@ -335,42 +337,6 @@ class CommandsMixin(ClientState):
                     return None
             raw |= (value & ((1 << data.bit_width) - 1)) << data.bit_shift
         return raw
-
-    def _schedule_time_sync(self):
-        from datetime import datetime, timedelta
-
-        now = datetime.now()
-        candidates = [now.replace(hour=h, minute=0, second=0, microsecond=0) for h in settings.TIME_SYNC_HOURS]
-        candidates += [c + timedelta(days=1) for c in candidates]
-        next_sync = min(c for c in candidates if c > now)
-        self._time_sync_timer = Timer((next_sync - now).total_seconds(), self.sync_time_of_all_devices, args=(True,))
-        self._time_sync_timer.daemon = True
-        self._time_sync_timer.start()
-
-    def sync_time_of_all_devices(self, reschedule: bool = False):
-        """Write the current time to every known device that supports it (config register 31)."""
-        for device_id in list(self._discovery_cache):
-            self._sync_time(device_id)
-        if reschedule:
-            self._schedule_time_sync()
-
-    def _sync_time(self, device_id: str) -> None:
-        known_registers = get_known_registers(device_id)
-        if not known_registers or not self.on_config_command:
-            return
-        if any(reg.growatt.register_no == 31 for reg in known_registers.config_registers.values()):
-            LOG.info("Synchronizing time of %s", device_id)
-            self.on_config_command(device_id, 31, datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
-
-    def _sync_time_on_wake(self, device_id: str) -> None:
-        """With AUTO_TIME_SYNC, set the clock of a device that sends again after a pause, see TIME_SYNC_WAKE_GAP."""
-        if not settings.AUTO_TIME_SYNC:
-            return
-        now = time.monotonic()
-        last = self._last_message_at.get(device_id)
-        self._last_message_at[device_id] = now
-        if last is None or now - last >= settings.TIME_SYNC_WAKE_GAP:
-            self._sync_time(device_id)
 
     def _kickoff_next_config_read(self, device_id: str):
         with self._config_read_lock:

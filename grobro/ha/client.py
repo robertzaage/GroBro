@@ -5,7 +5,8 @@ configs. The other parts live in mixins:
 - discovery.py: Home Assistant device discovery
 - state.py: input and holding register values as states
 - value_cache.py: KEEP_LAST_VALUES
-- commands.py: commands from Home Assistant, config reads and the time sync
+- commands.py: commands from Home Assistant and config reads
+- time_sync.py: clock sync of the devices, AUTO_TIME_SYNC and the Auto Time Sync switch
 - bridge.py: the GroBro device itself
 """
 
@@ -26,6 +27,7 @@ from grobro.ha.commands import COMMAND_PLATFORMS, CommandsMixin
 from grobro.ha.discovery import DiscoveryMixin
 from grobro.ha.meter import MeterMixin
 from grobro.ha.state import StateMixin
+from grobro.ha.time_sync import TimeSyncMixin
 from grobro.ha.update import UpdateMixin
 from grobro.ha.value_cache import ValueCacheMixin
 from grobro.model.device_config import CONFIG_REGISTER_FIELDS
@@ -36,7 +38,7 @@ from grobro.stats import BridgeStats
 LOG = logging.getLogger(__name__)
 
 
-class Client(DiscoveryMixin, StateMixin, ValueCacheMixin, CommandsMixin, BridgeMixin, MeterMixin, UpdateMixin):
+class Client(DiscoveryMixin, StateMixin, ValueCacheMixin, CommandsMixin, TimeSyncMixin, BridgeMixin, MeterMixin, UpdateMixin):
     on_command: Callable[[GrowattModbusFunctionSingle], None] | None = None
     on_config_command: Callable[[str, int, str], None] | None = None
     on_config_read: Callable[[str, int], None] | None = None
@@ -80,10 +82,7 @@ class Client(DiscoveryMixin, StateMixin, ValueCacheMixin, CommandsMixin, BridgeM
         mqtt_config.configure_tls(self._client)
         self._client.will_set(settings.BRIDGE_AVAILABILITY_TOPIC, "offline", retain=True)
         self._last_states: dict[str, str] = {}
-        self._time_sync_timer: Timer | None = None
-        self._last_message_at: dict[str, float] = {}
-        if settings.AUTO_TIME_SYNC:
-            self._schedule_time_sync()
+        self._init_time_sync()
         self._client.connect(mqtt_config.host, mqtt_config.port, 60)
 
         # Subscriptions are (re)established in _on_connect so they survive
@@ -204,6 +203,7 @@ class Client(DiscoveryMixin, StateMixin, ValueCacheMixin, CommandsMixin, BridgeM
         LOG.info(f"Connected to HA MQTT server with result code {reason_code}")
         # A restarted broker may have lost the retained migration stubs, send them once more
         self._migrated_devices.clear()
+        self._time_sync_state_sent.clear()
         self._client.publish(settings.BRIDGE_AVAILABILITY_TOPIC, "online", retain=True)
         self._client.subscribe(settings.HA_STATUS_TOPIC)
         self._subscribe_commands()

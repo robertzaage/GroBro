@@ -128,6 +128,16 @@ class BridgeMixin(ClientState):
             "entity_category": "diagnostic",
             "icon": "mdi:lifebuoy",
         }
+        components[f"{uid}_debug_logging"] = {
+            "platform": "switch",
+            "name": "Debug Logging",
+            "unique_id": f"{uid}_debug_logging",
+            "command_topic": f"{settings.HA_BASE_TOPIC}/switch/grobro/{uid}/debug_logging/set",
+            "state_topic": state_topic,
+            "value_template": "{{ value_json.debug_logging }}",
+            "entity_category": "config",
+            "icon": "mdi:bug-outline",
+        }
         components[f"{uid}_update"] = self._update_component(uid)
         payload = {
             "dev": self._bridge_device_info(),
@@ -152,6 +162,7 @@ class BridgeMixin(ClientState):
             "decode_errors": stats.decode_errors,
             "started": _iso(stats.started_at),
             "last_support_bundle": os.path.basename(stats.last_support_bundle) if stats.last_support_bundle else None,
+            "debug_logging": "ON" if support.debug_logging() else "OFF",
         }
         attributes = {}
         for device_id, info in sorted(devices.items()):
@@ -178,8 +189,13 @@ class BridgeMixin(ClientState):
         hosts = [config.remote_ip or config.remote_url for config in list(self._config_cache.values())]
         return certcheck.devices_verify(hosts)
 
-    def _handle_bridge_command(self, cmd_name: str):
-        if cmd_name != "support_bundle":
+    def _handle_bridge_command(self, cmd_type: str, cmd_name: str, payload: str = ""):
+        if cmd_type == "switch" and cmd_name == "debug_logging":
+            if payload in ("ON", "OFF"):
+                support.set_debug_logging(payload == "ON")
+                self._publish_bridge_state()
+            return
+        if cmd_type != "button" or cmd_name != "support_bundle":
             return
         bundle = support.build_bundle(self._stats, dict(self._last_states), dict(self._holding_values))
         path = support.write_bundle(bundle)

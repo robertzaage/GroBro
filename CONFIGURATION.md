@@ -260,7 +260,7 @@ The container is configured via environment variables. The Home Assistant add-on
 | `MAX_BAT` | | `auto` | Number of battery packs shown in Home Assistant. `auto` uses the battery count reported by the device; it only ever grows and is persisted, so a disconnected battery keeps its entities (and its last known values with `KEEP_LAST_VALUES`). Set a number (e.g. `1`) to override, which also removes the entities of batteries above it |
 | `KEEP_BATTERY_POSITION` | | `false` | Set to `true` to keep every NOAH or NEXA battery pack in its slot (`Battery 2`, `3`, ...) by its serial, also when the device renumbers the packs after one dropped out. A pack that is offline leaves its slot `unknown`, or with its last values with `KEEP_LAST_VALUES`. Experimental |
 | `READ_ALL_INTERVAL` | | `0` | Read all settings of your devices every given number of minutes, like the `Read All Values` button, so your controls always show the current values. Each device is also read once shortly after it sends its first data. `0` turns it off, the minimum is `5` |
-| `AUTO_TIME_SYNC` | | `false` | Set to `true` to synchronize the clock of your devices at 00:00 and 12:00, and when a device sends again after a pause of 15 minutes. Without it, a NEO without cloud falls back to an old time every morning and its daily energy never resets |
+| `AUTO_TIME_SYNC` | | `false` | Set to `true` to synchronize the clock of your devices when a device sends again after a pause of 15 minutes, and at 00:00 and 12:00 for devices that are awake. Without it, a NEO without cloud falls back to an old time every morning and its daily energy never resets. This is the default of every device, its `Auto Time Sync` switch overrides it |
 | `TZ` | | | Time zone (e.g. `Europe/Berlin`) used by the `Sync Time` button and `AUTO_TIME_SYNC` |
 
 ### Smart meter readings (NOAH, NEXA)
@@ -276,7 +276,7 @@ The container is configured via environment variables. The Home Assistant add-on
 
 | Variable | Required | Default | Description |
 |---|---|---|---|
-| `LOG_LEVEL` | | `ERROR` | `ERROR`, `INFO` or `DEBUG` |
+| `LOG_LEVEL` | | `ERROR` | `ERROR`, `INFO` or `DEBUG`. The `Debug Logging` switch of the GroBro device turns on `DEBUG` until you turn it off or GroBro restarts |
 | `DUMP_MESSAGES` | | `false` | Set to `true` to save every received message to `/config/dump` for in-depth inspection |
 | `UPDATE_CHECK` ⚙️ | | `false` | Set to `true` to show an update entity on the GroBro device when a new GroBro release is available. GroBro then asks GitHub once a day. The add-on doesn't need it, Home Assistant shows add-on updates itself |
 

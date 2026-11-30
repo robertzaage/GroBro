@@ -1312,7 +1312,7 @@ true
 ],
 [
 "homeassistant/device/XYZ000SNAP00001/config",
-"@4623f659cd7a",
+"@173aeb6857da",
 true
 ],
 [
@@ -1323,6 +1323,11 @@ true
 [
 "homeassistant/grobro/XYZ000SNAP00001/type",
 "SPH",
+true
+],
+[
+"homeassistant/switch/grobro/XYZ000SNAP00001/auto_time_sync/get",
+"OFF",
 true
 ],
 [
@@ -1547,12 +1552,12 @@ true
 ],
 [
 "homeassistant/device/grobro_bridge/config",
-"@cdd5d97498d4",
+"@469322aac574",
 true
 ],
 [
 "homeassistant/grobro/grobro_bridge/state",
-"@fd0a32f5570f",
+"@c357c0de4a26",
 true
 ],
 [
@@ -1562,7 +1567,7 @@ true
 ],
 [
 "homeassistant/device/XYZ000SNAP00001/config",
-"@4623f659cd7a",
+"@173aeb6857da",
 true
 ],
 [
@@ -1582,7 +1587,7 @@ false
 ]
 ],
 "payloads": {
-"@4623f659cd7a": {
+"@173aeb6857da": {
 "avty": [
 {
 "t": "homeassistant/grobro/XYZ000SNAP00001/availability"
@@ -2308,6 +2313,15 @@ false
 "unit_of_measurement": "V",
 "value_template": "{{ value_json['Vpv2'] }}"
 },
+"grobro_XYZ000SNAP00001_auto_time_sync": {
+"command_topic": "homeassistant/switch/grobro/XYZ000SNAP00001/auto_time_sync/set",
+"entity_category": "config",
+"icon": "mdi:clock-check-outline",
+"name": "Auto Time Sync",
+"platform": "switch",
+"state_topic": "homeassistant/switch/grobro/XYZ000SNAP00001/auto_time_sync/get",
+"unique_id": "grobro_XYZ000SNAP00001_auto_time_sync"
+},
 "grobro_XYZ000SNAP00001_cmd_battery_first_1_enabled": {
 "command_topic": "homeassistant/switch/grobro/XYZ000SNAP00001/battery_first_1_enabled/set",
 "name": "Battery First 1 Enabled",
@@ -2821,75 +2835,23 @@ false
 "url": "https://github.com/robertzaage/GroBro"
 }
 },
-"@84e31344c8b5": {
-"BMS_CycleCnt": 4,
-"BMS_Full_Capacity": 110.5,
-"BMS_Max_Cell_Voltage": 18.5,
-"BMS_Min_Cell_Voltage": 25.5,
-"BMS_Module_Count": 32,
-"BMS_Remaining_Capacity": 103.5,
-"BMS_SOH": 11.5,
-"Battery_Temp": 19.5,
-"Battery_Type": "Lead-Acid",
-"Derating_Mode": "No derating",
-"EPS_Fac": 39.5,
-"EPS_Iac1": 53.5,
-"EPS_Load_Percent": 67,
-"EPS_Pac1": 60.5,
-"EPS_Vac1": 46.5,
-"Eac_today": 84.5,
-"Eac_total": 91.5,
-"Echr_today": 68.5,
-"Echr_total": 75.5,
-"Edischr_today": 54.5,
-"Edischr_total": 61.5,
-"Eload_today": 82.5,
-"Eload_total": 89.5,
-"Epv1_today": 105.5,
-"Epv1_total": 112.5,
-"Epv2_today": 6.5,
-"Epv2_total": 13.5,
-"Epv_total": 20.5,
-"Etogrid_today": 40.5,
-"Etogrid_total": 47.5,
-"Etouser_today": 26.5,
-"Etouser_total": 33.5,
-"Fac": 56.5,
-"Fault_code": 55,
-"Iac1": 70.5,
-"Ibat": 96.5,
-"Inverter_Status": "Waiting",
-"Ipv1": 14.5,
-"Ipv2": 35.5,
-"Pac": 49.5,
-"Pac1": 77.5,
-"Pchr": 90.5,
-"Pdischr": 83.5,
-"Ppv": 0.5,
-"Ppv1": 21.5,
-"Ppv2": 42.5,
-"Priority": "Load First",
-"Ptogrid_total": 5.5,
-"Ptoload_total": 12.5,
-"Ptouser_total": 111.5,
-"SOC": 104.5,
-"Status_Summary": "Waiting – Code 55",
-"Temp1": 27.5,
-"Temp2": 34.5,
-"Temp3": 41.5,
-"Time_total": 98.5,
-"Vac1": 63.5,
-"Vbat": 97.5,
-"Vpv1": 7.5,
-"Vpv2": 28.5
-},
-"@cdd5d97498d4": {
+"@469322aac574": {
 "avty": [
 {
 "t": "homeassistant/grobro/bridge/availability"
 }
 ],
 "cmps": {
+"grobro_bridge_debug_logging": {
+"command_topic": "homeassistant/switch/grobro/grobro_bridge/debug_logging/set",
+"entity_category": "config",
+"icon": "mdi:bug-outline",
+"name": "Debug Logging",
+"platform": "switch",
+"state_topic": "homeassistant/grobro/grobro_bridge/state",
+"unique_id": "grobro_bridge_debug_logging",
+"value_template": "{{ value_json.debug_logging }}"
+},
 "grobro_bridge_decode_errors": {
 "entity_category": "diagnostic",
 "icon": "mdi:alert-circle-outline",
@@ -2983,7 +2945,70 @@ false
 "url": "https://github.com/robertzaage/GroBro"
 }
 },
-"@fd0a32f5570f": {
+"@84e31344c8b5": {
+"BMS_CycleCnt": 4,
+"BMS_Full_Capacity": 110.5,
+"BMS_Max_Cell_Voltage": 18.5,
+"BMS_Min_Cell_Voltage": 25.5,
+"BMS_Module_Count": 32,
+"BMS_Remaining_Capacity": 103.5,
+"BMS_SOH": 11.5,
+"Battery_Temp": 19.5,
+"Battery_Type": "Lead-Acid",
+"Derating_Mode": "No derating",
+"EPS_Fac": 39.5,
+"EPS_Iac1": 53.5,
+"EPS_Load_Percent": 67,
+"EPS_Pac1": 60.5,
+"EPS_Vac1": 46.5,
+"Eac_today": 84.5,
+"Eac_total": 91.5,
+"Echr_today": 68.5,
+"Echr_total": 75.5,
+"Edischr_today": 54.5,
+"Edischr_total": 61.5,
+"Eload_today": 82.5,
+"Eload_total": 89.5,
+"Epv1_today": 105.5,
+"Epv1_total": 112.5,
+"Epv2_today": 6.5,
+"Epv2_total": 13.5,
+"Epv_total": 20.5,
+"Etogrid_today": 40.5,
+"Etogrid_total": 47.5,
+"Etouser_today": 26.5,
+"Etouser_total": 33.5,
+"Fac": 56.5,
+"Fault_code": 55,
+"Iac1": 70.5,
+"Ibat": 96.5,
+"Inverter_Status": "Waiting",
+"Ipv1": 14.5,
+"Ipv2": 35.5,
+"Pac": 49.5,
+"Pac1": 77.5,
+"Pchr": 90.5,
+"Pdischr": 83.5,
+"Ppv": 0.5,
+"Ppv1": 21.5,
+"Ppv2": 42.5,
+"Priority": "Load First",
+"Ptogrid_total": 5.5,
+"Ptoload_total": 12.5,
+"Ptouser_total": 111.5,
+"SOC": 104.5,
+"Status_Summary": "Waiting – Code 55",
+"Temp1": 27.5,
+"Temp2": 34.5,
+"Temp3": 41.5,
+"Time_total": 98.5,
+"Vac1": 63.5,
+"Vbat": 97.5,
+"Vpv1": 7.5,
+"Vpv2": 28.5
+},
+"@c357c0de4a26": {
+"debug_logging": "OFF",
 "decode_errors": 0,
 "devices": 0,
 "last_support_bundle": null,

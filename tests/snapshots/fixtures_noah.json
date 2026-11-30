@@ -738,7 +738,7 @@ true
 ],
 [
 "homeassistant/device/0PVP0000TEST0001/config",
-"@f3a6306c4c3e",
+"@f345032b7c3a",
 true
 ],
 [
@@ -749,6 +749,11 @@ true
 [
 "homeassistant/grobro/0PVP0000TEST0001/type",
 "NOAH",
+true
+],
+[
+"homeassistant/switch/grobro/0PVP0000TEST0001/auto_time_sync/get",
+"OFF",
 true
 ],
 [
@@ -763,7 +768,7 @@ true
 ],
 [
 "homeassistant/device/0PVP0000TEST0001/config",
-"@8f4875d96c0b",
+"@7f163b4b6da3",
 true
 ],
 [
@@ -1028,7 +1033,7 @@ true
 ]
 ],
 "payloads": {
-"@8f4875d96c0b": {
+"@7f163b4b6da3": {
 "avty": [
 {
 "t": "homeassistant/grobro/0PVP0000TEST0001/availability"
@@ -1086,6 +1091,15 @@ true
 "unique_id": "grobro_0PVP0000TEST0001_Vpv2",
 "unit_of_measurement": "V",
 "value_template": "{{ value_json['Vpv2'] }}"
+},
+"grobro_0PVP0000TEST0001_auto_time_sync": {
+"command_topic": "homeassistant/switch/grobro/0PVP0000TEST0001/auto_time_sync/set",
+"entity_category": "config",
+"icon": "mdi:clock-check-outline",
+"name": "Auto Time Sync",
+"platform": "switch",
+"state_topic": "homeassistant/switch/grobro/0PVP0000TEST0001/auto_time_sync/get",
+"unique_id": "grobro_0PVP0000TEST0001_auto_time_sync"
 },
 "grobro_0PVP0000TEST0001_bat1_temp": {
 "device_class": "temperature",
@@ -1691,7 +1705,7 @@ true
 "system_temp": 32.7,
 "tot_bat_soc_pct": 100
 },
-"@f3a6306c4c3e": {
+"@f345032b7c3a": {
 "avty": [
 {
 "t": "homeassistant/grobro/0PVP0000TEST0001/availability"
@@ -1749,6 +1763,15 @@ true
 "unique_id": "grobro_0PVP0000TEST0001_Vpv2",
 "unit_of_measurement": "V",
 "value_template": "{{ value_json['Vpv2'] }}"
+},
+"grobro_0PVP0000TEST0001_auto_time_sync": {
+"command_topic": "homeassistant/switch/grobro/0PVP0000TEST0001/auto_time_sync/set",
+"entity_category": "config",
+"icon": "mdi:clock-check-outline",
+"name": "Auto Time Sync",
+"platform": "switch",
+"state_topic": "homeassistant/switch/grobro/0PVP0000TEST0001/auto_time_sync/get",
+"unique_id": "grobro_0PVP0000TEST0001_auto_time_sync"
 },
 "grobro_0PVP0000TEST0001_bat1_temp": {
 "device_class": "temperature",
