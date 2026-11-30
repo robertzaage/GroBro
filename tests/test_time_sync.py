@@ -174,3 +174,15 @@ def test_unknown_device_gets_no_sync(monkeypatch, clock):
     client._discovery_cache.extend([DEVICE, "UNKNOWN0001"])
     client._scheduled_time_sync()
     client.on_config_command.assert_not_called()
+
+
+def test_switch_works_when_saving_fails(monkeypatch, tmp_path, caplog):
+    blocker = tmp_path / "file"
+    blocker.write_text("")
+    client = _client()
+    # CONFIG_DIR is a file, so time_sync.json can't be written
+    monkeypatch.setattr("grobro.settings.CONFIG_DIR", str(blocker))
+    _switch(client, b"OFF")
+    assert not client.auto_time_sync_enabled(DEVICE)
+    assert _published(client, f"{SWITCH_TOPIC}/get") == ["OFF"]
+    assert "Saving" in caplog.text
