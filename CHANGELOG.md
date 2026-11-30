@@ -1,4 +1,5 @@
 ### New Features
++ With `GROWATT_CLOUD`, the support bundle also contains the reads and writes the Growatt Cloud sent to the devices, to find out what the cloud changes (#194)
 + New experimental SPF controls for the bulk and float charge voltage (battery type User only), and sensors for the low DC cut-off voltage and the battery feed limits
 + A `Debug Logging` switch on the GroBro device turns on debug logging without a restart, until you turn it off or GroBro restarts
 + An `Auto Time Sync` switch on every device. `AUTO_TIME_SYNC` is now the default, the switch of a device overrides it and is kept across restarts. The sync at 00:00 and 12:00 skips devices that are asleep, like a NEO at night, they get the time when they wake up

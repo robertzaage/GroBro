@@ -20,6 +20,8 @@ class BridgeStats:
         self._devices: dict[str, dict] = {}
         # Last register frames per device, for the support bundle
         self.frames = FrameRecorder()
+        # Modbus frames the Growatt Cloud sent to the devices, to see what it changes (#194)
+        self.cloud_frames = FrameRecorder()
         self.last_support_bundle: str | None = None
         # TLS certificate of the device broker, see certcheck.py. None: not checked (no TLS)
         self.certificate_check = False

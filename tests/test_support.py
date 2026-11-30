@@ -316,3 +316,32 @@ class TestLogLines:
 
 def test_frame_history_is_larger():
     assert support.FRAMES_PER_DEVICE >= 50
+
+
+def test_modbus_frames_from_the_cloud_are_in_the_bundle(monkeypatch):
+    """What the Growatt Cloud writes to a device, e.g. what keeps NEXA batteries balanced (#194)."""
+    from grobro.grobro.builder import append_crc, scramble
+    from grobro.model.modbus_function import GrowattModbusFunctionSingle
+    from grobro.model.modbus_message import GrowattModbusFunction
+
+    monkeypatch.setattr("grobro.settings.GROWATT_CLOUD_ENABLED", True)
+    monkeypatch.setattr("grobro.settings.GROWATT_CLOUD", "true")
+    stats = BridgeStats()
+    _, gc = _clients(stats)
+    device_id = "0HVR0000TEST0001"
+    write = GrowattModbusFunctionSingle(
+        device_id=device_id, function=GrowattModbusFunction.PRESET_SINGLE_REGISTER, register_no=310, value=100
+    ).build_grobro()
+    config = parser.unscramble((DATA_DIR / "NeoConfigTLV_340.bin").read_bytes())
+    for frame in (write, config):
+        gc._on_message_forward_client(None, None, _msg(f"s/{device_id}", append_crc(scramble(frame))))
+
+    bundle = support.build_bundle(stats, {}, {})
+    text = json.dumps(bundle)
+    (alias, device), = bundle["devices"].items()
+    # only the Modbus write, never the config of the datalogger
+    assert len(device["cloud_frames"]) == 1
+    sent = bytes.fromhex(device["cloud_frames"][0]["hex"])
+    assert sent[7] == GrowattModbusFunction.PRESET_SINGLE_REGISTER
+    assert device_id not in text and device_id.encode().hex() not in text
+    assert alias.startswith("0HVR")
