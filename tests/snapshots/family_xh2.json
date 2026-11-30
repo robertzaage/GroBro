@@ -2108,7 +2108,7 @@ true
 ],
 [
 "homeassistant/device/ZGQ000SNAP00001/config",
-"@a3786ec255d3",
+"@92d088f857c7",
 true
 ],
 [
@@ -2438,7 +2438,7 @@ true
 ],
 [
 "homeassistant/device/ZGQ000SNAP00001/config",
-"@a3786ec255d3",
+"@92d088f857c7",
 true
 ],
 [
@@ -2458,7 +2458,7 @@ false
 ]
 ],
 "payloads": {
-"@a3786ec255d3": {
+"@92d088f857c7": {
 "avty": [
 {
 "t": "homeassistant/grobro/ZGQ000SNAP00001/availability"
@@ -2826,7 +2826,6 @@ false
 },
 "grobro_ZGQ000SNAP00001_IPF": {
 "device_class": "power_factor",
-"icon": null,
 "name": "Power factor",
 "platform": "sensor",
 "state_class": "measurement",

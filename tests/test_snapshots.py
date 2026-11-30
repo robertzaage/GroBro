@@ -248,3 +248,9 @@ def test_fixture_snapshot(name, messages):
         "ha_publishes": _publishes(ha_mqtt),
         "device_publishes": _publishes(grobro_mqtt),
     })
+
+
+@pytest.mark.parametrize("path", sorted(SNAPSHOT_DIR.glob("*.json")), ids=lambda p: p.stem)
+def test_no_null_icons_in_discovery(path):
+    # Home Assistant rejects a component with "icon": null, the power factor of 3.2.0 had one
+    assert '"icon": null' not in path.read_text()

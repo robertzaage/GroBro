@@ -231,8 +231,10 @@ class DiscoveryMixin(ClientState):
                 "device_class": state.homeassistant.device_class,
                 "state_class": state.homeassistant.state_class,
                 "unit_of_measurement": state.homeassistant.unit_of_measurement,
-                "icon": state.homeassistant.icon,
             }
+            # Home Assistant rejects the whole component for "icon": null
+            if state.homeassistant.icon:
+                cmps[unique_id]["icon"] = state.homeassistant.icon
             precision = display_precision(state.growatt.data)
             if precision is not None and state.homeassistant.unit_of_measurement:
                 cmps[unique_id]["suggested_display_precision"] = precision
