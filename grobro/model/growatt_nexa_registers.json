@@ -102,7 +102,7 @@
       },
       "homeassistant": {
         "publish": true,
-        "name": "System Time",
+        "name": "Last Time Set",
         "type": "text",
         "icon": "mdi:clock-outline",
         "entity_category": "config"

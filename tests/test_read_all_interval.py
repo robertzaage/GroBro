@@ -36,7 +36,7 @@ def timers():
         yield created
 
 
-def test_off_by_default(client, timers):
+def test_off_with_zero(client, timers):
     assert settings.READ_ALL_INTERVAL == 0
     client._schedule_read_all()
     client._read_all_once_seen(NEO_ID)
@@ -95,7 +95,7 @@ def test_stop_cancels_the_timer(client, timers, monkeypatch):
     assert len(timers) == 1
 
 
-@pytest.mark.parametrize("raw, expected", [("", 0), ("0", 0), ("2", 5), ("15", 15), ("abc", 0)])
+@pytest.mark.parametrize("raw, expected", [("", 60), ("0", 0), ("2", 5), ("15", 15), ("abc", 60)])
 def test_interval_option(monkeypatch, raw, expected):
     monkeypatch.setenv("READ_ALL_INTERVAL", raw)
     try:

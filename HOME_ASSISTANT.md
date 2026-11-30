@@ -42,7 +42,7 @@ Without the Growatt Cloud nobody sets the clock of your devices. A NEO then star
 
 ## Controls without a value
 
-Growatt devices don't send their settings by themselves, so controls like `Slot 1 Power` or `Output Power Limit` stay empty until they are read. Press `Read All Values` on the device, or set `READ_ALL_INTERVAL` (e.g. `60`) so GroBro reads them every hour and once shortly after a device sends its first data.
+Growatt devices don't send their settings by themselves, so controls like `Slot 1 Power` or `Output Power Limit` stay empty until they are read. GroBro reads them about 30 seconds after a device sends its first data and then every hour (`READ_ALL_INTERVAL`), or press `Read All Values` on the device to read them right away.
 
 The weekday switches of a NEXA time slot (`Slot 1 Monday` etc.) are all on when the slot runs every day. The NEXA treats a slot without days as a daily one, so GroBro doesn't turn off the last day. To stop a slot, turn the slot off instead.
 

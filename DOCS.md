@@ -24,7 +24,7 @@ Some dataloggers (e.g. ShineWeLink, MIN TL-XH, MOD) are dropped by Mosquitto. Fo
 | `TARGET_MQTT_HOST`, `TARGET_MQTT_PORT` | The broker Home Assistant uses, usually `homeassistant.local` and `1883` |
 | `TARGET_MQTT_USER`, `TARGET_MQTT_PASS` | A login on that broker |
 
-All other options are optional. `READ_ALL_INTERVAL` (e.g. `60`) is worth setting, so your controls always show the current values. Every option is explained in the [configuration guide](https://github.com/robertzaage/GroBro/blob/main/CONFIGURATION.md#environment-variable-reference).
+All other options are optional. Every option is explained in the [configuration guide](https://github.com/robertzaage/GroBro/blob/main/CONFIGURATION.md#environment-variable-reference).
 
 ## Point your device to the broker
 
@@ -38,7 +38,7 @@ Open the **GroBro** device in Home Assistant:
 - `Broker Certificate` is `ok`
 - `Devices` lists your devices after their first messages
 
-Your Growatt devices then show up as their own devices. Controls stay empty until their values were read: press `Read All Values` on the device or set `READ_ALL_INTERVAL`.
+Your Growatt devices then show up as their own devices. Controls stay empty until their values were read: GroBro reads them about 30 seconds after a device sends its first data and then every hour (`READ_ALL_INTERVAL`), or press `Read All Values` on the device.
 
 ## Help
 

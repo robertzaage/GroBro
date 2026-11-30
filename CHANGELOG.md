@@ -1,4 +1,5 @@
 ### New Features
++ `READ_ALL_INTERVAL` is `60` by default: GroBro reads the settings of every device shortly after its first data and then every hour, so controls no longer stay `unknown` until you press `Read All Values`. Set it to `0` to turn it off
 + The `Status` sensor and the `Fault` event of TL-X, TL-XH and MOD inverters show readable fault and warning texts from the Growatt manuals
 + New experimental `Battery 1 Fault` to `Battery 4 Fault` sensors for NEXA
 + With `GROWATT_CLOUD`, the support bundle also contains the reads and writes the Growatt Cloud sent to the devices, to find out what the cloud changes (#194)
@@ -7,6 +8,8 @@
 + An `Auto Time Sync` switch on every device. `AUTO_TIME_SYNC` is now the default, the switch of a device overrides it and is kept across restarts. The sync at 00:00 and 12:00 skips devices that are asleep, like a NEO at night, they get the time when they wake up
 
 ### Bug Fixes
++ `Wi-Fi Signal Strength` and `Update Interval` from the config message of a device are numbers, e.g. `-64` instead of `-064`
++ `System Time` is now called `Last Time Set`, it shows the time last set on the device, not its running clock. Existing entity IDs stay the same
 + The weekday switches of a NEXA time slot that runs every day show all days on instead of off. Turning off the last day is refused, the NEXA would run the slot every day
 + Log messages are uniform and name the device or topic. A refused broker login shows as a warning instead of "Connected", and config values like the broker hostname of a datalogger no longer end up in the support bundle
 + The `Power factor` sensor of NEO, MOD and TL-XH inverters gets its new settings from 3.2.0. Home Assistant rejected them because of an empty icon and kept the old ones

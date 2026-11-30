@@ -76,7 +76,7 @@ configuration:
     description: When enabled, GroBro synchronizes the clock of your devices when a device sends again after a pause, e.g. a NEO in the morning, and at 00:00 and 12:00 for devices that are awake. The Auto Time Sync switch of a device overrides it. Default is false.
   READ_ALL_INTERVAL:
     name: READ_ALL_INTERVAL
-    description: "Reads all settings of your devices every given number of minutes, like the Read All Values button, so your controls always show the current values. Each device is also read once shortly after it sends its first data. 0 turns it off, the minimum is 5. Default is 0."
+    description: "Reads all settings of your devices every given number of minutes, like the Read All Values button, so your controls always show the current values. Each device is also read once shortly after it sends its first data. 0 turns it off, the minimum is 5. Default is 60."
   METER_TOPIC:
     name: METER_TOPIC
     description: "Optional. MQTT topic on the Home Assistant broker where your meter publishes the power at the grid connection, e.g. from a Shelly or Tasmota. GroBro passes it to the Smart Mode of a NOAH or NEXA, no automation needed. Experimental."

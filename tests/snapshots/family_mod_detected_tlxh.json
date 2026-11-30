@@ -2183,7 +2183,7 @@ true
 ],
 [
 "homeassistant/device/VWQ000SNAP00002/config",
-"@43d6785702ed",
+"@7c6ef932a37c",
 true
 ],
 [
@@ -2523,7 +2523,7 @@ true
 ],
 [
 "homeassistant/device/VWQ000SNAP00002/config",
-"@43d6785702ed",
+"@7c6ef932a37c",
 true
 ],
 [
@@ -2543,7 +2543,117 @@ false
 ]
 ],
 "payloads": {
-"@43d6785702ed": {
+"@469322aac574": {
+"avty": [
+{
+"t": "homeassistant/grobro/bridge/availability"
+}
+],
+"cmps": {
+"grobro_bridge_debug_logging": {
+"command_topic": "homeassistant/switch/grobro/grobro_bridge/debug_logging/set",
+"entity_category": "config",
+"icon": "mdi:bug-outline",
+"name": "Debug Logging",
+"platform": "switch",
+"state_topic": "homeassistant/grobro/grobro_bridge/state",
+"unique_id": "grobro_bridge_debug_logging",
+"value_template": "{{ value_json.debug_logging }}"
+},
+"grobro_bridge_decode_errors": {
+"entity_category": "diagnostic",
+"icon": "mdi:alert-circle-outline",
+"name": "Decode Errors",
+"platform": "sensor",
+"state_class": "total_increasing",
+"state_topic": "homeassistant/grobro/grobro_bridge/state",
+"unique_id": "grobro_bridge_decode_errors",
+"value_template": "{{ value_json.decode_errors }}"
+},
+"grobro_bridge_devices": {
+"icon": "mdi:solar-power-variant",
+"json_attributes_topic": "homeassistant/grobro/grobro_bridge/devices",
+"name": "Devices",
+"platform": "sensor",
+"state_class": "measurement",
+"state_topic": "homeassistant/grobro/grobro_bridge/state",
+"unique_id": "grobro_bridge_devices",
+"value_template": "{{ value_json.devices }}"
+},
+"grobro_bridge_last_support_bundle": {
+"entity_category": "diagnostic",
+"icon": "mdi:file-document-outline",
+"name": "Last Support Bundle",
+"platform": "sensor",
+"state_topic": "homeassistant/grobro/grobro_bridge/state",
+"unique_id": "grobro_bridge_last_support_bundle",
+"value_template": "{{ value_json.last_support_bundle | default('none', true) }}"
+},
+"grobro_bridge_messages": {
+"entity_category": "diagnostic",
+"icon": "mdi:message-processing-outline",
+"name": "Messages Received",
+"platform": "sensor",
+"state_class": "total_increasing",
+"state_topic": "homeassistant/grobro/grobro_bridge/state",
+"unique_id": "grobro_bridge_messages",
+"value_template": "{{ value_json.messages }}"
+},
+"grobro_bridge_source_connected": {
+"device_class": "connectivity",
+"entity_category": "diagnostic",
+"name": "Device Broker",
+"platform": "binary_sensor",
+"state_topic": "homeassistant/grobro/grobro_bridge/state",
+"unique_id": "grobro_bridge_source_connected",
+"value_template": "{{ value_json.source_connected }}"
+},
+"grobro_bridge_started": {
+"device_class": "timestamp",
+"entity_category": "diagnostic",
+"name": "Started",
+"platform": "sensor",
+"state_topic": "homeassistant/grobro/grobro_bridge/state",
+"unique_id": "grobro_bridge_started",
+"value_template": "{{ value_json.started }}"
+},
+"grobro_bridge_support_bundle": {
+"command_topic": "homeassistant/button/grobro/grobro_bridge/support_bundle/set",
+"entity_category": "diagnostic",
+"icon": "mdi:lifebuoy",
+"name": "Create Support Bundle",
+"platform": "button",
+"unique_id": "grobro_bridge_support_bundle"
+},
+"grobro_bridge_update": {
+"platform": "update"
+},
+"grobro_bridge_version": {
+"entity_category": "diagnostic",
+"icon": "mdi:tag-outline",
+"name": "Version",
+"platform": "sensor",
+"state_topic": "homeassistant/grobro/grobro_bridge/state",
+"unique_id": "grobro_bridge_version",
+"value_template": "{{ value_json.version }}"
+}
+},
+"dev": {
+"identifiers": [
+"grobro_bridge"
+],
+"manufacturer": "GroBro",
+"model": "Growatt MQTT Bridge",
+"name": "GroBro",
+"sw_version": "0.0.0-test"
+},
+"o": {
+"name": "grobro",
+"sw": "0.0.0-test",
+"url": "https://github.com/robertzaage/GroBro"
+}
+},
+"@7c6ef932a37c": {
 "avty": [
 {
 "t": "homeassistant/grobro/VWQ000SNAP00002/availability"
@@ -3991,7 +4101,7 @@ false
 "command_topic": "homeassistant/config/grobro/VWQ000SNAP00002/31/set",
 "entity_category": "config",
 "icon": "mdi:clock-outline",
-"name": "System Time",
+"name": "Last Time Set",
 "platform": "text",
 "publish": true,
 "state_topic": "homeassistant/config/grobro/VWQ000SNAP00002/31/get",
@@ -4051,116 +4161,6 @@ false
 "name": "Growatt VWQ000SNAP00002",
 "serial_number": "HJU0SNAP01",
 "via_device": "grobro_bridge"
-},
-"o": {
-"name": "grobro",
-"sw": "0.0.0-test",
-"url": "https://github.com/robertzaage/GroBro"
-}
-},
-"@469322aac574": {
-"avty": [
-{
-"t": "homeassistant/grobro/bridge/availability"
-}
-],
-"cmps": {
-"grobro_bridge_debug_logging": {
-"command_topic": "homeassistant/switch/grobro/grobro_bridge/debug_logging/set",
-"entity_category": "config",
-"icon": "mdi:bug-outline",
-"name": "Debug Logging",
-"platform": "switch",
-"state_topic": "homeassistant/grobro/grobro_bridge/state",
-"unique_id": "grobro_bridge_debug_logging",
-"value_template": "{{ value_json.debug_logging }}"
-},
-"grobro_bridge_decode_errors": {
-"entity_category": "diagnostic",
-"icon": "mdi:alert-circle-outline",
-"name": "Decode Errors",
-"platform": "sensor",
-"state_class": "total_increasing",
-"state_topic": "homeassistant/grobro/grobro_bridge/state",
-"unique_id": "grobro_bridge_decode_errors",
-"value_template": "{{ value_json.decode_errors }}"
-},
-"grobro_bridge_devices": {
-"icon": "mdi:solar-power-variant",
-"json_attributes_topic": "homeassistant/grobro/grobro_bridge/devices",
-"name": "Devices",
-"platform": "sensor",
-"state_class": "measurement",
-"state_topic": "homeassistant/grobro/grobro_bridge/state",
-"unique_id": "grobro_bridge_devices",
-"value_template": "{{ value_json.devices }}"
-},
-"grobro_bridge_last_support_bundle": {
-"entity_category": "diagnostic",
-"icon": "mdi:file-document-outline",
-"name": "Last Support Bundle",
-"platform": "sensor",
-"state_topic": "homeassistant/grobro/grobro_bridge/state",
-"unique_id": "grobro_bridge_last_support_bundle",
-"value_template": "{{ value_json.last_support_bundle | default('none', true) }}"
-},
-"grobro_bridge_messages": {
-"entity_category": "diagnostic",
-"icon": "mdi:message-processing-outline",
-"name": "Messages Received",
-"platform": "sensor",
-"state_class": "total_increasing",
-"state_topic": "homeassistant/grobro/grobro_bridge/state",
-"unique_id": "grobro_bridge_messages",
-"value_template": "{{ value_json.messages }}"
-},
-"grobro_bridge_source_connected": {
-"device_class": "connectivity",
-"entity_category": "diagnostic",
-"name": "Device Broker",
-"platform": "binary_sensor",
-"state_topic": "homeassistant/grobro/grobro_bridge/state",
-"unique_id": "grobro_bridge_source_connected",
-"value_template": "{{ value_json.source_connected }}"
-},
-"grobro_bridge_started": {
-"device_class": "timestamp",
-"entity_category": "diagnostic",
-"name": "Started",
-"platform": "sensor",
-"state_topic": "homeassistant/grobro/grobro_bridge/state",
-"unique_id": "grobro_bridge_started",
-"value_template": "{{ value_json.started }}"
-},
-"grobro_bridge_support_bundle": {
-"command_topic": "homeassistant/button/grobro/grobro_bridge/support_bundle/set",
-"entity_category": "diagnostic",
-"icon": "mdi:lifebuoy",
-"name": "Create Support Bundle",
-"platform": "button",
-"unique_id": "grobro_bridge_support_bundle"
-},
-"grobro_bridge_update": {
-"platform": "update"
-},
-"grobro_bridge_version": {
-"entity_category": "diagnostic",
-"icon": "mdi:tag-outline",
-"name": "Version",
-"platform": "sensor",
-"state_topic": "homeassistant/grobro/grobro_bridge/state",
-"unique_id": "grobro_bridge_version",
-"value_template": "{{ value_json.version }}"
-}
-},
-"dev": {
-"identifiers": [
-"grobro_bridge"
-],
-"manufacturer": "GroBro",
-"model": "Growatt MQTT Bridge",
-"name": "GroBro",
-"sw_version": "0.0.0-test"
 },
 "o": {
 "name": "grobro",

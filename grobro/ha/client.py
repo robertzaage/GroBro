@@ -179,6 +179,12 @@ class Client(DiscoveryMixin, StateMixin, ValueCacheMixin, CommandsMixin, TimeSyn
             field = CONFIG_REGISTER_FIELDS.get(register_no)
             value = getattr(config, field, None) if field and field != "password" else None
             if value not in (None, ""):
+                if reg.growatt.data.data_type == "INT":
+                    # The config message sends numbers as text, e.g. "-064" for the Wi-Fi signal
+                    try:
+                        value = int(value)
+                    except (TypeError, ValueError):
+                        pass
                 topic = f"{settings.HA_BASE_TOPIC}/config/grobro/{device_id}/{register_no}/get"
                 self._client.publish(topic, value, retain=True)
 

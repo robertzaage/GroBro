@@ -76,7 +76,7 @@ configuration:
     description: "GroBro synchronise l'heure de vos appareils quand un appareil émet à nouveau après une pause, par ex. un NEO le matin, et à 00:00 et 12:00 pour les appareils éveillés. L'interrupteur Auto Time Sync d'un appareil est prioritaire. Désactivé par défaut."
   READ_ALL_INTERVAL:
     name: READ_ALL_INTERVAL
-    description: "Lit tous les réglages de vos appareils toutes les X minutes, comme le bouton Read All Values, pour que les commandes affichent toujours les valeurs actuelles. Chaque appareil est aussi lu une fois peu après l'envoi de ses premières données. 0 le désactive, le minimum est 5. 0 par défaut."
+    description: "Lit tous les réglages de vos appareils toutes les X minutes, comme le bouton Read All Values, pour que les commandes affichent toujours les valeurs actuelles. Chaque appareil est aussi lu une fois peu après l'envoi de ses premières données. 0 le désactive, le minimum est 5. 60 par défaut."
   METER_TOPIC:
     name: METER_TOPIC
     description: "Optionnel. Topic MQTT sur le broker de Home Assistant où votre compteur publie la puissance au point de raccordement, p. ex. un Shelly ou Tasmota. GroBro la transmet au Smart Mode d'un NOAH ou NEXA, sans automatisation. Expérimental."

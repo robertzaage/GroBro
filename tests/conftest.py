@@ -21,6 +21,12 @@ def _reset_bat_count_cache():
 
 
 @pytest.fixture(autouse=True)
+def _no_read_all_interval(monkeypatch):
+    """READ_ALL_INTERVAL is on by default, no reads and timer threads unless a test turns it on."""
+    monkeypatch.setattr("grobro.settings.READ_ALL_INTERVAL", 0)
+
+
+@pytest.fixture(autouse=True)
 def _no_time_sync_timer(monkeypatch):
     """The 00:00/12:00 time sync is always scheduled, no real timer threads in tests."""
     from unittest.mock import MagicMock
