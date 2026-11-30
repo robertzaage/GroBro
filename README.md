@@ -71,7 +71,7 @@ Example of a Growatt NEO 800M-X sending its data to Home Assistant:
 
 ## Setup Instructions
 
-1. Set up an MQTT broker **with TLS** for your devices (Mosquitto, or EMQX for dataloggers Mosquitto rejects). If your devices use its IP address, a self-signed certificate is enough. Or let GroBro open the port itself with the experimental [built-in device broker](https://github.com/robertzaage/GroBro/blob/main/CONFIGURATION.md#built-in-device-broker-experimental) (`DEVICE_BROKER=builtin`)
+1. Set up an MQTT broker **with TLS** for your devices (Mosquitto, or EMQX for dataloggers Mosquitto rejects). If your devices use its IP address, a self-signed certificate is enough. Or let GroBro open the port itself with the experimental [built-in device broker](https://github.com/robertzaage/GroBro/blob/main/CONFIGURATION.md#built-in-device-broker-experimental)
 2. Configure your Growatt device to send its data to this broker
 3. Run GroBro as Home Assistant add-on or container. Home Assistant itself needs its MQTT broker as usual, e.g. the Mosquitto add-on
 
@@ -91,18 +91,6 @@ docker run --rm \
   ghcr.io/robertzaage/grobro:latest
 ```
 
-With the built-in device broker your devices connect to GroBro on port 7006, only the broker of Home Assistant is needed:
-
-```bash
-docker run --rm \
-  -e DEVICE_BROKER=builtin \
-  -p 7006:7006 \
-  -e TARGET_MQTT_HOST=<target-mqtt-host> \
-  -e TARGET_MQTT_PORT=<target-mqtt-port> \
-  -v ./grobro-config:/config \
-  ghcr.io/robertzaage/grobro:latest
-```
-
 ### Installation as Add-On
 The add-on runs on 64-bit systems (`aarch64`, `amd64`), like Home Assistant itself.
 
@@ -112,7 +100,7 @@ The add-on runs on 64-bit systems (`aarch64`, `amd64`), like Home Assistant itse
 
 2. Refresh your add-ons in your `Add-On Store` and search for `GroBro`
 3. Click the `Install` button to install the add-on
-4. Configure the `GroBro` add-on: the broker your devices connect to (`SOURCE_*`), or `DEVICE_BROKER` set to `builtin` with a host port for `7006/tcp` in the **Network** section. Leave `TARGET_MQTT_HOST` empty to use the MQTT broker of Home Assistant
+4. Configure the `GroBro` add-on with the broker your devices connect to, or the [built-in device broker](https://github.com/robertzaage/GroBro/blob/main/CONFIGURATION.md#built-in-device-broker-experimental). Leave `TARGET_MQTT_HOST` empty to use the MQTT broker of Home Assistant
 5. Start the `GroBro` add-on
 6. Check the logs of the `GroBro` add-on to see it in action
 
