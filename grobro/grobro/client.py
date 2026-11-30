@@ -6,7 +6,6 @@ device detection) and forward.py (Growatt Cloud forwarding).
 
 import logging
 import os
-import re
 import struct
 
 import paho.mqtt.client as mqtt
@@ -20,9 +19,8 @@ from grobro.grobro.forward import MQTT_PROP_FORWARD_HA, CloudForwardMixin
 from grobro.grobro.modbus import ModbusMixin
 from grobro.model.modbus_function import GrowattModbusFunctionMultiple, GrowattModbusFunctionSingle
 from grobro.model.mqtt_config import MQTTConfig
+from grobro.serials import clean_serial
 from grobro.stats import BridgeStats
-
-_DEVICE_ID_RE = re.compile(r"[^A-Za-z0-9]")
 
 
 def _extract_device_id(topic: str) -> str:
@@ -33,7 +31,7 @@ def _extract_device_id(topic: str) -> str:
     SUBSCRIBE topic, such as `s/33/ZGQ0F5601J?\\x18`. Strip everything
     that isn't a valid serial character.
     """
-    return _DEVICE_ID_RE.sub("", topic.split("/")[-1])
+    return clean_serial(topic.split("/")[-1])
 
 
 LOG = logging.getLogger(__name__)

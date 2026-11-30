@@ -11,6 +11,7 @@ from grobro.grobro.base import DeviceClientState
 from grobro.grobro.builder import append_crc, scramble
 from grobro.grobro.forward import MQTT_PROP_FORWARD_HA
 from grobro.model.growatt_registers import get_known_registers
+from grobro.serials import clean_serial
 
 LOG = logging.getLogger(__name__)
 
@@ -96,7 +97,7 @@ class ConfigMixin(DeviceClientState):
         LOG.info("Received config message for %s", device_id)
         # Extract PTQ inverter serial from ShineWeLink dongle config
         if msg_type == 0x0129 and len(unscrambled) >= 68:
-            ptq_serial = unscrambled[38:68].rstrip(b"\x00").decode("ascii", errors="replace").strip()
+            ptq_serial = clean_serial(unscrambled[38:68])
             if ptq_serial.startswith("PTQ"):
                 self._ptq_for_raq[device_id] = ptq_serial
                 ptq_config = model.DeviceConfig(serial_number=ptq_serial)

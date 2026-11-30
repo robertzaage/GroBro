@@ -16,7 +16,7 @@ Then [point your device to the broker](#point-your-device-to-the-broker). [How i
 
 Devices set to the IP address of your broker accept any certificate, also a self-signed one. Then you don't need a DynDNS address or an open port, see [Certificates](CERTIFICATES.md#broker-set-as-an-ip-address).
 
-Some dataloggers (e.g. ShineWeLink, MIN TL-XH, MOD) are dropped by Mosquitto. For them use EMQX as broker, see [troubleshooting](TROUBLESHOOTING.md#device-connects-but-mosquitto-drops-it).
+Some dataloggers (e.g. ShineWeLink, MIN TL-XH, MOD) are dropped by Mosquitto. For them use EMQX as broker, with strict mode off since EMQX 6.3, see [troubleshooting](TROUBLESHOOTING.md#device-connects-but-mosquitto-drops-it).
 
 ## How it fits together
 

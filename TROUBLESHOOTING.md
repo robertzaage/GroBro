@@ -39,9 +39,9 @@ If `mosquitto_passwd` reports `Read-only file system` inside a running broker, i
 
 ## Device connects but Mosquitto drops it
 
-Some dataloggers (e.g. the ShineWiFi-X of MOD inverters) use an MQTT client that isn't fully spec conform. Mosquitto is strict about this and rejects the client registration, so the TLS handshake succeeds but no messages arrive. GroBro logs then show no data from this device, while the Mosquitto log shows the client disconnecting right after connecting.
+Some dataloggers (e.g. ShineWeLink, the ShineWiFi-X of MOD inverters, MIN TL-XH) use an MQTT client that isn't fully spec conform: they pad the serial in their topic with bytes that aren't valid UTF-8, and some send a second CONNECT on the same connection. Mosquitto enforces the spec and can't be told otherwise, so the TLS handshake succeeds but no messages arrive. The Mosquitto log shows `disconnected due to malformed packet` right after `Received SUBSCRIBE`, or `sending multiple CONNECT messages`.
 
-In this case use [EMQX](https://github.com/emqx/emqx) as source broker on the TLS port, it is more forgiving and accepts these clients. Use its TLS listener, the plain listener rejects the connection with `invalid_proto_name`.
+In this case use [EMQX](https://github.com/emqx/emqx) as source broker on the TLS port. Since EMQX 6.3 it checks this too, so turn off its strict mode, at best only for the zone of the device listener (`mqtt.strict_mode = false`, see the [EMQX docs](https://docs.emqx.com/en/emqx/latest/configuration/mqtt.html)). Use its TLS listener, the plain listener rejects the connection with `invalid_proto_name`.
 
 ## Discovery and telemetry
 

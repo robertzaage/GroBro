@@ -7,6 +7,7 @@ from typing import Optional
 from pydantic.main import BaseModel
 
 from grobro.model.growatt_registers import GrowattRegisterPosition
+from grobro.serials import clean_serial
 
 LOG = logging.getLogger(__name__)
 
@@ -81,7 +82,7 @@ class GrowattMetadata(BaseModel):
     def parse_grobro(buffer) -> Optional["GrowattMetadata"]:
         offset = 0
         device_serial_raw = struct.unpack(">30s", buffer[offset : offset + 30])[0]
-        device_serial = device_serial_raw.decode("ascii", errors="ignore").strip("\x00")
+        device_serial = clean_serial(device_serial_raw)
         offset += 30
         year, month, day, hour, minute, second, millis = struct.unpack(
             ">7B", buffer[offset : offset + 7]
@@ -161,7 +162,7 @@ class GrowattModbusMessage(BaseModel):
             )
             if msg_len != len(buffer[8:]):
                 return None
-            device_id = device_id_raw.decode("ascii", errors="ignore").strip("\x00")
+            device_id = clean_serial(device_id_raw)
             if function not in [e.value for e in GrowattModbusFunction]:
                 LOG.debug("Unknown modbus function for %s: %s", device_id, function)
                 return None
