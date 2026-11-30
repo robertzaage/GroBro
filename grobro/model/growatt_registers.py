@@ -36,6 +36,9 @@ class GrowattRegisterEnumOptions(BaseModel):
     values: dict[int, str]
 
 
+WEEKDAY_BITS = 0x7F
+
+
 class GrowattRegisterDataType(BaseModel):
     data_type: GrowattRegisterDataTypes
     float_options: GrowattRegisterFloatOptions | None = None
@@ -44,10 +47,14 @@ class GrowattRegisterDataType(BaseModel):
     # Optional bit field inside the register, e.g. the enable flag of a packed time slot
     bit_shift: int = 0
     bit_width: int | None = None
+    # Weekday mask in bits 0-6 (NEXA time slots), no day set means every day
+    weekdays: bool = False
 
     def extract_bits(self, value: int) -> int:
         if self.bit_width is None:
             return value
+        if self.weekdays and value & WEEKDAY_BITS == 0:
+            value = WEEKDAY_BITS
         return (value >> self.bit_shift) & ((1 << self.bit_width) - 1)
 
     def parse(self, data_raw: bytes):

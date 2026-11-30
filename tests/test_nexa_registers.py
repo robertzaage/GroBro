@@ -215,3 +215,57 @@ def test_nexa_weekday_write_keeps_other_days():
 def test_meter_power_without_meter_is_unknown(registers, key):
     # Without a smart meter the register is 0, which would be -30000 W
     assert registers.input_registers[key].growatt.data.parse(struct.pack("!H", 0)) is None
+
+
+def test_nexa_slot_without_days_runs_every_day():
+    for day in DAYS:
+        reg = KNOWN_NEXA_REGISTERS.holding_registers[f"slot1_{day}"]
+        assert reg.growatt.data.parse(struct.pack("!H", 0)) == 1
+
+
+def _weekday_client(days_on):
+    from unittest.mock import MagicMock, patch
+
+    from grobro.ha.client import Client
+    from grobro.model.mqtt_config import MQTTConfig
+
+    with patch("grobro.ha.client.mqtt.Client"), patch("grobro.ha.client.os.listdir", return_value=[]):
+        client = Client(MQTTConfig(host="localhost", port=1883))
+    client.on_command = MagicMock()
+    for day in DAYS:
+        client._holding_values[("0HVR0000TEST0001", f"slot1_{day}")] = "ON" if day in days_on else "OFF"
+    return client
+
+
+def _switch_day(client, day, payload):
+    from unittest.mock import MagicMock
+
+    from paho.mqtt.client import MQTTMessage
+
+    msg = MagicMock(spec=MQTTMessage)
+    msg.topic = f"homeassistant/switch/grobro/0HVR0000TEST0001/slot1_{day}/set"
+    msg.payload = payload
+    client._client.on_message(None, None, msg)
+
+
+def test_nexa_last_day_is_not_turned_off(caplog):
+    client = _weekday_client({"monday"})
+    _switch_day(client, "monday", b"OFF")
+    # 0 would make the slot run every day
+    client.on_command.assert_not_called()
+    assert "Not turning off the last day" in caplog.text
+
+
+def test_nexa_day_off_in_a_daily_slot():
+    # A slot read as 0 shows all days on
+    client = _weekday_client(set(DAYS))
+    _switch_day(client, "sunday", b"OFF")
+    assert client.on_command.call_args_list[0].args[0].value == 0b0111111
+
+
+@pytest.mark.parametrize("pack", range(1, 5))
+def test_nexa_fault_per_battery(pack):
+    """Register 15 has one bit per battery, set while its protection word carries a fault."""
+    reg = KNOWN_NEXA_REGISTERS.input_registers[f"battery{pack}Fault"]
+    assert reg.growatt.data.parse(struct.pack("!H", 1 << (pack - 1))) == "Fault"
+    assert reg.growatt.data.parse(struct.pack("!H", 0x0F & ~(1 << (pack - 1)))) == "OK"

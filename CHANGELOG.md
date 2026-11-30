@@ -1,10 +1,13 @@
 ### New Features
++ The `Status` sensor and the `Fault` event of TL-X, TL-XH and MOD inverters show readable fault and warning texts from the Growatt manuals
++ New experimental `Battery 1 Fault` to `Battery 4 Fault` sensors for NEXA
 + With `GROWATT_CLOUD`, the support bundle also contains the reads and writes the Growatt Cloud sent to the devices, to find out what the cloud changes (#194)
 + New experimental SPF controls for the bulk and float charge voltage (battery type User only), and sensors for the low DC cut-off voltage and the battery feed limits
 + A `Debug Logging` switch on the GroBro device turns on debug logging without a restart, until you turn it off or GroBro restarts
 + An `Auto Time Sync` switch on every device. `AUTO_TIME_SYNC` is now the default, the switch of a device overrides it and is kept across restarts. The sync at 00:00 and 12:00 skips devices that are asleep, like a NEO at night, they get the time when they wake up
 
 ### Bug Fixes
++ The weekday switches of a NEXA time slot that runs every day show all days on instead of off. Turning off the last day is refused, the NEXA would run the slot every day
 + Log messages are uniform and name the device or topic. A refused broker login shows as a warning instead of "Connected", and config values like the broker hostname of a datalogger no longer end up in the support bundle
 + The `Power factor` sensor of NEO, MOD and TL-XH inverters gets its new settings from 3.2.0. Home Assistant rejected them because of an empty icon and kept the old ones
 + `Read All Values` sends its reads one per second instead of all at once. Dataloggers like the one of the SPF answered only a few of them, so many controls stayed `unknown`
