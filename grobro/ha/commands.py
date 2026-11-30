@@ -5,6 +5,7 @@ from __future__ import annotations
 import logging
 import math
 import struct
+import time
 from collections import deque
 from datetime import datetime
 from threading import Timer
@@ -153,6 +154,7 @@ class CommandsMixin(ClientState):
 
     def _read_all(self, device_id: str, known_registers):
         """Read all holding registers and queue the config reads (Read All Values)."""
+        self._last_read_all[device_id] = time.time()
         # Packed registers are read only once
         read_registers: list[int] = []
         for name, register in known_registers.holding_registers.items():

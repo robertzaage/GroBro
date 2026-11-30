@@ -55,6 +55,7 @@ class Client(DiscoveryMixin, StateMixin, ValueCacheMixin, CommandsMixin, TimeSyn
         self._update_timer: Timer | None = None
         # Devices whose values were read once after they first sent data (READ_ALL_INTERVAL)
         self._read_all_seen: set[str] = set()
+        self._last_read_all: dict[str, float] = {}
         self._init_meter()
         self._config_cache: dict[str, model.DeviceConfig] = {}
         self._discovery_cache: list[str] = []

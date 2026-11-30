@@ -191,7 +191,8 @@ Two dashboard views to start from: [balcony battery](docs/dashboards/balcony-bat
 Press **Create Support Bundle** on the GroBro device to write a file with everything needed to analyze a problem with a device:
 
 - the GroBro version and your options without hosts, passwords and serials
-- per device: the detected type, the last decoded values and settings and the last 50 raw register messages
+- per device: the detected type, the last decoded values and settings and the last 50 raw register messages, the firmware and model of the datalogger, and when its settings were last read and its clock last set
+- whether GroBro runs as add-on or container, the Python version, the time zone and the result of the certificate check (without the names in the chain)
 - with `GROWATT_CLOUD`: the last 50 reads and writes the Growatt Cloud sent to each device
 - the last 300 log lines (info, warnings and errors), even if the log level is `ERROR`
 

@@ -47,6 +47,7 @@ class TimeSyncMixin(ClientState):
         self._time_sync_lock = Lock()
         self._time_sync_state_sent = set()
         self._time_sync_overrides = {}
+        self._last_time_sync = {}
         try:
             with open(_path(), encoding="utf-8") as f:
                 data = json.load(f)
@@ -132,6 +133,7 @@ class TimeSyncMixin(ClientState):
         if not self.on_config_command or not supports_time_sync(device_id):
             return
         LOG.info("Synchronizing time of %s", device_id)
+        self._last_time_sync[device_id] = time.time()
         self.on_config_command(device_id, 31, datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
 
     def _sync_time_on_wake(self, device_id: str) -> None:
