@@ -8,6 +8,7 @@
 + An `Auto Time Sync` switch on every device. `AUTO_TIME_SYNC` is now the default, the switch of a device overrides it and is kept across restarts. The sync at 00:00 and 12:00 skips devices that are asleep, like a NEO at night, they get the time when they wake up
 
 ### Bug Fixes
++ Serials inside messages are cleaned of stray bytes like the ones in their topic, so they can't end up in topics and file names (ShineWeLink)
 + `Wi-Fi Signal Strength` and `Update Interval` from the config message of a device are numbers, e.g. `-64` instead of `-064`
 + `System Time` is now called `Last Time Set`, it shows the time last set on the device, not its running clock. Existing entity IDs stay the same
 + The weekday switches of a NEXA time slot that runs every day show all days on instead of off. Turning off the last day is refused, the NEXA would run the slot every day

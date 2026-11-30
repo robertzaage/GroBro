@@ -7,6 +7,7 @@ from itertools import cycle
 
 import grobro.model as model
 from grobro.model.device_config import CONFIG_REGISTER_FIELDS
+from grobro.serials import clean_serial
 
 LOG = logging.getLogger(__name__)
 
@@ -120,7 +121,7 @@ def parse_config_message(data: bytes):
         "header": header,
         "message_length": msg_len,
         "message_type": msg_type,
-        "device_id": device_id.rstrip(b"\x00").decode("ascii"),
+        "device_id": clean_serial(device_id),
         "config_type": config_type,
         "register_no": register_no,
         "value": value,
@@ -143,7 +144,7 @@ def parse_config_ack(data: bytes):
         "header": header,
         "message_length": msg_len,
         "message_type": msg_type,
-        "device_id": device_id.rstrip(b"\x00").decode("ascii"),
+        "device_id": clean_serial(device_id),
         "register_no": register_no,
     }
 
@@ -169,7 +170,7 @@ def parse_noah_0110(data: bytes) -> dict:
         pos += 4
     return {
         "message_type": 0x0110,
-        "device_id": data[8:24].rstrip(b"\x00").decode("ascii", errors="replace"),
+        "device_id": clean_serial(data[8:24]),
         "registers": regs,
     }
 
@@ -180,7 +181,7 @@ def parse_noah_0125(data: bytes) -> dict:
     Payload: 14 zero bytes + 16B device serial (offset 14).
     """
     payload = data[24:]
-    device_id = payload[14:30].rstrip(b"\x00").decode("ascii", errors="replace")
+    device_id = clean_serial(payload[14:30])
     return {
         "message_type": 0x0125,
         "device_id": device_id,
@@ -201,7 +202,7 @@ def parse_noah_fe18(data: bytes) -> dict:
     datetime_str = payload[22:41].decode("ascii", errors="replace") if len(payload) >= 41 else ""
     return {
         "message_type": 0xFE18,
-        "device_id": data[8:24].rstrip(b"\x00").decode("ascii", errors="replace"),
+        "device_id": clean_serial(data[8:24]),
         "subtype": sub_type,
         "tlv_length": tlv_len,
         "field_1": f1,
@@ -228,7 +229,7 @@ def parse_noah_fe19(data: bytes) -> dict:
     config = parse_config_type(payload, tlv_offset)
     return {
         "message_type": 0xFE19,
-        "device_id": data[8:24].rstrip(b"\x00").decode("ascii", errors="replace"),
+        "device_id": clean_serial(data[8:24]),
         "subtype": subtype,
         "config": config,
         "tlv_offset": tlv_offset,
@@ -245,7 +246,7 @@ def parse_noah_fe25(data: bytes) -> dict:
     payload_body = payload[:check_len]
     return {
         "message_type": 0xFE25,
-        "device_id": data[8:24].rstrip(b"\x00").decode("ascii", errors="replace"),
+        "device_id": clean_serial(data[8:24]),
         "payload_length": len(payload),
         "is_empty": all(b == 0 for b in payload_body),
     }
@@ -263,8 +264,8 @@ def parse_noah_6f64(data: bytes) -> dict:
         [79:-2] - JSON data
         [-2:]   - checksum (ignored)
     """
-    device_id = data[8:38].rstrip(b"\x00").decode("ascii", errors="replace")
-    smart_meter_sn = data[38:68].rstrip(b"\x00").decode("ascii", errors="replace")
+    device_id = clean_serial(data[8:38])
+    smart_meter_sn = clean_serial(data[38:68])
     year_b, month, day, hour, minute, second, millis = struct.unpack_from(">BBBBBBB", data, 68)
     json_len = struct.unpack_from(">I", data, 75)[0]
     json_bytes = data[79:79 + json_len]
