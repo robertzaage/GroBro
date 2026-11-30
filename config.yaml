@@ -15,6 +15,14 @@ arch:
 map:
   - type: addon_config
     read_only: false
+  # Certificates of Home Assistant, e.g. Let's Encrypt, for DEVICE_BROKER_CERT/KEY
+  - type: ssl
+    read_only: true
+# Built-in device broker (DEVICE_BROKER: builtin), off until a host port is set
+ports:
+  7006/tcp: null
+ports_description:
+  7006/tcp: Built-in device broker (TLS) for your Growatt devices
 options:
   SOURCE_MQTT_HOST: homeassistant.local
   SOURCE_MQTT_PORT: 7006
@@ -45,6 +53,7 @@ options:
   METER_DEVICE: ""
   METER_INVERT: false
   KEEP_LAST_VALUES: false
+  DEVICE_BROKER: external
 
 schema:
   SOURCE_MQTT_HOST: str
@@ -78,3 +87,8 @@ schema:
   METER_DEVICE: str?
   METER_INVERT: bool
   KEEP_LAST_VALUES: bool
+  DEVICE_BROKER: list(external|builtin)
+  DEVICE_BROKER_PORT: port?
+  DEVICE_BROKER_CERT: str?
+  DEVICE_BROKER_KEY: str?
+  DEVICE_BROKER_ALLOW: str?

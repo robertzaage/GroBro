@@ -241,9 +241,20 @@ are published as received:
 
 ### Three-broker topology
 
-- **Source broker** — where Growatt devices publish. Credentials defined via `SOURCE_*` env vars (default: `localhost:1883`, no TLS).
+- **Source broker** — where Growatt devices publish. Credentials defined via `SOURCE_*` env vars (default: `localhost:1883`, no TLS). With `DEVICE_BROKER=builtin` there is no source broker: `grobro/broker` opens the TLS port for the devices itself (see below).
 - **Target broker** (port 1883) — where Home Assistant listens. Credentials via `TARGET_*` env vars.
 - **Forward broker** (optional, `mqtt.growatt.com:7006`) — forwards messages to Growatt Cloud so the ShinePhone app remains functional. Credentials via `FORWARD_*` env vars. Forwarding is conditional: `GROWATT_CLOUD=true` forwards all devices; a comma-separated serial list forwards only matching devices. When `GROWATT_CLOUD_CONFIG_FILTER=true`, config write messages are blocked from forwarding.
+
+### Built-in device broker
+
+`grobro/broker` is a minimal MQTT 3.1.1 server for the dataloggers (`DEVICE_BROKER=builtin`), not a general broker:
+
+- `packets.py`: codec for CONNECT, PUBLISH (QoS 0-2), SUBSCRIBE, UNSUBSCRIBE, PING and DISCONNECT. Strings stay bytes. It accepts what dataloggers get wrong: any protocol name, reserved flag bits, junk bytes after the serial in topics.
+- `server.py`: asyncio listener in a daemon thread. A device is known by its serial (client ID, else user name) and may only publish to topics of its own serial. A second CONNECT on the same connection logs in again, a new connection with the same serial replaces the old one. Commands go out on the topic exactly as the device subscribed to it. Limits: TLS 1.2+, 128 KB per packet, 64 connections, 10 s for the TLS handshake and CONNECT, keepalive × 1.5.
+- `transport.py`: `BuiltinTransport` gives the device client the paho interface it uses (`publish`, `loop_start`, `on_message`), so the rest of GroBro is unchanged. Messages that aren't for a device (NOAH/NEXA smart meter readings) go to the Home Assistant broker.
+- `certs.py`: `DEVICE_BROKER_CERT`/`KEY`, else a self-signed RSA certificate in `/config/device_broker`, created with `openssl`.
+
+Tests in `tests/test_broker.py` run real TLS connections against it: paho as a datalogger, raw packets for the quirks, a fuzz test of the parsers and an end-to-end run with a NEO frame.
 
 ## Extending GroBro
 

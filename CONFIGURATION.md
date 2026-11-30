@@ -63,6 +63,16 @@ Optional:
 - **Without Home Assistant**: GroBro publishes all values of a device as JSON to `homeassistant/grobro/<serial>/state`. Any MQTT client can subscribe to it.
 - **Growatt Cloud**: with `GROWATT_CLOUD=true` GroBro forwards the messages, so the ShinePhone app keeps working.
 
+## Built-in device broker (experimental)
+
+With `DEVICE_BROKER=builtin` GroBro opens the TLS port for your devices itself, so you don't need Mosquitto or EMQX for them. It also accepts the dataloggers Mosquitto drops (see [troubleshooting](TROUBLESHOOTING.md#device-connects-but-mosquitto-drops-it)). GroBro still needs the broker of Home Assistant (`TARGET_*`).
+
+- Point your devices to the IP address of the GroBro host, port 7006. GroBro creates a self-signed certificate in its config folder, devices set to an IP address accept it.
+- Devices set to a hostname need a certificate from a public CA: set `DEVICE_BROKER_CERT` and `DEVICE_BROKER_KEY`, in the add-on e.g. `/ssl/fullchain.pem` and `/ssl/privkey.pem`.
+- Add-on: set a host port for `7006/tcp` in the **Network** section. If the Mosquitto add-on already uses 7006, pick another host port and set it on your devices.
+- Container: publish port 7006, e.g. `-p 7006:7006`.
+- `DEVICE_BROKER_ALLOW` limits the devices that may connect, by serial. Recommended if the port is reachable from the internet.
+
 ## Path A: Home Assistant add-on
 
 Install GroBro from this repository (see the [README](README.md#installation-as-add-on)) and set up the Mosquitto broker add-on with a TLS listener on port 7006. Your devices are set to the IP address of your Home Assistant, so a self-signed certificate is enough: no domain, no DynDNS and no open port (see [Certificates](CERTIFICATES.md#broker-set-as-an-ip-address)).
@@ -233,6 +243,16 @@ The container is configured via environment variables. The Home Assistant add-on
 | `TARGET_MQTT_USER` | | source user | Username for the target broker |
 | `TARGET_MQTT_PASS` | | source password | Password for the target broker |
 | `MQTT_CLIENT_SUFFIX` ⚙️ | | | Suffix for the MQTT client IDs, allows running multiple GroBro instances against the same broker (e.g. prod and test) |
+
+### Built-in device broker
+
+| Variable | Required | Default | Description |
+|---|---|---|---|
+| `DEVICE_BROKER` | | `external` | `external`: your devices connect to Mosquitto or EMQX (`SOURCE_*`). `builtin`: GroBro opens the TLS port for your devices itself, experimental, see [above](#built-in-device-broker-experimental) |
+| `DEVICE_BROKER_PORT` | | `7006` | Port of the built-in device broker |
+| `DEVICE_BROKER_CERT` | | | Certificate (PEM) of the built-in device broker. Empty: a self-signed certificate in `/config/device_broker`, enough for devices set to an IP address |
+| `DEVICE_BROKER_KEY` | | | Private key (PEM) for `DEVICE_BROKER_CERT` |
+| `DEVICE_BROKER_ALLOW` | | | Serials allowed to connect, comma separated. Empty: every device |
 
 ### Growatt Cloud
 

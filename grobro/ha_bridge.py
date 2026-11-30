@@ -78,14 +78,20 @@ class SignalHandler:
 if __name__ == "__main__":
     stats = BridgeStats()
     certificate_monitor = None
-    if GROBRO_MQTT_CONFIG.use_tls:
+    builtin = settings.DEVICE_BROKER == "builtin"
+    if builtin:
+        # The certificate the devices see is the one of the built-in broker
+        broker_host, broker_port = "127.0.0.1", settings.DEVICE_BROKER_PORT
+    else:
+        broker_host, broker_port = GROBRO_MQTT_CONFIG.host, GROBRO_MQTT_CONFIG.port
+    if builtin or GROBRO_MQTT_CONFIG.use_tls:
         stats.certificate_check = True
     ha_client = ha.Client(HA_MQTT_CONFIG, stats=stats)
-    if GROBRO_MQTT_CONFIG.use_tls:
-        certificate_monitor = CertificateMonitor(
-            GROBRO_MQTT_CONFIG.host, GROBRO_MQTT_CONFIG.port, stats, ha_client.devices_verify_certificate
-        )
+    if stats.certificate_check:
+        certificate_monitor = CertificateMonitor(broker_host, broker_port, stats, ha_client.devices_verify_certificate)
     grobro_client = grobro.Client(GROBRO_MQTT_CONFIG, FORWARD_MQTT_CONFIG, stats=stats)
+    # With the built-in broker, smart meter readings of NOAH and NEXA go to the Home Assistant broker
+    grobro_client.set_external_publish(ha_client._client.publish)
 
     # setup com: grobro -> ha
     grobro_client.on_input_register = ha_client.publish_input_register

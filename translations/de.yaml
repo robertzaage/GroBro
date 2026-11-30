@@ -92,3 +92,18 @@ configuration:
   KEEP_LAST_VALUES:
     name: KEEP_LAST_VALUES
     description: Wenn aktiviert, behalten Werte, die in den Gerätedaten fehlen (z. B. bei abgeklemmter Batterie), ihren letzten bekannten Wert, statt "unbekannt" anzuzeigen. Werte wie SoC und Status werden nach einem Neustart wiederhergestellt. Live-Werte wie die Leistung fallen auf 0, wenn das Gerät keine Daten mehr sendet, und werden nach einem Neustart nicht wiederhergestellt. Nicht vorhandene Temperatursensoren zeigen "unbekannt". Standard ist deaktiviert.
+  DEVICE_BROKER:
+    name: DEVICE_BROKER
+    description: "external: deine Geräte verbinden sich mit Mosquitto oder EMQX (SOURCE_*). builtin: GroBro öffnet den TLS-Port für deine Geräte selbst, experimentell. Setze dann auch einen Host-Port für 7006/tcp im Abschnitt Netzwerk. Standard ist external."
+  DEVICE_BROKER_PORT:
+    name: DEVICE_BROKER_PORT
+    description: "Port des eingebauten Geräte-Brokers im Add-on. Standard ist 7006."
+  DEVICE_BROKER_CERT:
+    name: DEVICE_BROKER_CERT
+    description: "Zertifikat (PEM) des eingebauten Geräte-Brokers, z. B. /ssl/fullchain.pem. Leer: GroBro erstellt ein selbstsigniertes Zertifikat, das reicht für Geräte, die auf eine IP-Adresse eingestellt sind."
+  DEVICE_BROKER_KEY:
+    name: DEVICE_BROKER_KEY
+    description: "Privater Schlüssel (PEM) zu DEVICE_BROKER_CERT, z. B. /ssl/privkey.pem."
+  DEVICE_BROKER_ALLOW:
+    name: DEVICE_BROKER_ALLOW
+    description: "Seriennummern der Geräte, die sich mit dem eingebauten Geräte-Broker verbinden dürfen, durch Komma getrennt. Leer: alle Geräte."
