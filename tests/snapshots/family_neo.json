@@ -493,36 +493,6 @@ true
 true
 ],
 [
-"homeassistant/sensor/grobro/QMN000SNAP00001_Edischr_today/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
-"homeassistant/sensor/grobro/QMN000SNAP00001_Edischr_total/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
-"homeassistant/sensor/grobro/QMN000SNAP00001_Echr_today/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
-"homeassistant/sensor/grobro/QMN000SNAP00001_Echr_total/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
-"homeassistant/sensor/grobro/QMN000SNAP00001_Eacchr_today/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
-"homeassistant/sensor/grobro/QMN000SNAP00001_Eacchr_total/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
 "homeassistant/sensor/grobro/QMN000SNAP00001_Priority_Word_Mode/config",
 "{\"migrate_discovery\": true}",
 true
@@ -598,181 +568,6 @@ true
 true
 ],
 [
-"homeassistant/sensor/grobro/QMN000SNAP00001_SysState_Mode/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
-"homeassistant/sensor/grobro/QMN000SNAP00001_SysState_State/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
-"homeassistant/sensor/grobro/QMN000SNAP00001_FaultCode/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
-"homeassistant/sensor/grobro/QMN000SNAP00001_WarnCode/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
-"homeassistant/sensor/grobro/QMN000SNAP00001_Vbat/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
-"homeassistant/sensor/grobro/QMN000SNAP00001_Ibat/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
-"homeassistant/sensor/grobro/QMN000SNAP00001_SOC/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
-"homeassistant/sensor/grobro/QMN000SNAP00001_Vbus1/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
-"homeassistant/sensor/grobro/QMN000SNAP00001_Vbus2/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
-"homeassistant/sensor/grobro/QMN000SNAP00001_Ibb/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
-"homeassistant/sensor/grobro/QMN000SNAP00001_Illc/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
-"homeassistant/sensor/grobro/QMN000SNAP00001_TempA/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
-"homeassistant/sensor/grobro/QMN000SNAP00001_TempB/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
-"homeassistant/sensor/grobro/QMN000SNAP00001_Pdischr/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
-"homeassistant/sensor/grobro/QMN000SNAP00001_Pchr/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
-"homeassistant/sensor/grobro/QMN000SNAP00001_BDC1_Flag/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
-"homeassistant/sensor/grobro/QMN000SNAP00001_BDC2_Flag/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
-"homeassistant/sensor/grobro/QMN000SNAP00001_BMS_Status/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
-"homeassistant/sensor/grobro/QMN000SNAP00001_BMS_Error/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
-"homeassistant/sensor/grobro/QMN000SNAP00001_BMS_WarnInfo/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
-"homeassistant/sensor/grobro/QMN000SNAP00001_BMS_SOC/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
-"homeassistant/sensor/grobro/QMN000SNAP00001_BMS_BatteryVolt/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
-"homeassistant/sensor/grobro/QMN000SNAP00001_BMS_BatteryCurr/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
-"homeassistant/sensor/grobro/QMN000SNAP00001_BMS_BatteryTemp/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
-"homeassistant/sensor/grobro/QMN000SNAP00001_BMS_MaxCurr/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
-"homeassistant/sensor/grobro/QMN000SNAP00001_BMS_DeltaVolt/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
-"homeassistant/sensor/grobro/QMN000SNAP00001_BMS_CycleCnt/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
-"homeassistant/sensor/grobro/QMN000SNAP00001_BMS_SOH/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
-"homeassistant/sensor/grobro/QMN000SNAP00001_BMS_ConstantVolt/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
-"homeassistant/sensor/grobro/QMN000SNAP00001_BMS_BMSInfo/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
-"homeassistant/sensor/grobro/QMN000SNAP00001_BMS_PackInfo/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
-"homeassistant/sensor/grobro/QMN000SNAP00001_BMS_UsingCap/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
-"homeassistant/sensor/grobro/QMN000SNAP00001_BMS_FW/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
-"homeassistant/sensor/grobro/QMN000SNAP00001_BMS_MCUVersio/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
-"homeassistant/sensor/grobro/QMN000SNAP00001_BMSCommType/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
 "homeassistant/sensor/grobro/QMN000SNAP00001_AFCI_Status/config",
 "{\"migrate_discovery\": true}",
 true
@@ -809,7 +604,7 @@ false
 ],
 [
 "homeassistant/grobro/QMN000SNAP00001/state",
-"@e34fc0040e9c",
+"@2a795dd822f5",
 false
 ],
 [
@@ -879,6 +674,103 @@ false
 ]
 ],
 "payloads": {
+"@2a795dd822f5": {
+"AFCI_Status": "Waiting",
+"BDC_OnOffState": "No BDC Connect",
+"DCI_R": 11.5,
+"DCI_S": 18.5,
+"DCI_T": 25.5,
+"DCV": 79.5,
+"Derating_Mode": "No derating",
+"DryContactState": "turn off",
+"EPS_Fac": 101.5,
+"EPS_Iac1": 2.5,
+"EPS_Iac2": 23.5,
+"EPS_Iac3": 44.5,
+"EPS_Pac": 58.5,
+"EPS_Pac1": 9.5,
+"EPS_Pac2": 30.5,
+"EPS_Pac3": 51.5,
+"EPS_Vac1": 108.5,
+"EPS_Vac2": 16.5,
+"EPS_Vac3": 37.5,
+"Eac_today": 5.5,
+"Eac_total": 12.5,
+"Eload_today": 96.5,
+"Eload_total": 103.5,
+"Epv1_today": 26.5,
+"Epv1_total": 33.5,
+"Epv2_today": 40.5,
+"Epv2_total": 47.5,
+"Epv3_today": 54.5,
+"Epv3_total": 61.5,
+"Epv_total": 19.5,
+"Etogrid_today": 82.5,
+"Etogrid_total": 89.5,
+"Etouser_today": 68.5,
+"Etouser_total": 75.5,
+"Fac": 112.5,
+"Fault_code": 3.5,
+"GFCI": 32.5,
+"IPF": 88,
+"Iac1": 13.5,
+"Iac2": 34.5,
+"Iac3": 55.5,
+"Inverter_Status": "StandbyStatus",
+"Inverter_Status_Mode": "Waiting mode",
+"Ipv1": 28.5,
+"Ipv2": 49.5,
+"Ipv3": 70.5,
+"Ipv4": 91.5,
+"Load_Percent": 65.5,
+"N_Bus_Voltage": 81.5,
+"OPFullwatt": 102.5,
+"PF": 72.5,
+"PV_ISO_value": 4.5,
+"P_Bus_Voltage": 74.5,
+"Pac": 105.5,
+"Pac1": 20.5,
+"Pac2": 41.5,
+"Pac3": 62.5,
+"Ppv": 14.5,
+"Ppv1": 35.5,
+"Ppv2": 56.5,
+"Ppv3": 77.5,
+"Ppv4": 98.5,
+"Priority_Word_Mode": "LoadFirst",
+"Ptogrid_total": 97.5,
+"Ptoload_total": 104.5,
+"Ptouser_total": 90.5,
+"RealOPPercent": 95.5,
+"StandbyFlag": 0,
+"Status_Summary": "Standby – Code 3",
+"Systemfault_word0": 17.5,
+"Systemfault_word1": 24.5,
+"Systemfault_word2": 31.5,
+"Systemfault_word3": 38.5,
+"Systemfault_word4": 45.5,
+"Systemfault_word5": 52.5,
+"Systemfault_word6": 59.5,
+"Systemfault_word7": 66.5,
+"Temp1": 39.5,
+"Temp2": 46.5,
+"Temp3": 53.5,
+"Temp4": 60.5,
+"Temp5": 67.5,
+"Time_total": "S032",
+"Vac1": 6.5,
+"Vac2": 27.5,
+"Vac3": 48.5,
+"Vac_RS": 69.5,
+"Vac_ST": 76.5,
+"Vac_TR": 83.5,
+"Vpv1": 21.5,
+"Vpv2": 42.5,
+"Vpv3": 63.5,
+"Vpv4": 84.5,
+"Warning_code": 10.5,
+"inv_start_delay_time": "S075"
+},
 "@41cae5074a47": {
 "avty": [
 {
@@ -1536,144 +1428,6 @@ false
 "source_connected": "OFF",
 "started": "1970-01-01T00:00:00+00:00",
 "version": "0.0.0-test"
-},
-"@e34fc0040e9c": {
-"AFCI_Status": "Waiting",
-"BDC1_Flag": 0,
-"BDC2_Flag": 0,
-"BDC_OnOffState": "No BDC Connect",
-"BMSCommType": "RS485",
-"BMS_BMSInfo": 105.5,
-"BMS_BatteryCurr": 56.5,
-"BMS_BatteryTemp": 63.5,
-"BMS_BatteryVolt": 49.5,
-"BMS_ConstantVolt": 98.5,
-"BMS_CycleCnt": 84.5,
-"BMS_DeltaVolt": 77.5,
-"BMS_Error": 28.5,
-"BMS_FW": 13.5,
-"BMS_MCUVersio": 20.5,
-"BMS_MaxCurr": 70.5,
-"BMS_PackInfo": 112.5,
-"BMS_SOC": 42.5,
-"BMS_SOH": 91.5,
-"BMS_Status": "Dormant",
-"BMS_UsingCap": 6.5,
-"BMS_WarnInfo": 35.5,
-"DCI_R": 11.5,
-"DCI_S": 18.5,
-"DCI_T": 25.5,
-"DCV": 8.5,
-"Derating_Mode": "No derating",
-"DryContactState": "turn off",
-"EPS_Fac": 30.5,
-"EPS_Iac1": 44.5,
-"EPS_Iac2": 65.5,
-"EPS_Iac3": 86.5,
-"EPS_Pac": 100.5,
-"EPS_Pac1": 51.5,
-"EPS_Pac2": 72.5,
-"EPS_Pac3": 93.5,
-"EPS_Vac1": 37.5,
-"EPS_Vac2": 58.5,
-"EPS_Vac3": 79.5,
-"Eac_today": 5.5,
-"Eac_total": 12.5,
-"Eacchr_today": 9.5,
-"Eacchr_total": 16.5,
-"Echr_today": 108.5,
-"Echr_total": 2.5,
-"Edischr_today": 94.5,
-"Edischr_total": 101.5,
-"Eload_today": 96.5,
-"Eload_total": 103.5,
-"Epv1_today": 26.5,
-"Epv1_total": 33.5,
-"Epv2_today": 40.5,
-"Epv2_total": 47.5,
-"Epv3_today": 54.5,
-"Epv3_total": 61.5,
-"Epv_total": 19.5,
-"Etogrid_today": 82.5,
-"Etogrid_total": 89.5,
-"Etouser_today": 68.5,
-"Etouser_total": 75.5,
-"Fac": 112.5,
-"FaultCode": 29.5,
-"Fault_code": 3.5,
-"GFCI": 32.5,
-"IPF": 88,
-"Iac1": 13.5,
-"Iac2": 34.5,
-"Iac3": 55.5,
-"Ibat": 50.5,
-"Ibb": 78.5,
-"Illc": 85.5,
-"Inverter_Status": "StandbyStatus",
-"Inverter_Status_Mode": "Waiting mode",
-"Ipv1": 28.5,
-"Ipv2": 49.5,
-"Ipv3": 70.5,
-"Ipv4": 91.5,
-"Load_Percent": 107.5,
-"N_Bus_Voltage": 81.5,
-"OPFullwatt": 102.5,
-"PF": 1.5,
-"PV_ISO_value": 4.5,
-"P_Bus_Voltage": 74.5,
-"Pac": 105.5,
-"Pac1": 20.5,
-"Pac2": 41.5,
-"Pac3": 62.5,
-"Pchr": 0.5,
-"Pdischr": 106.5,
-"Ppv": 14.5,
-"Ppv1": 35.5,
-"Ppv2": 56.5,
-"Ppv3": 77.5,
-"Ppv4": 98.5,
-"Priority_Word_Mode": "LoadFirst",
-"Ptogrid_total": 97.5,
-"Ptoload_total": 104.5,
-"Ptouser_total": 90.5,
-"RealOPPercent": 95.5,
-"SOC": 57.5,
-"StandbyFlag": 0,
-"Status_Summary": "Standby – Code 3",
-"SysState_Mode": "StandbyStatus",
-"SysState_State": "StandbyStatus",
-"Systemfault_word0": 17.5,
-"Systemfault_word1": 24.5,
-"Systemfault_word2": 31.5,
-"Systemfault_word3": 38.5,
-"Systemfault_word4": 45.5,
-"Systemfault_word5": 52.5,
-"Systemfault_word6": 59.5,
-"Systemfault_word7": 66.5,
-"Temp1": 39.5,
-"Temp2": 46.5,
-"Temp3": 53.5,
-"Temp4": 60.5,
-"Temp5": 67.5,
-"TempA": 92.5,
-"TempB": 99.5,
-"Time_total": "S032",
-"Vac1": 6.5,
-"Vac2": 27.5,
-"Vac3": 48.5,
-"Vac_RS": 69.5,
-"Vac_ST": 76.5,
-"Vac_TR": 83.5,
-"Vbat": 43.5,
-"Vbus1": 64.5,
-"Vbus2": 71.5,
-"Vpv1": 21.5,
-"Vpv2": 42.5,
-"Vpv3": 63.5,
-"Vpv4": 84.5,
-"WarnCode": 36.5,
-"Warning_code": 10.5,
-"inv_start_delay_time": "S075"
 }
 }
 }

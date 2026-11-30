@@ -360,11 +360,10 @@ def test_float_options_default_to_no_offset():
     assert GrowattRegisterFloatOptions(multiplier=0.1).delta == 0
 
 
-@pytest.mark.parametrize("family", ["NEO", "XH2"])
-def test_bms_battery_current_is_signed(family):
-    import grobro.model.growatt_registers as regs
+def test_bms_battery_current_is_signed():
+    from grobro.model.growatt_registers import KNOWN_XH2_REGISTERS
 
-    reg = getattr(regs, f"KNOWN_{family}_REGISTERS").input_registers["BMS_BatteryCurr"]
+    reg = KNOWN_XH2_REGISTERS.input_registers["BMS_BatteryCurr"]
     assert reg.growatt.data.parse(struct.pack("!h", -250)) == pytest.approx(-2.5)
 
 
