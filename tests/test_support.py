@@ -345,3 +345,45 @@ def test_modbus_frames_from_the_cloud_are_in_the_bundle(monkeypatch):
     assert sent[7] == GrowattModbusFunction.PRESET_SINGLE_REGISTER
     assert device_id not in text and device_id.encode().hex() not in text
     assert alias.startswith("0HVR")
+
+
+def test_bundle_details_without_network_settings(monkeypatch):
+    from grobro.model.device_config import DeviceConfig
+    from grobro.model.growatt_registers import get_known_registers
+
+    stats = BridgeStats()
+    hc, _ = _clients(stats)
+    device_id = "QMN000ABC1D2E3FG"
+    hc._config_cache[device_id] = DeviceConfig(
+        serial_number=device_id, sw_version="3.1.0.9", model_id="NEO800MX", device_type="55", data_interval="1",
+        remote_ip="192.168.178.40", local_ip="192.168.178.55", mac_address="AA:BB:CC:DD:EE:FF",
+        remote_url="mqtt.example.com", wifi_signal="-064",
+    )
+    hc.on_command = MagicMock()
+    hc._read_all(device_id, get_known_registers(device_id))
+    hc.on_config_command = MagicMock()
+    hc._sync_time(device_id)
+    stats.broker_certificate = {
+        "status": "ok", "days_left": 44, "expires": "2027-01-13T00:00:00+00:00", "key_type": "ECDSA",
+        "subject": "mqtt.example.com", "chain": ["mqtt.example.com", "YE2", "Root YE"], "root_included": False,
+        "verified_by_devices": True,
+    }
+
+    bundle = support.build_bundle(stats, {}, {}, hc._bundle_device_details())
+    text = json.dumps({k: v for k, v in bundle.items() if k != "log"})
+    (device,) = bundle["devices"].values()
+    assert device["datalogger"] == {
+        "sw_version": "3.1.0.9", "model_id": "NEO800MX", "device_type": "55", "data_interval": "1",
+        "broker_set_as": "ip",
+    }
+    assert device["last_read_all"] and device["last_time_sync"]
+    assert device["auto_time_sync"] is False
+    assert bundle["broker_certificate"] == {
+        "status": "ok", "days_left": 44, "expires": "2027-01-13T00:00:00+00:00", "key_type": "ECDSA",
+        "root_included": False, "verified_by_devices": True, "chain_length": 3,
+    }
+    assert set(bundle["environment"]) == {
+        "addon", "python", "machine", "time_zone", "local_time", "started", "device_broker_connected",
+    }
+    for private in ("192.168.178", "AA:BB:CC", "example.com", "-064", device_id):
+        assert private not in text

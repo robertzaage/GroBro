@@ -10,12 +10,14 @@ from __future__ import annotations
 import json
 import logging
 import os
+import platform
 import re
 from collections import deque
 from datetime import UTC, datetime
 from threading import Lock
 
 from grobro import settings, version
+from grobro.certcheck import _is_ip as is_ip
 from grobro.model.growatt_registers import (
     DETECTED_DEVICES,
     INVERTER_SERIALS,
@@ -159,8 +161,46 @@ class Anonymizer:
         return frame
 
 
-def _iso(ts: float | None) -> str | None:
+def iso(ts: float | None) -> str | None:
     return datetime.fromtimestamp(ts, UTC).isoformat(timespec="seconds") if ts else None
+
+
+# Datalogger config fields without network settings (Wi-Fi, IP, MAC, broker host)
+DATALOGGER_FIELDS = ("sw_version", "hw_version", "model_id", "device_type", "protocol_version", "data_interval")
+
+
+def datalogger_details(config) -> dict:
+    """Firmware and model of a datalogger, and whether its broker is an IP address or a hostname."""
+    details = {field: getattr(config, field, None) for field in DATALOGGER_FIELDS}
+    details = {key: value for key, value in details.items() if value not in (None, "")}
+    host = getattr(config, "remote_ip", None) or getattr(config, "remote_url", None)
+    if host:
+        details["broker_set_as"] = "ip" if is_ip(host) else "hostname"
+    return details
+
+
+def certificate_details(result: dict | None) -> dict | None:
+    """The certificate check without the names in the chain, they contain the domain."""
+    if not result:
+        return None
+    keep = ("status", "days_left", "expires", "key_type", "root_included", "verified_by_devices")
+    details = {key: result.get(key) for key in keep if key in result}
+    if result.get("chain") is not None:
+        details["chain_length"] = len(result["chain"])
+    return details
+
+
+def environment(stats) -> dict:
+    now = datetime.now().astimezone()
+    return {
+        "addon": settings.RUNNING_AS_ADDON,
+        "python": platform.python_version(),
+        "machine": platform.machine(),
+        "time_zone": os.getenv("TZ") or now.tzname(),
+        "local_time": now.isoformat(timespec="seconds"),
+        "started": iso(stats.started_at),
+        "device_broker_connected": stats.source_connected,
+    }
 
 
 def _string_values(state: dict) -> list[str]:
@@ -188,12 +228,19 @@ def _mask(value, anonymizer: Anonymizer):
     return value
 
 
-def build_bundle(stats, last_states: dict[str, str], holding_values: dict[tuple[str, str], str]) -> dict:
-    """Collect the bundle. last_states and holding_values are the HA client's caches."""
+def build_bundle(
+    stats,
+    last_states: dict[str, str],
+    holding_values: dict[tuple[str, str], str],
+    device_details: dict[str, dict] | None = None,
+) -> dict:
+    """Collect the bundle. last_states and holding_values are the HA client's caches, device_details
+    the per device additions of the HA client (datalogger, last read and sync)."""
+    device_details = device_details or {}
     frames = stats.frames.frames()
     cloud_frames = stats.cloud_frames.frames()
     devices = stats.devices()
-    device_ids = sorted(set(devices) | set(frames) | set(cloud_frames))
+    device_ids = sorted(set(devices) | set(frames) | set(cloud_frames) | set(device_details))
 
     states: dict[str, dict] = {}
     for device_id in device_ids:
@@ -233,9 +280,10 @@ def build_bundle(stats, last_states: dict[str, str], holding_values: dict[tuple[
             "inverter_serial": anonymizer.text(inverter_serial) if inverter_serial else None,
             "messages": info.get("messages", 0),
             "decode_errors": info.get("decode_errors", 0),
-            "last_seen": _iso(info.get("last_seen")),
+            "last_seen": iso(info.get("last_seen")),
             "state": _mask(states[device_id], anonymizer),
             "holding_registers": _mask(holding, anonymizer),
+            **_mask(device_details.get(device_id, {}), anonymizer),
             "frames": [
                 {"time": ts, "hex": anonymizer.frame(frame).hex()}
                 for ts, frame in frames.get(device_id, [])
@@ -255,6 +303,8 @@ def build_bundle(stats, last_states: dict[str, str], holding_values: dict[tuple[
         "grobro_version": version.VERSION,
         "generated": datetime.now(UTC).isoformat(timespec="seconds"),
         "settings": {name: getattr(settings, name, None) for name in SAFE_SETTINGS},
+        "environment": environment(stats),
+        "broker_certificate": certificate_details(stats.broker_certificate),
         "messages": stats.messages,
         "decode_errors": stats.decode_errors,
         "devices": bundle_devices,
