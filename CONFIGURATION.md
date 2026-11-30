@@ -51,6 +51,8 @@ flowchart LR
 
 Your device sends its data to a TLS port of your broker. GroBro reads it, decodes it and publishes the values back to the broker in the format of Home Assistant MQTT discovery. Controls take the same way back to the device. Nothing needs the internet.
 
+With the [built-in device broker](#built-in-device-broker-experimental), GroBro takes the place of port 7006: your device connects to GroBro directly, and the broker only keeps port 1883 for GroBro and Home Assistant.
+
 What you need:
 
 - **A broker with a TLS port** for your devices. Set to the IP address of the broker, any certificate works, also a self-signed one. Set to a hostname, the device needs a certificate from a public CA, see [Certificates](CERTIFICATES.md).

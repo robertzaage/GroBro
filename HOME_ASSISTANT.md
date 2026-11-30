@@ -18,12 +18,12 @@ Besides your Growatt devices GroBro adds a device called **GroBro**. Your Growat
 | Entity | Meaning |
 |---|---|
 | Version | The running GroBro version |
-| Device Broker | Whether GroBro is connected to the broker your devices send to |
+| Device Broker | Whether GroBro is connected to the broker your devices send to, with the built-in device broker whether it listens |
 | Devices | How many devices sent data since GroBro started. Its attributes list each device with its detected type, inverter serial, last message and decoding errors |
 | Messages Received | Messages received from your devices since GroBro started |
 | Decode Errors | Messages GroBro could not process. If this keeps growing, please open an issue with a support bundle |
 | Started | When GroBro was started |
-| Broker Certificate | Only with TLS to the device broker: `ok`, `expires_soon` (less than 14 days), `expired`, `self_signed` (devices set to a hostname reject it) or `unreachable`. When all your devices are set to an IP address, it shows `ok`, because they don't check the certificate. Its attributes show the expiry, the certificate chain, the key type (RSA or ECDSA) and `verified_by_devices` |
+| Broker Certificate | Only with TLS to the device broker or with the built-in device broker: `ok`, `expires_soon` (less than 14 days), `expired`, `self_signed` (devices set to a hostname reject it) or `unreachable`. When all your devices are set to an IP address, it shows `ok`, because they don't check the certificate. Its attributes show the expiry, the certificate chain, the key type (RSA or ECDSA) and `verified_by_devices` |
 | Update | Container only, with `UPDATE_CHECK=true`: shows when a new GroBro release is available, with a link to its release notes. Update the container yourself, the add-on gets its updates from Home Assistant |
 | Broker Certificate Expires | When the certificate of the device broker expires, e.g. for a reminder automation |
 | Create Support Bundle | Writes a support bundle, see [below](#support-bundle) |
