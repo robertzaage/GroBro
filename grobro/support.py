@@ -191,6 +191,15 @@ def certificate_details(result: dict | None) -> dict | None:
     return details
 
 
+def _broker_details(info: dict) -> dict:
+    """What the built-in device broker saw of a device, with readable times."""
+    details = dict(info)
+    for key in ("connected_since", "last_disconnect"):
+        if key in details:
+            details[key] = iso(details[key])
+    return details
+
+
 def environment(stats) -> dict:
     now = datetime.now().astimezone()
     return {
@@ -238,10 +247,11 @@ def build_bundle(
     """Collect the bundle. last_states and holding_values are the HA client's caches, device_details
     the per device additions of the HA client (datalogger, last read and sync)."""
     device_details = device_details or {}
+    broker_info = stats.device_broker_info() if getattr(stats, "device_broker_info", None) else {}
     frames = stats.frames.frames()
     cloud_frames = stats.cloud_frames.frames()
     devices = stats.devices()
-    device_ids = sorted(set(devices) | set(frames) | set(cloud_frames) | set(device_details))
+    device_ids = sorted(set(devices) | set(frames) | set(cloud_frames) | set(device_details) | set(broker_info))
 
     states: dict[str, dict] = {}
     for device_id in device_ids:
@@ -285,6 +295,7 @@ def build_bundle(
             "state": _mask(states[device_id], anonymizer),
             "holding_registers": _mask(holding, anonymizer),
             **_mask(device_details.get(device_id, {}), anonymizer),
+            **({"device_broker": _broker_details(broker_info[device_id])} if device_id in broker_info else {}),
             "frames": [
                 {"time": ts, "hex": anonymizer.frame(frame).hex()}
                 for ts, frame in frames.get(device_id, [])

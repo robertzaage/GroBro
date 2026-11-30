@@ -38,6 +38,7 @@ class BuiltinTransport:
             on_message=self._deliver,
             allowed=settings.DEVICE_BROKER_ALLOW or None,
         )
+        stats.device_broker_info = self.broker.device_info
         # Set like on a paho client
         self.on_message: Callable | None = None
         self.on_connect: Callable | None = None

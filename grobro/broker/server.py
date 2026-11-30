@@ -11,6 +11,7 @@ import asyncio
 import logging
 import ssl
 import threading
+import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
@@ -47,16 +48,22 @@ class _Session:
     # Topics the device subscribed to, as it sent them. Commands go out on these exact bytes,
     # some dataloggers subscribe with junk after the serial and expect it back.
     subscriptions: list[bytes] = field(default_factory=list)
-    warned: set[str] = field(default_factory=set)
+    # Deviations from the spec this device showed, for the support bundle
+    quirks: set[str] = field(default_factory=set)
 
     def send(self, data: bytes) -> None:
         if not self.writer.is_closing():
             self.writer.write(data)
 
-    def warn_once(self, key: str, message: str, *args) -> None:
-        if key not in self.warned:
-            self.warned.add(key)
+    def quirk(self, key: str, message: str, *args) -> None:
+        if key not in self.quirks:
+            self.quirks.add(key)
             LOG.debug(message, *args)
+
+
+def _printable(value: bytes) -> str:
+    """Bytes as text, control and non-ASCII bytes written as \\xNN."""
+    return "".join(chr(b) if 32 <= b < 127 else f"\\x{b:02x}" for b in value)
 
 
 def _text(value: bytes | None) -> str:
@@ -82,6 +89,9 @@ class DeviceBroker:
         self._allowed = {s.upper() for s in allowed} if allowed else None
         self._limits = limits or Limits()
         self._sessions: dict[str, _Session] = {}
+        # What each device did, kept after it disconnects, see device_info()
+        self._info: dict[str, dict] = {}
+        self._info_lock = threading.Lock()
         self._connections = 0
         self._loop: asyncio.AbstractEventLoop | None = None
         self._server: asyncio.Server | None = None
@@ -117,6 +127,11 @@ class DeviceBroker:
 
     def connected_devices(self) -> list[str]:
         return sorted(self._sessions)
+
+    def device_info(self) -> dict[str, dict]:
+        """Per serial: connected, since when, logins, protocol and the quirks it showed."""
+        with self._info_lock:
+            return {serial: {**info, "quirks": sorted(info["quirks"])} for serial, info in self._info.items()}
 
     # Event loop
 
@@ -220,6 +235,7 @@ class DeviceBroker:
             if packet_type == packets.DISCONNECT:
                 return
             self._dispatch(session, packet_type, flags, body)
+            self._update_quirks(session)
             await session.writer.drain()
 
     def _login(self, session: _Session, connect: packets.Connect) -> bool:
@@ -231,8 +247,12 @@ class DeviceBroker:
             session.send(packets.connack(packets.CONNACK_BAD_PROTOCOL))
             return False
         if connect.protocol_name not in (b"MQTT", b"MQIsdp"):
-            session.warn_once("proto", "Device broker: %s sends protocol name %r", session.peer, connect.protocol_name)
+            session.quirk("protocol_name", "Device broker: %s sends protocol name %r", session.peer, connect.protocol_name)
         serial = clean_serial(connect.client_id) or clean_serial(connect.username or b"")
+        if not connect.client_id:
+            session.quirk("no_client_id", "Device broker: %s sends no client ID", session.peer)
+        elif connect.client_id != serial.encode():
+            session.quirk("junk_in_client_id", "Device broker: %s sends client ID %r", session.peer, connect.client_id)
         if not serial or (self._allowed is not None and serial.upper() not in self._allowed):
             LOG.warning("Device broker: refused %s from %s, not in DEVICE_BROKER_ALLOW", serial or "a device", session.peer)
             session.send(packets.connack(packets.CONNACK_NOT_AUTHORIZED))
@@ -248,6 +268,14 @@ class DeviceBroker:
         new = old is None
         self._sessions[serial] = session
         session.send(packets.connack())
+        with self._info_lock:
+            info = self._info.setdefault(serial, {"logins": 0, "quirks": set()})
+            info["logins"] += 1
+            info["connected"] = True
+            info["connected_since"] = time.time() if new else info.get("connected_since", time.time())
+            info["protocol"] = f"{_printable(connect.protocol_name)} {connect.protocol_level}"
+            info["keepalive"] = connect.keepalive
+            info["quirks"] |= session.quirks
         if new:
             LOG.info("Device %s connected to the device broker", serial)
             self._notify(serial, True)
@@ -259,6 +287,7 @@ class DeviceBroker:
         elif packet_type == packets.SUBSCRIBE:
             sub = packets.parse_subscribe(body)
             for topic, _ in sub.topics:
+                self._check_topic(session, topic)
                 if topic not in session.subscriptions:
                     session.subscriptions.append(topic)
             session.send(packets.suback(sub.packet_id, [min(qos, 1) for _, qos in sub.topics]))
@@ -270,30 +299,48 @@ class DeviceBroker:
             session.send(packets.pubcomp(packets.parse_packet_id(body)))
         elif packet_type == packets.CONNECT:
             # Against the spec, but some dataloggers log in again on the same connection
-            session.warn_once("connect", "Device broker: %s sent a second CONNECT", session.serial)
+            session.quirk("second_connect", "Device broker: %s sent a second CONNECT", session.serial)
             self._login(session, packets.parse_connect(body))
         elif packet_type in (packets.PUBACK, packets.PUBREC, packets.PUBCOMP):
             pass  # answers to QoS 1/2, GroBro only sends QoS 0
         else:
-            session.warn_once(f"type{packet_type}", "Device broker: %s sent packet type %s", session.serial, packet_type)
+            session.quirk(f"packet_type_{packet_type}", "Device broker: %s sent packet type %s", session.serial, packet_type)
 
     def _handle_publish(self, session: _Session, pub: packets.Publish) -> None:
         if pub.qos == 1 and pub.packet_id is not None:
             session.send(packets.puback(pub.packet_id))
         elif pub.qos == 2 and pub.packet_id is not None:
             session.send(packets.pubrec(pub.packet_id))
+        self._check_topic(session, pub.topic)
         topic = _text(pub.topic)
         if clean_serial(pub.topic.split(b"/")[-1]) != session.serial:
-            session.warn_once("topic", "Device broker: dropping messages of %s on %r, not its serial", session.serial, topic)
+            session.quirk("other_serial", "Device broker: dropping messages of %s on %r, not its serial", session.serial, topic)
             return
         try:
             self._on_message(session.serial, topic, pub.payload)
         except Exception:  # the device side handles its own errors, this is a last guard
             LOG.exception("Device broker: processing a message of %s failed", session.serial)
 
+    def _update_quirks(self, session: _Session) -> None:
+        with self._info_lock:
+            info = self._info.get(session.serial)
+            if info is not None and not session.quirks <= info["quirks"]:
+                info["quirks"] |= session.quirks
+
+    def _check_topic(self, session: _Session, topic: bytes) -> None:
+        last = topic.split(b"/")[-1]
+        if last not in (b"#", b"+") and last != clean_serial(last).encode():
+            session.quirk("junk_in_topic", "Device broker: %s uses topic %r", session.serial, topic)
+
     def _end_session(self, session: _Session) -> None:
+        if session.serial:
+            self._update_quirks(session)
         if session.serial and self._sessions.get(session.serial) is session:
             del self._sessions[session.serial]
+            with self._info_lock:
+                if session.serial in self._info:
+                    self._info[session.serial]["connected"] = False
+                    self._info[session.serial]["last_disconnect"] = time.time()
             LOG.info("Device %s disconnected from the device broker", session.serial)
             self._notify(session.serial, False)
 

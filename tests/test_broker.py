@@ -1,3 +1,4 @@
+import json
 import socket
 import ssl
 import struct
@@ -167,7 +168,13 @@ def test_junk_after_the_serial_and_odd_protocol_name(broker):
     # The command goes out on the topic exactly as the datalogger subscribed to it
     assert broker.publish("s/33/RFM0EXE0TH", b"command")
     assert raw.read_packet() == (packets.PUBLISH, _string(b"s/33/RFM0EXE0TH?\x18") + b"command")
+    info = broker.device_info()["RFM0EXE0TH"]
+    assert info["connected"] and info["logins"] == 1
+    assert info["protocol"] == "MQTT\\x18 4"
+    assert info["quirks"] == ["junk_in_client_id", "junk_in_topic", "protocol_name"]
     raw.close()
+    assert wait_for(lambda: not broker.device_info()["RFM0EXE0TH"]["connected"])
+    assert broker.device_info()["RFM0EXE0TH"]["last_disconnect"]
 
 
 def test_second_connect_on_the_same_connection(broker):
@@ -179,6 +186,8 @@ def test_second_connect_on_the_same_connection(broker):
     raw.send(bytes([0xC0, 0]))  # PINGREQ
     assert raw.read_packet() == (packets.PINGRESP, b"")
     assert broker.states == [(SERIAL, True)]
+    info = broker.device_info()[SERIAL]
+    assert info["logins"] == 2 and info["quirks"] == ["second_connect"]
     raw.close()
 
 
@@ -327,6 +336,16 @@ def test_grobro_with_the_builtin_broker(monkeypatch, tmp_path):
         ))
         assert wait_for(lambda: len(device.messages) == 1)
         assert device.messages[0][0] == f"s/33/{SERIAL}"
+
+        # The support bundle tells what the built-in broker saw, with the serial masked
+        from grobro import support
+
+        bundle = support.build_bundle(stats, {}, {})
+        (alias, entry), = bundle["devices"].items()
+        assert alias != SERIAL and SERIAL not in json.dumps(bundle["devices"])
+        assert entry["device_broker"]["connected"] is True
+        assert entry["device_broker"]["protocol"] == "MQTT 4"
+        assert entry["device_broker"]["quirks"] == []
 
         # Not for a device: goes to the Home Assistant broker
         gc._client.publish("homeassistant/sensor/grobro/X/smart_meter/state", "{}", retain=False)
