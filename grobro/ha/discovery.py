@@ -22,6 +22,8 @@ from grobro.ha.state import (
     has_fault_events,
     has_stacked_pv,
 )
+from grobro.ha.time_sync import SWITCH_NAME as TIME_SYNC_SWITCH
+from grobro.ha.time_sync import supports_time_sync
 from grobro.model.growatt_registers import (
     DETECTED_DEVICES,
     GENERIC_DATALOGGER_PREFIXES,
@@ -109,6 +111,7 @@ class DiscoveryMixin(ClientState):
         payload["cmps"].update(self._command_components(device_id, known_registers))
         payload["cmps"].update(self._sensor_components(device_id, known_registers, effective_max_bat, remove_extra_bats))
         self._publish_discovery_payload(device_id, topic, payload)
+        self._publish_time_sync_state_once(device_id)
 
     def _command_components(self, device_id: str, known_registers: GroBroRegisters) -> dict:
         """Controls: holding and config registers, datalogger restart, time sync and read all."""
@@ -172,6 +175,8 @@ class DiscoveryMixin(ClientState):
             "command_topic": f"{settings.HA_BASE_TOPIC}/config/grobro/{device_id}/31/set",
             "unique_id": time_sync_uid
         }
+        if supports_time_sync(device_id):
+            cmps[f"grobro_{device_id}_{TIME_SYNC_SWITCH}"] = self._time_sync_component(device_id)
 
         # Read-All Button
         cmps[f"grobro_{device_id}_cmd_read_all"] = {
