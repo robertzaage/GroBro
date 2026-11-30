@@ -53,7 +53,7 @@ class TimeSyncMixin(ClientState):
         except FileNotFoundError:
             data = {}
         except (OSError, ValueError) as e:
-            LOG.warning("Cannot read %s: %s", _path(), e)
+            LOG.warning("Reading %s failed: %s", _path(), e)
             data = {}
         if isinstance(data, dict):
             self._time_sync_overrides = {k: v for k, v in data.items() if isinstance(v, bool)}
@@ -73,7 +73,7 @@ class TimeSyncMixin(ClientState):
                     json.dump(data, f, indent=2, sort_keys=True)
                 os.replace(tmp, _path())
             except OSError as e:
-                LOG.warning("Failed to persist %s: %s", _path(), e)
+                LOG.warning("Saving %s failed: %s", _path(), e)
         LOG.info("Auto time sync of %s %s", device_id, "on" if enabled else "off")
         self._publish_time_sync_state(device_id)
         if enabled and self._is_awake(device_id):
