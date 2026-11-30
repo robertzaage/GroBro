@@ -7,6 +7,7 @@ import math
 import struct
 import time
 from collections import deque
+from collections.abc import Callable
 from datetime import datetime
 from threading import Timer
 
@@ -27,6 +28,8 @@ LOG = logging.getLogger(__name__)
 
 # Seconds between the reads of Read All Values
 READ_SPACING = 1.0
+# Seconds between a write and reading the register back
+READBACK_DELAY = 3.0
 
 
 def make_modbus_command(device_id: str, func: GrowattModbusFunction, register_no: int, value: int | None = None) -> GrowattModbusFunctionSingle:
@@ -92,6 +95,13 @@ def make_meter_reading_command(device_id: str, watts: int | None) -> GrowattModb
         end=METER_READING_END,
         values=struct.pack(">3H", *values),
     )
+
+
+def start_readback_timer(send_reads: Callable[[list], None], command) -> Timer:
+    timer = Timer(READBACK_DELAY, send_reads, args=([command],))
+    timer.daemon = True
+    timer.start()
+    return timer
 
 
 # Home Assistant platforms GroBro receives commands for
@@ -292,14 +302,13 @@ class CommandsMixin(ClientState):
             )
         )
 
-        LOG.debug("Reading back %s, register %s", cmd_name, pos.register_no)
-        self._send_command(
-            make_modbus_command(
-                device_id,
-                GrowattModbusFunction.READ_SINGLE_REGISTER,
-                pos.register_no,
-            )
-        )
+        # Some dataloggers (SPF) handle one request at a time, a read right after the write gets
+        # in its way (#241). The write confirmation updates the value already, the read is a fallback.
+        LOG.debug("Reading back %s, register %s in %s s", cmd_name, pos.register_no, READBACK_DELAY)
+        self._schedule_readback(make_modbus_command(device_id, GrowattModbusFunction.READ_SINGLE_REGISTER, pos.register_no))
+
+    def _schedule_readback(self, command) -> None:
+        start_readback_timer(self._send_reads_safe, command)
 
     def _handle_meter_reading(self, device_id: str, known_registers, cmd_type: str, raw_value: str):
         """Pass a smart meter reading from Home Assistant to the device (number), or withdraw it (button)."""

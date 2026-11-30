@@ -55,8 +55,10 @@ Pick these sensors in **Settings → Dashboards → Energy**. Counters that rese
 | NEO | `Total generate energy` | – | – | – | – |
 | NOAH | `PV energy today` | – | – | – | – |
 | NEXA | `PV energy total` | – | – | `Battery charge energy today` | `Battery discharge energy today` |
-| SPF | `PV1 energy total`, `PV2 energy total` | `AC charge total` (grid charging only) | `Export to grid total` | `Battery charge energy total` | `Battery discharge total` |
+| SPF | `PV1 energy total`, `PV2 energy total` | `AC charge total` (grid charging only) | `Export to grid total` | – (see below) | `Battery discharge total` |
 | TL-XH2, MIN, MOD, MID, SPH, SPA | `PV energy total` | `Lifetime grid import` | `Lifetime grid export` | `Lifetime battery charged` | `Lifetime battery discharged` |
+
+On the SPF, `Battery charge energy today/total` (protocol V0.26) are hidden by default: an SPF 6000 ES PLUS sends other values in these registers. The Growatt portal shows the battery charge energy as `AC charge` + `PV energy`, so the sum of both in a **Combine the state of several sensors** helper gives the same value.
 
 Balcony devices (NEO, NOAH, NEXA) don't measure the grid connection. Use the sensors of your smart meter for grid consumption and return to grid.
 
