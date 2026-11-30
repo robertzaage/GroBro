@@ -15,7 +15,7 @@ from collections import deque
 from datetime import UTC, datetime
 from threading import Lock
 
-from grobro import settings, version
+from grobro import addon, settings, version
 from grobro.model.growatt_registers import (
     DETECTED_DEVICES,
     INVERTER_SERIALS,
@@ -255,7 +255,13 @@ def build_bundle(stats, last_states: dict[str, str], holding_values: dict[tuple[
     return {
         "grobro_version": version.VERSION,
         "generated": datetime.now(UTC).isoformat(timespec="seconds"),
-        "settings": {name: getattr(settings, name, None) for name in SAFE_SETTINGS},
+        "settings": {
+            **{name: getattr(settings, name, None) for name in SAFE_SETTINGS},
+            # Facts instead of values: certificate paths can name a domain, the allow list holds serials
+            "DEVICE_BROKER_OWN_CERT": bool(settings.DEVICE_BROKER_CERT),
+            "DEVICE_BROKER_ALLOW_COUNT": len(settings.DEVICE_BROKER_ALLOW),
+            "TARGET_FROM_HOME_ASSISTANT": addon.using_service,
+        },
         "messages": stats.messages,
         "decode_errors": stats.decode_errors,
         "devices": bundle_devices,

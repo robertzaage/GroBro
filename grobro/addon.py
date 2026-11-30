@@ -19,6 +19,9 @@ LOG = logging.getLogger(__name__)
 SERVICE_URL = "http://supervisor/services/mqtt"
 TIMEOUT = 10
 
+# Whether GroBro uses the broker it got from Home Assistant, for the support bundle
+using_service = False
+
 
 def mqtt_service() -> MQTTConfig | None:
     """The MQTT broker the Supervisor knows, None without one or outside the add-on."""

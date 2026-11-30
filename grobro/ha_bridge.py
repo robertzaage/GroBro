@@ -40,6 +40,7 @@ def target_config() -> model.MQTTConfig:
     if settings.RUNNING_AS_ADDON and os.getenv("TARGET_MQTT_HOST", "").strip().lower() in ("", "auto"):
         service = addon.mqtt_service()
         if service:
+            addon.using_service = True
             return service
         LOG.warning("Home Assistant has no MQTT broker, install the Mosquitto add-on or set TARGET_MQTT_HOST")
     return model.MQTTConfig.from_env(prefix="TARGET", defaults=GROBRO_MQTT_CONFIG)

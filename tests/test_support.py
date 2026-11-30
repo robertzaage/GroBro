@@ -345,3 +345,18 @@ def test_modbus_frames_from_the_cloud_are_in_the_bundle(monkeypatch):
     assert sent[7] == GrowattModbusFunction.PRESET_SINGLE_REGISTER
     assert device_id not in text and device_id.encode().hex() not in text
     assert alias.startswith("0HVR")
+
+
+def test_device_broker_settings_without_paths_or_serials(monkeypatch):
+    monkeypatch.setattr("grobro.settings.DEVICE_BROKER", "builtin")
+    monkeypatch.setattr("grobro.settings.DEVICE_BROKER_CERT", "/etc/letsencrypt/live/mqtt.example.com/fullchain.pem")
+    monkeypatch.setattr("grobro.settings.DEVICE_BROKER_ALLOW", {"QMN000ABC1D2E3FG", "0HVR0000TEST0001"})
+    monkeypatch.setattr("grobro.addon.using_service", True)
+    bundle = support.build_bundle(BridgeStats(), {}, {})
+    text = json.dumps(bundle["settings"])
+    assert bundle["settings"]["DEVICE_BROKER"] == "builtin"
+    assert bundle["settings"]["DEVICE_BROKER_PORT"] == 7006
+    assert bundle["settings"]["DEVICE_BROKER_OWN_CERT"] is True
+    assert bundle["settings"]["DEVICE_BROKER_ALLOW_COUNT"] == 2
+    assert bundle["settings"]["TARGET_FROM_HOME_ASSISTANT"] is True
+    assert "example.com" not in text and "QMN000ABC1D2E3FG" not in text
