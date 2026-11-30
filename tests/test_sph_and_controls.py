@@ -293,3 +293,25 @@ def test_spf_battery_settings_are_published_in_their_unit():
     # The same register as a voltage, Home Assistant shows only the entity matching the battery type
     assert values["battery_cutoff_voltage"] == pytest.approx(46.0)
     assert values["battery_feed_loss_soc"] == 20
+
+
+@pytest.mark.parametrize("family", ["XH2", "MOD"])
+def test_inverter_fault_and_warning_texts(family):
+    from grobro.ha.state import _status_summary
+    from grobro.model.growatt_codes import fault_text, warning_texts
+
+    known = getattr(regs, f"KNOWN_{family}_REGISTERS")
+    assert fault_text(known, 203) == "PV isolation low (203)"
+    assert fault_text(known, 999) == "Code 999"
+    assert warning_texts(known, {"Warning_code": 401}) == ["Meter abnormal (401)"]
+    assert warning_texts(known, {"Warning_code": 999}) == ["Warning 999"]
+    assert warning_texts(known, {"Warning_code": 0}) == []
+    summary = _status_summary({"Inverter_Status": "Fault", "Fault_code": 302, "Warning_code": 300}, known)
+    assert summary == "Fault – No AC connection (302) – No grid (300)"
+
+
+def test_neo_fault_codes_stay_raw():
+    from grobro.model.growatt_codes import fault_text, warning_keys
+
+    assert fault_text(regs.KNOWN_NEO_REGISTERS, 203) == "Code 203"
+    assert warning_keys(regs.KNOWN_NEO_REGISTERS) == []

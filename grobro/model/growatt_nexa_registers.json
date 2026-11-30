@@ -359,7 +359,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 0,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -380,7 +381,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 1,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -401,7 +403,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 2,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -422,7 +425,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 3,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -443,7 +447,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 4,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -464,7 +469,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 5,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -485,7 +491,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 6,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -610,7 +617,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 0,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -631,7 +639,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 1,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -652,7 +661,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 2,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -673,7 +683,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 3,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -694,7 +705,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 4,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -715,7 +727,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 5,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -736,7 +749,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 6,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -861,7 +875,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 0,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -882,7 +897,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 1,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -903,7 +919,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 2,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -924,7 +941,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 3,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -945,7 +963,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 4,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -966,7 +985,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 5,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -987,7 +1007,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 6,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -1112,7 +1133,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 0,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -1133,7 +1155,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 1,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -1154,7 +1177,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 2,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -1175,7 +1199,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 3,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -1196,7 +1221,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 4,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -1217,7 +1243,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 5,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -1238,7 +1265,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 6,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -1363,7 +1391,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 0,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -1384,7 +1413,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 1,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -1405,7 +1435,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 2,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -1426,7 +1457,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 3,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -1447,7 +1479,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 4,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -1468,7 +1501,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 5,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -1489,7 +1523,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 6,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -1614,7 +1649,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 0,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -1635,7 +1671,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 1,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -1656,7 +1693,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 2,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -1677,7 +1715,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 3,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -1698,7 +1737,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 4,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -1719,7 +1759,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 5,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -1740,7 +1781,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 6,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -1865,7 +1907,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 0,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -1886,7 +1929,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 1,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -1907,7 +1951,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 2,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -1928,7 +1973,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 3,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -1949,7 +1995,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 4,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -1970,7 +2017,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 5,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -1991,7 +2039,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 6,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -2116,7 +2165,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 0,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -2137,7 +2187,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 1,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -2158,7 +2209,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 2,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -2179,7 +2231,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 3,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -2200,7 +2253,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 4,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -2221,7 +2275,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 5,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -2242,7 +2297,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 6,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -2367,7 +2423,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 0,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -2388,7 +2445,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 1,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -2409,7 +2467,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 2,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -2430,7 +2489,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 3,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -2451,7 +2511,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 4,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -2472,7 +2533,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 5,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -2493,7 +2555,8 @@
         "data": {
           "data_type": "INT",
           "bit_shift": 6,
-          "bit_width": 1
+          "bit_width": 1,
+          "weekdays": true
         }
       },
       "homeassistant": {
@@ -4286,6 +4349,122 @@
         "icon": "mdi:battery-alert",
         "entity_category": "diagnostic"
       }
+    },
+    "battery1Fault": {
+      "growatt": {
+        "position": {
+          "register_no": 15,
+          "offset": 0,
+          "size": 2
+        },
+        "data": {
+          "data_type": "ENUM",
+          "enum_options": {
+            "enum_type": "INT_MAP",
+            "values": {
+              "0": "OK",
+              "1": "Fault"
+            }
+          },
+          "bit_shift": 0,
+          "bit_width": 1
+        }
+      },
+      "homeassistant": {
+        "name": "Battery 1 Fault",
+        "publish": true,
+        "icon": "mdi:battery-alert",
+        "entity_category": "diagnostic"
+      },
+      "experimental": true,
+      "note": "Faults like over- or undervoltage, overtemperature, overcurrent or short circuit of this battery"
+    },
+    "battery2Fault": {
+      "growatt": {
+        "position": {
+          "register_no": 15,
+          "offset": 0,
+          "size": 2
+        },
+        "data": {
+          "data_type": "ENUM",
+          "enum_options": {
+            "enum_type": "INT_MAP",
+            "values": {
+              "0": "OK",
+              "1": "Fault"
+            }
+          },
+          "bit_shift": 1,
+          "bit_width": 1
+        }
+      },
+      "homeassistant": {
+        "name": "Battery 2 Fault",
+        "publish": true,
+        "icon": "mdi:battery-alert",
+        "entity_category": "diagnostic"
+      },
+      "experimental": true,
+      "note": "Faults like over- or undervoltage, overtemperature, overcurrent or short circuit of this battery"
+    },
+    "battery3Fault": {
+      "growatt": {
+        "position": {
+          "register_no": 15,
+          "offset": 0,
+          "size": 2
+        },
+        "data": {
+          "data_type": "ENUM",
+          "enum_options": {
+            "enum_type": "INT_MAP",
+            "values": {
+              "0": "OK",
+              "1": "Fault"
+            }
+          },
+          "bit_shift": 2,
+          "bit_width": 1
+        }
+      },
+      "homeassistant": {
+        "name": "Battery 3 Fault",
+        "publish": true,
+        "icon": "mdi:battery-alert",
+        "entity_category": "diagnostic"
+      },
+      "experimental": true,
+      "note": "Faults like over- or undervoltage, overtemperature, overcurrent or short circuit of this battery"
+    },
+    "battery4Fault": {
+      "growatt": {
+        "position": {
+          "register_no": 15,
+          "offset": 0,
+          "size": 2
+        },
+        "data": {
+          "data_type": "ENUM",
+          "enum_options": {
+            "enum_type": "INT_MAP",
+            "values": {
+              "0": "OK",
+              "1": "Fault"
+            }
+          },
+          "bit_shift": 3,
+          "bit_width": 1
+        }
+      },
+      "homeassistant": {
+        "name": "Battery 4 Fault",
+        "publish": true,
+        "icon": "mdi:battery-alert",
+        "entity_category": "diagnostic"
+      },
+      "experimental": true,
+      "note": "Faults like over- or undervoltage, overtemperature, overcurrent or short circuit of this battery"
     },
     "battery1Alarm": {
       "growatt": {

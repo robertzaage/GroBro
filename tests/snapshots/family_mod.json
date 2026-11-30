@@ -1987,8 +1987,13 @@ true
 false
 ],
 [
+"homeassistant/grobro/VWQ000SNAP00001/event",
+"{\"event_type\": \"warning\", \"text\": \"Warning 17\"}",
+false
+],
+[
 "homeassistant/grobro/VWQ000SNAP00001/state",
-"@c75dc217e72f",
+"@ea630b812960",
 false
 ],
 [
@@ -2008,7 +2013,7 @@ true
 ],
 [
 "homeassistant/grobro/VWQ000SNAP00001/state",
-"{\"Inverter_Status\":\"NormalStatus\",\"Status_Summary\":\"Normal \\u2013 Code 10\"}",
+"{\"Inverter_Status\":\"NormalStatus\",\"Status_Summary\":\"Normal \\u2013 Code 10 \\u2013 Warning 17\"}",
 false
 ],
 [
@@ -2308,7 +2313,7 @@ true
 ],
 [
 "homeassistant/grobro/VWQ000SNAP00001/state",
-"{\"Inverter_Status\":\"NormalStatus\",\"Status_Summary\":\"Normal \\u2013 Code 10\"}",
+"{\"Inverter_Status\":\"NormalStatus\",\"Status_Summary\":\"Normal \\u2013 Code 10 \\u2013 Warning 17\"}",
 false
 ]
 ],
@@ -2433,7 +2438,7 @@ false
 "started": "1970-01-01T00:00:00+00:00",
 "version": "0.0.0-test"
 },
-"@c75dc217e72f": {
+"@ea630b812960": {
 "AFCI_Status": "Waiting",
 "BDC_OnOffState": "No BDC Connect",
 "DCI_R": 18.5,
@@ -2513,7 +2518,7 @@ false
 "RealOPPercent": 102.5,
 "SOC": 36.5,
 "StandbyFlag": 0,
-"Status_Summary": "Standby – Code 10",
+"Status_Summary": "Standby – Code 10 – Warning 17",
 "Systemfault_word0": 24.5,
 "Systemfault_word1": 31.5,
 "Systemfault_word2": 38.5,

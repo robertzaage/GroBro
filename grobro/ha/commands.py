@@ -16,6 +16,7 @@ from grobro.ha.time_sync import SWITCH_NAME
 from grobro.model.growatt_registers import (
     KNOWN_NEXA_REGISTERS,
     KNOWN_NOAH_REGISTERS,
+    WEEKDAY_BITS,
     get_known_registers,
 )
 from grobro.model.modbus_function import GrowattModbusFunctionMultiple, GrowattModbusFunctionSingle
@@ -265,6 +266,13 @@ class CommandsMixin(ClientState):
         if reg.growatt.data.bit_width is not None:
             packed = self._pack_register_value(device_id, known_registers, cmd_name, parsed_value)
             if packed is None:
+                return
+            if reg.growatt.data.weekdays and packed & WEEKDAY_BITS == 0:
+                LOG.warning(
+                    "Not turning off the last day of %s for %s: a slot without days runs every day, "
+                    "turn the slot off instead",
+                    cmd_name, device_id,
+                )
                 return
             parsed_value = packed
             # The next change of another field in this register builds on this value,
