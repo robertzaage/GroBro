@@ -179,6 +179,7 @@ def test_unknown_device_gets_no_sync(monkeypatch, clock):
 def test_switch_works_when_saving_fails(monkeypatch, tmp_path, caplog):
     blocker = tmp_path / "file"
     blocker.write_text("")
+    caplog.set_level("WARNING")
     client = _client()
     # CONFIG_DIR is a file, so time_sync.json can't be written
     monkeypatch.setattr("grobro.settings.CONFIG_DIR", str(blocker))
