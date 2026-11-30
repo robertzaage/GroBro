@@ -16,7 +16,7 @@ configuration:
     description: "Contraseña del broker MQTT de origen"
   TARGET_MQTT_HOST:
     name: TARGET_MQTT_HOST
-    description: "Nombre de host o IP del broker MQTT de destino (para Home Assistant)"
+    description: "Nombre de host o IP del broker MQTT de destino (para Home Assistant). Vacío: el broker MQTT de Home Assistant (p. ej. el complemento Mosquitto), el puerto y el inicio de sesión los da Home Assistant."
   TARGET_MQTT_PORT:
     name: TARGET_MQTT_PORT
     description: "Puerto del broker MQTT de destino"

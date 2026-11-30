@@ -16,7 +16,7 @@ configuration:
     description: "Wachtwoord voor de bron-MQTT-broker"
   TARGET_MQTT_HOST:
     name: TARGET_MQTT_HOST
-    description: "Hostnaam of IP van de doel-MQTT-broker (voor Home Assistant)"
+    description: "Hostnaam of IP van de doel-MQTT-broker (voor Home Assistant). Leeg: de MQTT-broker van Home Assistant (bijv. de Mosquitto-add-on), poort en login komen dan van Home Assistant."
   TARGET_MQTT_PORT:
     name: TARGET_MQTT_PORT
     description: "Poort van de doel-MQTT-broker"

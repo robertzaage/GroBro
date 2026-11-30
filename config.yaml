@@ -12,6 +12,9 @@ arch:
   - aarch64
   - amd64
 
+# Host, port and login of the MQTT broker add-on, used while TARGET_MQTT_HOST is empty
+services:
+  - mqtt:want
 map:
   - type: addon_config
     read_only: false
@@ -29,7 +32,7 @@ options:
   SOURCE_MQTT_TLS: true
   SOURCE_MQTT_USER: ""
   SOURCE_MQTT_PASS: ""
-  TARGET_MQTT_HOST: homeassistant.local
+  TARGET_MQTT_HOST: ""
   TARGET_MQTT_PORT: 1883
   TARGET_MQTT_TLS: false
   TARGET_MQTT_USER: ""
@@ -61,7 +64,7 @@ schema:
   SOURCE_MQTT_TLS: bool
   SOURCE_MQTT_USER: str?
   SOURCE_MQTT_PASS: password?
-  TARGET_MQTT_HOST: str
+  TARGET_MQTT_HOST: str?
   TARGET_MQTT_PORT: int
   TARGET_MQTT_TLS: bool
   TARGET_MQTT_USER: str?

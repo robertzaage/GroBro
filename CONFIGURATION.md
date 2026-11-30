@@ -65,7 +65,7 @@ Optional:
 
 ## Built-in device broker (experimental)
 
-With `DEVICE_BROKER=builtin` GroBro opens the TLS port for your devices itself, so you don't need Mosquitto or EMQX for them. It also accepts the dataloggers Mosquitto drops (see [troubleshooting](TROUBLESHOOTING.md#device-connects-but-mosquitto-drops-it)). GroBro still needs the broker of Home Assistant (`TARGET_*`).
+With `DEVICE_BROKER=builtin` GroBro opens the TLS port for your devices itself, so you don't need Mosquitto or EMQX for them. It also accepts the dataloggers Mosquitto drops (see [troubleshooting](TROUBLESHOOTING.md#device-connects-but-mosquitto-drops-it)). GroBro still needs the broker of Home Assistant: the add-on finds it by itself while `TARGET_MQTT_HOST` is empty, the container uses `TARGET_*`.
 
 - Point your devices to the IP address of the GroBro host, port 7006. GroBro creates a self-signed certificate in its config folder, devices set to an IP address accept it.
 - Devices set to a hostname need a certificate from a public CA: set `DEVICE_BROKER_CERT` and `DEVICE_BROKER_KEY`, in the add-on e.g. `/ssl/fullchain.pem` and `/ssl/privkey.pem`.
@@ -107,7 +107,7 @@ You can use MQTT Explorer (https://github.com/thomasnordquist/MQTT-Explorer) for
 
 ### 4. Configure GroBro
 
-Set `SOURCE_MQTT_HOST` and `SOURCE_MQTT_PORT` to the IP address of your Home Assistant and port 7006 with `SOURCE_MQTT_TLS` on and the GroBro login, and `TARGET_MQTT_HOST` / `TARGET_MQTT_PORT` to the Mosquitto add-on (usually `homeassistant.local` and `1883`). The documentation tab of the add-on walks you through it.
+Set `SOURCE_MQTT_HOST` and `SOURCE_MQTT_PORT` to the IP address of your Home Assistant and port 7006 with `SOURCE_MQTT_TLS` on and the GroBro login, Leave `TARGET_MQTT_HOST` empty: the add-on then uses the MQTT broker of Home Assistant with a login it gets from Home Assistant. Only set `TARGET_*` for another broker. The documentation tab of the add-on walks you through it.
 
 Then [point your devices to the broker](#point-your-device-to-the-broker) with the IP address of your Home Assistant and port 7006.
 
@@ -235,7 +235,7 @@ The container is configured via environment variables. The Home Assistant add-on
 | `SOURCE_MQTT_CA_FILE` ⚙️ | | | Optional PEM CA bundle inside the container. A relative path is resolved against `/config`. Requires TLS verification |
 | `SOURCE_MQTT_USER` | | | Username for the source broker |
 | `SOURCE_MQTT_PASS` | | | Password for the source broker |
-| `TARGET_MQTT_HOST` | ✅ | source host | Hostname or IP of the target MQTT broker used by Home Assistant |
+| `TARGET_MQTT_HOST` | ✅ | source host | Hostname or IP of the target MQTT broker used by Home Assistant. In the add-on: empty (or `auto`) uses the MQTT broker of Home Assistant with its port and a login from Home Assistant |
 | `TARGET_MQTT_PORT` | ✅ | source port | Port of the target MQTT broker |
 | `TARGET_MQTT_TLS` | | source setting | Set to `true` to connect to the target broker via TLS |
 | `TARGET_MQTT_TLS_VERIFY` ⚙️ | | `false` | Same as `SOURCE_MQTT_TLS_VERIFY` for the target broker, not inherited from the source |

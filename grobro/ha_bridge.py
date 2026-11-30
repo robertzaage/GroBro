@@ -6,10 +6,11 @@ and republishes values for Home Assistant auto-discovery.
 """
 
 import logging
+import os
 import signal
 import time
 
-from grobro import grobro, ha, health, model, settings, support
+from grobro import addon, grobro, ha, health, model, settings, support
 from grobro.certcheck import CertificateMonitor
 from grobro.stats import BridgeStats
 
@@ -34,10 +35,17 @@ GROBRO_MQTT_CONFIG = model.MQTTConfig.from_env(
     prefix="SOURCE",
     defaults=model.MQTTConfig(host="localhost", port=1883),
 )
-HA_MQTT_CONFIG = model.MQTTConfig.from_env(
-    prefix="TARGET",
-    defaults=GROBRO_MQTT_CONFIG,
-)
+def target_config() -> model.MQTTConfig:
+    """The Home Assistant broker: TARGET_*, or in the add-on the one Home Assistant knows."""
+    if settings.RUNNING_AS_ADDON and os.getenv("TARGET_MQTT_HOST", "").strip().lower() in ("", "auto"):
+        service = addon.mqtt_service()
+        if service:
+            return service
+        LOG.warning("Home Assistant has no MQTT broker, install the Mosquitto add-on or set TARGET_MQTT_HOST")
+    return model.MQTTConfig.from_env(prefix="TARGET", defaults=GROBRO_MQTT_CONFIG)
+
+
+HA_MQTT_CONFIG = target_config()
 FORWARD_MQTT_CONFIG = model.MQTTConfig.from_env(
     prefix="FORWARD",
     defaults=model.MQTTConfig(host="mqtt.growatt.com", port=7006),

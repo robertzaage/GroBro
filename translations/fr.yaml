@@ -16,7 +16,7 @@ configuration:
     description: "Mot de passe du broker MQTT source"
   TARGET_MQTT_HOST:
     name: TARGET_MQTT_HOST
-    description: "Nom d'hôte ou IP du broker MQTT cible (pour Home Assistant)"
+    description: "Nom d'hôte ou IP du broker MQTT cible (pour Home Assistant). Vide : le broker MQTT de Home Assistant (par ex. le module Mosquitto), le port et l'identifiant viennent alors de Home Assistant."
   TARGET_MQTT_PORT:
     name: TARGET_MQTT_PORT
     description: "Port du broker MQTT cible"
