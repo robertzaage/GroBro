@@ -72,6 +72,21 @@ def iter_command_registers(known_registers: GroBroRegisters):
         }
 
 
+def _device_availability(device_id: str) -> list[dict]:
+    return [
+        {"t": f"{settings.HA_BASE_TOPIC}/grobro/{device_id}/availability"},
+        {"t": settings.BRIDGE_AVAILABILITY_TOPIC},
+    ]
+
+
+def _condition_availability(device_id: str, known_registers: GroBroRegisters, condition) -> dict:
+    """Availability of a control that depends on another setting. It replaces the one of the device, so it repeats it."""
+    other = known_registers.holding_registers[condition.key]
+    topic = f"{settings.HA_BASE_TOPIC}/{other.homeassistant.type}/grobro/{device_id}/{condition.key}/get"
+    template = "{{ 'online' if value in " + json.dumps(condition.values) + " else 'offline' }}"
+    return {"avty": [*_device_availability(device_id), {"t": topic, "val_tpl": template}], "avty_mode": "all"}
+
+
 class DiscoveryMixin(ClientState):
     """Publishes the Home Assistant discovery of a device."""
 
@@ -99,10 +114,7 @@ class DiscoveryMixin(ClientState):
         # prepare discovery payload
         payload: dict = {
             "dev": self._device_info_from_config(device_id),
-            "avty": [
-                {"t": f"{settings.HA_BASE_TOPIC}/grobro/{device_id}/availability"},
-                {"t": settings.BRIDGE_AVAILABILITY_TOPIC},
-            ],
+            "avty": _device_availability(device_id),
             "avty_mode": "all",
             "o": {"name": "grobro", "sw": version.VERSION, "url": "https://github.com/robertzaage/GroBro"},
             "cmps": {},
@@ -133,7 +145,7 @@ class DiscoveryMixin(ClientState):
             unique_id = f"grobro_{device_id}_cmd_{entry['name']}"
             platform = ha.type
 
-            ha_data = ha.model_dump(exclude_none=True)
+            ha_data = ha.model_dump(exclude_none=True, exclude={"available_if"})
 
             # Home Assistant expects a list of options for selects, not a dict
             if platform == "select":
@@ -155,6 +167,12 @@ class DiscoveryMixin(ClientState):
                 ),
                 **ha_data,
             }
+            if platform == "sensor":
+                # Read-only setting, e.g. the battery type of an SPF
+                del cmps[unique_id]["command_topic"]
+            condition = getattr(ha, "available_if", None)
+            if condition:
+                cmps[unique_id].update(_condition_availability(device_id, known_registers, condition))
         # Config command: Restart Datalogger (Register 32 / Value 1)
         restart_uid = f"grobro_{device_id}_restart_datalogger"
         cmps[restart_uid] = {

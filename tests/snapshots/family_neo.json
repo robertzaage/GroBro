@@ -779,7 +779,7 @@ true
 ],
 [
 "homeassistant/device/QMN000SNAP00001/config",
-"@00621239209b",
+"@41cae5074a47",
 true
 ],
 [
@@ -859,7 +859,7 @@ true
 ],
 [
 "homeassistant/device/QMN000SNAP00001/config",
-"@00621239209b",
+"@41cae5074a47",
 true
 ],
 [
@@ -879,7 +879,7 @@ false
 ]
 ],
 "payloads": {
-"@00621239209b": {
+"@41cae5074a47": {
 "avty": [
 {
 "t": "homeassistant/grobro/QMN000SNAP00001/availability"
@@ -1345,7 +1345,6 @@ false
 "unique_id": "grobro_QMN000SNAP00001_cmd_system_time"
 },
 "grobro_QMN000SNAP00001_cmd_wifi_signal_strength": {
-"command_topic": "homeassistant/config/grobro/QMN000SNAP00001/76/set",
 "device_class": "signal_strength",
 "entity_category": "diagnostic",
 "icon": "mdi:wifi",

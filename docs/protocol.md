@@ -321,6 +321,11 @@ The value is calculated as `raw × multiplier + delta`. `size` is in bytes, so a
 `offline` is optional (`"zero"` or `"hold"`) and controls the value published while the
 register is missing from a payload; see [Config persistence](../DEVELOPMENT.md#config-persistence).
 
+`available_if` is optional for holding registers: `{"key": "battery_type", "values": ["Lithium"]}` makes the
+control unavailable in Home Assistant unless the holding register `battery_type` of the same map has one of
+these values, and GroBro refuses writes until it does. The SPF uses it for registers that hold a SoC with
+lithium batteries and a voltage with all others. A holding register with `"type": "sensor"` is read-only.
+
 `experimental` and `note` are optional and only used by the [register docs](https://robertzaage.github.io/GroBro/registers/).
 Set `"experimental": true` on a register that isn't confirmed on a real device while the rest of its family is,
 and `"note"` for a short hint like a firmware requirement.

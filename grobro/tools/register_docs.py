@@ -149,9 +149,14 @@ def _control_rows(family: Family) -> list[list[str]]:
     rows = []
     for key, entry in sorted(family.registers.holding_registers.items(), key=_sort_key):
         g, ha = entry.growatt, entry.homeassistant
+        extra = []
+        if ha.type == "sensor":
+            extra.append("read-only")
+        if ha.available_if:
+            extra.append(f"only with `{ha.available_if.key}` {' or '.join(ha.available_if.values)}")
         rows.append([
             f"`{key}`", ha.name, _position(g.position, g.data), ha.type, _range(ha),
-            ha.unit_of_measurement or "", _notes(entry, family.controls_experimental, []),
+            ha.unit_of_measurement or "", _notes(entry, family.controls_experimental, extra),
         ])
     return rows
 

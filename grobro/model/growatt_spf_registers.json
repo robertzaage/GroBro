@@ -233,6 +233,105 @@
         "entity_category": "config"
       }
     },
+    "battery_type": {
+      "growatt": {
+        "position": {
+          "register_no": 39,
+          "offset": 0,
+          "size": 2
+        },
+        "data": {
+          "data_type": "ENUM",
+          "enum_options": {
+            "enum_type": "INT_MAP",
+            "values": {
+              "0": "AGM",
+              "1": "Flooded",
+              "2": "User",
+              "3": "Lithium",
+              "4": "User 2"
+            }
+          }
+        }
+      },
+      "homeassistant": {
+        "publish": true,
+        "name": "Battery Type",
+        "type": "sensor",
+        "icon": "mdi:battery-heart-variant",
+        "entity_category": "diagnostic"
+      }
+    },
+    "bulk_charge_voltage": {
+      "growatt": {
+        "position": {
+          "register_no": 35,
+          "offset": 0,
+          "size": 2
+        },
+        "data": {
+          "data_type": "FLOAT",
+          "float_options": {
+            "delta": 0.0,
+            "multiplier": 0.1
+          }
+        }
+      },
+      "homeassistant": {
+        "publish": true,
+        "name": "Bulk Charge Voltage",
+        "type": "number",
+        "unit_of_measurement": "V",
+        "device_class": "voltage",
+        "min": 50.0,
+        "max": 58.4,
+        "step": 0.1,
+        "icon": "mdi:battery-charging-high",
+        "entity_category": "config",
+        "available_if": {
+          "key": "battery_type",
+          "values": [
+            "User",
+            "User 2"
+          ]
+        }
+      }
+    },
+    "float_charge_voltage": {
+      "growatt": {
+        "position": {
+          "register_no": 36,
+          "offset": 0,
+          "size": 2
+        },
+        "data": {
+          "data_type": "FLOAT",
+          "float_options": {
+            "delta": 0.0,
+            "multiplier": 0.1
+          }
+        }
+      },
+      "homeassistant": {
+        "publish": true,
+        "name": "Float Charge Voltage",
+        "type": "number",
+        "unit_of_measurement": "V",
+        "device_class": "voltage",
+        "min": 50.0,
+        "max": 56.0,
+        "step": 0.1,
+        "icon": "mdi:battery-charging-medium",
+        "entity_category": "config",
+        "available_if": {
+          "key": "battery_type",
+          "values": [
+            "User",
+            "User 2"
+          ]
+        }
+      }
+    },
     "battery_to_grid_soc": {
       "growatt": {
         "position": {
@@ -241,7 +340,11 @@
           "size": 2
         },
         "data": {
-          "data_type": "INT"
+          "data_type": "FLOAT",
+          "float_options": {
+            "delta": 0.0,
+            "multiplier": 0.1
+          }
         }
       },
       "homeassistant": {
@@ -254,7 +357,50 @@
         "max": 95,
         "step": 1,
         "icon": "mdi:battery-arrow-down",
-        "entity_category": "config"
+        "entity_category": "config",
+        "available_if": {
+          "key": "battery_type",
+          "values": [
+            "Lithium"
+          ]
+        }
+      }
+    },
+    "battery_to_grid_voltage": {
+      "growatt": {
+        "position": {
+          "register_no": 37,
+          "offset": 0,
+          "size": 2
+        },
+        "data": {
+          "data_type": "FLOAT",
+          "float_options": {
+            "delta": 0.0,
+            "multiplier": 0.1
+          }
+        }
+      },
+      "homeassistant": {
+        "publish": true,
+        "name": "Switch to Grid Voltage",
+        "type": "number",
+        "unit_of_measurement": "V",
+        "device_class": "voltage",
+        "min": 20.0,
+        "max": 64.0,
+        "step": 0.1,
+        "icon": "mdi:battery-arrow-down",
+        "entity_category": "config",
+        "available_if": {
+          "key": "battery_type",
+          "values": [
+            "AGM",
+            "Flooded",
+            "User",
+            "User 2"
+          ]
+        }
       }
     },
     "grid_to_battery_soc": {
@@ -265,7 +411,11 @@
           "size": 2
         },
         "data": {
-          "data_type": "INT"
+          "data_type": "FLOAT",
+          "float_options": {
+            "delta": 0.0,
+            "multiplier": 0.1
+          }
         }
       },
       "homeassistant": {
@@ -278,7 +428,50 @@
         "max": 100,
         "step": 1,
         "icon": "mdi:battery-arrow-up",
-        "entity_category": "config"
+        "entity_category": "config",
+        "available_if": {
+          "key": "battery_type",
+          "values": [
+            "Lithium"
+          ]
+        }
+      }
+    },
+    "grid_to_battery_voltage": {
+      "growatt": {
+        "position": {
+          "register_no": 95,
+          "offset": 0,
+          "size": 2
+        },
+        "data": {
+          "data_type": "FLOAT",
+          "float_options": {
+            "delta": 0.0,
+            "multiplier": 0.1
+          }
+        }
+      },
+      "homeassistant": {
+        "publish": true,
+        "name": "Switch to Battery Voltage",
+        "type": "number",
+        "unit_of_measurement": "V",
+        "device_class": "voltage",
+        "min": 20.0,
+        "max": 64.0,
+        "step": 0.1,
+        "icon": "mdi:battery-arrow-up",
+        "entity_category": "config",
+        "available_if": {
+          "key": "battery_type",
+          "values": [
+            "AGM",
+            "Flooded",
+            "User",
+            "User 2"
+          ]
+        }
       }
     },
     "battery_cutoff_soc": {
@@ -289,7 +482,11 @@
           "size": 2
         },
         "data": {
-          "data_type": "INT"
+          "data_type": "FLOAT",
+          "float_options": {
+            "delta": 0.0,
+            "multiplier": 0.1
+          }
         }
       },
       "homeassistant": {
@@ -302,7 +499,200 @@
         "max": 50,
         "step": 1,
         "icon": "mdi:battery-off-outline",
-        "entity_category": "config"
+        "entity_category": "config",
+        "available_if": {
+          "key": "battery_type",
+          "values": [
+            "Lithium"
+          ]
+        }
+      }
+    },
+    "battery_cutoff_voltage": {
+      "growatt": {
+        "position": {
+          "register_no": 82,
+          "offset": 0,
+          "size": 2
+        },
+        "data": {
+          "data_type": "FLOAT",
+          "float_options": {
+            "delta": 0.0,
+            "multiplier": 0.1
+          }
+        }
+      },
+      "homeassistant": {
+        "publish": true,
+        "name": "Battery Cut-off Voltage",
+        "type": "number",
+        "unit_of_measurement": "V",
+        "device_class": "voltage",
+        "min": 20.0,
+        "max": 64.0,
+        "step": 0.1,
+        "icon": "mdi:battery-off-outline",
+        "entity_category": "config",
+        "available_if": {
+          "key": "battery_type",
+          "values": [
+            "AGM",
+            "Flooded",
+            "User",
+            "User 2"
+          ]
+        }
+      }
+    },
+    "low_dc_cutoff_voltage": {
+      "growatt": {
+        "position": {
+          "register_no": 94,
+          "offset": 0,
+          "size": 2
+        },
+        "data": {
+          "data_type": "FLOAT",
+          "float_options": {
+            "delta": 0.0,
+            "multiplier": 0.1
+          }
+        }
+      },
+      "homeassistant": {
+        "publish": true,
+        "name": "Low DC Cut-off Voltage",
+        "type": "sensor",
+        "unit_of_measurement": "V",
+        "icon": "mdi:battery-off-outline",
+        "entity_category": "diagnostic",
+        "device_class": "voltage"
+      }
+    },
+    "battery_feed_loss_voltage": {
+      "growatt": {
+        "position": {
+          "register_no": 121,
+          "offset": 0,
+          "size": 2
+        },
+        "data": {
+          "data_type": "FLOAT",
+          "float_options": {
+            "delta": 0.0,
+            "multiplier": 0.1
+          }
+        }
+      },
+      "homeassistant": {
+        "publish": true,
+        "name": "Battery Feed Stop Voltage",
+        "type": "sensor",
+        "unit_of_measurement": "V",
+        "icon": "mdi:transmission-tower-export",
+        "entity_category": "diagnostic",
+        "device_class": "voltage"
+      }
+    },
+    "battery_feed_back_voltage": {
+      "growatt": {
+        "position": {
+          "register_no": 122,
+          "offset": 0,
+          "size": 2
+        },
+        "data": {
+          "data_type": "FLOAT",
+          "float_options": {
+            "delta": 0.0,
+            "multiplier": 0.1
+          }
+        }
+      },
+      "homeassistant": {
+        "publish": true,
+        "name": "Battery Feed Resume Voltage",
+        "type": "sensor",
+        "unit_of_measurement": "V",
+        "icon": "mdi:transmission-tower-export",
+        "entity_category": "diagnostic",
+        "device_class": "voltage"
+      }
+    },
+    "battery_feed_loss_soc": {
+      "growatt": {
+        "position": {
+          "register_no": 123,
+          "offset": 0,
+          "size": 2
+        },
+        "data": {
+          "data_type": "FLOAT",
+          "float_options": {
+            "delta": 0.0,
+            "multiplier": 1.0
+          }
+        }
+      },
+      "homeassistant": {
+        "publish": true,
+        "name": "Battery Feed Stop SoC",
+        "type": "sensor",
+        "unit_of_measurement": "%",
+        "icon": "mdi:transmission-tower-export",
+        "entity_category": "diagnostic",
+        "device_class": "battery"
+      }
+    },
+    "battery_feed_back_soc": {
+      "growatt": {
+        "position": {
+          "register_no": 124,
+          "offset": 0,
+          "size": 2
+        },
+        "data": {
+          "data_type": "FLOAT",
+          "float_options": {
+            "delta": 0.0,
+            "multiplier": 1.0
+          }
+        }
+      },
+      "homeassistant": {
+        "publish": true,
+        "name": "Battery Feed Resume SoC",
+        "type": "sensor",
+        "unit_of_measurement": "%",
+        "icon": "mdi:transmission-tower-export",
+        "entity_category": "diagnostic",
+        "device_class": "battery"
+      }
+    },
+    "second_output_loss_voltage": {
+      "growatt": {
+        "position": {
+          "register_no": 148,
+          "offset": 0,
+          "size": 2
+        },
+        "data": {
+          "data_type": "FLOAT",
+          "float_options": {
+            "delta": 0.0,
+            "multiplier": 0.1
+          }
+        }
+      },
+      "homeassistant": {
+        "publish": true,
+        "name": "Second Output Off Voltage",
+        "type": "sensor",
+        "unit_of_measurement": "V",
+        "icon": "mdi:power-plug-off-outline",
+        "entity_category": "diagnostic",
+        "device_class": "voltage"
       }
     }
   },

@@ -10,6 +10,7 @@ from grobro.grobro.client import Client
 from grobro.grobro.parser import unscramble
 from grobro.ha.client import Client as HaClient
 from grobro.model import growatt_registers as regs
+from grobro.model.modbus_message import GrowattModbusFunction
 from grobro.model.mqtt_config import MQTTConfig
 
 DATA_DIR = Path(__file__).parent / "model" / "data"
@@ -165,9 +166,6 @@ def test_sph_eps_registers(key, register_no, raw, expected):
         ("number", "ac_charge_current", b"30", 38, 30),
         ("switch", "buzzer", b"OFF", 22, 0),
         ("number", "generator_charge_current", b"40", 83, 40),
-        ("number", "battery_to_grid_soc", b"30", 37, 30),
-        ("number", "grid_to_battery_soc", b"95", 95, 95),
-        ("number", "battery_cutoff_soc", b"20", 82, 20),
     ],
 )
 def test_spf_controls(ha_client, platform, name, payload, register_no, value):
@@ -175,6 +173,75 @@ def test_spf_controls(ha_client, platform, name, payload, register_no, value):
     command = ha_client.on_command.call_args_list[0].args[0]
     assert command.register_no == register_no
     assert command.value == value
+
+
+@pytest.mark.parametrize(
+    "battery_type, name, payload, register_no, value",
+    [
+        # Lithium: 0.1 %, an SPF 5000 ES reads 350 for 35 %
+        ("Lithium", "battery_to_grid_soc", b"35", 37, 350),
+        ("Lithium", "grid_to_battery_soc", b"95", 95, 950),
+        ("Lithium", "battery_cutoff_soc", b"20", 82, 200),
+        # Other battery types: 0.1 V, an SPF 6000 ES PLUS reads 460 for 46.0 V
+        ("AGM", "battery_to_grid_voltage", b"46.0", 37, 460),
+        ("Flooded", "grid_to_battery_voltage", b"54", 95, 540),
+        ("User 2", "battery_cutoff_voltage", b"44.5", 82, 445),
+        ("User", "bulk_charge_voltage", b"56.4", 35, 564),
+        ("User", "float_charge_voltage", b"54", 36, 540),
+    ],
+)
+def test_spf_battery_limits(ha_client, battery_type, name, payload, register_no, value):
+    ha_client._holding_values[("HAQ0000TEST0001", "battery_type")] = battery_type
+    ha_client._client.on_message(None, None, _msg(f"homeassistant/number/grobro/HAQ0000TEST0001/{name}/set", payload))
+    command = ha_client.on_command.call_args_list[0].args[0]
+    assert (command.register_no, command.value) == (register_no, value)
+
+
+@pytest.mark.parametrize(
+    "battery_type, name",
+    [
+        (None, "battery_cutoff_soc"),
+        ("AGM", "battery_cutoff_soc"),
+        ("Lithium", "battery_cutoff_voltage"),
+        ("AGM", "bulk_charge_voltage"),
+    ],
+)
+def test_spf_battery_limit_of_another_battery_type_is_not_written(ha_client, caplog, battery_type, name):
+    if battery_type:
+        ha_client._holding_values[("HAQ0000TEST0001", "battery_type")] = battery_type
+    ha_client._client.on_message(None, None, _msg(f"homeassistant/number/grobro/HAQ0000TEST0001/{name}/set", b"46"))
+    commands = [c.args[0] for c in ha_client.on_command.call_args_list]
+    # only the battery type is read, so a retry works
+    assert [(c.function, c.register_no) for c in commands] == [(GrowattModbusFunction.READ_SINGLE_REGISTER, 39)]
+    assert "Not writing" in caplog.text
+
+
+def test_spf_battery_limits_follow_the_battery_type_in_discovery(ha_client):
+    cmps = ha_client._command_components("HAQ0000TEST0001", regs.KNOWN_SPF_REGISTERS)
+    soc = cmps["grobro_HAQ0000TEST0001_cmd_battery_cutoff_soc"]
+    voltage = cmps["grobro_HAQ0000TEST0001_cmd_battery_cutoff_voltage"]
+    battery_type = cmps["grobro_HAQ0000TEST0001_cmd_battery_type"]
+    assert soc["avty_mode"] == voltage["avty_mode"] == "all"
+    # the device and bridge availability stay part of it
+    assert [a["t"] for a in soc["avty"]][:2] == [
+        "homeassistant/grobro/HAQ0000TEST0001/availability",
+        "homeassistant/grobro/bridge/availability",
+    ]
+    condition = soc["avty"][2]
+    assert condition["t"] == battery_type["state_topic"] == "homeassistant/sensor/grobro/HAQ0000TEST0001/battery_type/get"
+    assert "available_if" not in soc
+    assert "command_topic" not in battery_type
+
+    assert condition["val_tpl"] == """{{ 'online' if value in ["Lithium"] else 'offline' }}"""
+    assert voltage["avty"][2]["val_tpl"] == """{{ 'online' if value in ["AGM", "Flooded", "User", "User 2"] else 'offline' }}"""
+
+
+def test_spf_battery_limit_conditions_name_an_existing_setting():
+    for name, reg in regs.KNOWN_SPF_REGISTERS.holding_registers.items():
+        condition = reg.homeassistant.available_if
+        if condition:
+            options = regs.KNOWN_SPF_REGISTERS.holding_registers[condition.key].growatt.data.enum_options
+            assert set(condition.values) <= set(options.values.values()), name
 
 
 @pytest.mark.parametrize(
@@ -204,7 +271,25 @@ def test_unsupported_holding_register_is_not_published():
         gc = grobro.Client(MQTTConfig(host="localhost", port=1883), MQTTConfig(host="forward", port=7006))
     gc.on_holding_register_input = MagicMock()
     message = MagicMock()
-    message.get_data.side_effect = lambda pos: b"\xff\xff" if pos.register_no == 83 else (b"\x00\x1e" if pos.register_no == 38 else None)
+    unsupported = (83, 37, 121)
+    message.get_data.side_effect = lambda pos: b"\xff\xff" if pos.register_no in unsupported else (b"\x00\x1e" if pos.register_no == 38 else None)
     gc._publish_holding_registers("HAQ0000TEST0001", regs.KNOWN_SPF_REGISTERS, message)
     names = {value.name: value.value for value in gc.on_holding_register_input.call_args.args[0].payload}
     assert names == {"ac_charge_current": 30}
+
+
+def test_spf_battery_settings_are_published_in_their_unit():
+    from grobro import grobro
+    with patch("paho.mqtt.client.Client", return_value=MagicMock()):
+        gc = grobro.Client(MQTTConfig(host="localhost", port=1883), MQTTConfig(host="forward", port=7006))
+    gc.on_holding_register_input = MagicMock()
+    raw = {39: 3, 37: 350, 82: 460, 123: 20}
+    message = MagicMock()
+    message.get_data.side_effect = lambda pos: struct.pack(">H", raw[pos.register_no]) if pos.register_no in raw else None
+    gc._publish_holding_registers("HAQ0000TEST0001", regs.KNOWN_SPF_REGISTERS, message)
+    values = {value.name: value.value for value in gc.on_holding_register_input.call_args.args[0].payload}
+    assert values["battery_type"] == "Lithium"
+    assert values["battery_to_grid_soc"] == pytest.approx(35.0)
+    # The same register as a voltage, Home Assistant shows only the entity matching the battery type
+    assert values["battery_cutoff_voltage"] == pytest.approx(46.0)
+    assert values["battery_feed_loss_soc"] == 20
