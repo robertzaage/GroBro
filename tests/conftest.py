@@ -18,3 +18,10 @@ def _reset_bat_count_cache():
     yield
     _MAX_BAT_CACHE.clear()
     _BAT_COUNT_UNKNOWN.clear()
+
+
+@pytest.fixture(autouse=True)
+def _no_time_sync_timer(monkeypatch):
+    """The 00:00/12:00 time sync is always scheduled, no real timer threads in tests."""
+    from unittest.mock import MagicMock
+    monkeypatch.setattr("grobro.ha.time_sync.Timer", MagicMock())

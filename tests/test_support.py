@@ -1,6 +1,7 @@
 """The anonymized support bundle."""
 
 import json
+import logging
 import os
 from pathlib import Path
 from unittest.mock import MagicMock, patch
@@ -167,14 +168,14 @@ def test_failed_write_keeps_state(monkeypatch):
     stats = BridgeStats()
     hc, _ = _clients(stats)
     monkeypatch.setattr("grobro.support.write_bundle", lambda bundle: None)
-    hc._handle_bridge_command("support_bundle")
+    hc._handle_bridge_command("button", "support_bundle")
     assert stats.last_support_bundle is None
 
 
 def test_unknown_bridge_command_is_ignored():
     stats = BridgeStats()
     hc, _ = _clients(stats)
-    hc._handle_bridge_command("other")
+    hc._handle_bridge_command("button", "other")
     assert stats.last_support_bundle is None
 
 
@@ -199,10 +200,56 @@ def test_noah_bundle_contains_no_serials(tmp_path):
 def test_bridge_ignores_other_platforms():
     stats = BridgeStats()
     hc, _ = _clients(stats)
-    with patch.object(hc, "_handle_bridge_command") as handler:
+    with patch("grobro.support.build_bundle") as build:
         hc._client.on_message(None, None, _msg("homeassistant/number/grobro/grobro_bridge/support_bundle/set", b"1"))
         hc._client.on_message(None, None, _msg("homeassistant/button/grobro/grobro_bridge/support_bundle/read", b"1"))
-    handler.assert_not_called()
+    build.assert_not_called()
+
+
+@pytest.fixture
+def console_handler():
+    """A console handler at ERROR like LOG_LEVEL=ERROR sets up, root and handlers restored afterwards."""
+    root = logging.getLogger()
+    saved = (root.level, root.handlers[:], support._console_level)
+    handler = logging.StreamHandler()
+    handler.setLevel(logging.ERROR)
+    root.handlers = [handler, support.LOG_RECORDER]
+    root.setLevel(logging.INFO)
+    support.init_console_level(logging.ERROR)
+    yield handler
+    root.setLevel(saved[0])
+    root.handlers = saved[1]
+    support.init_console_level(saved[2])
+
+
+def test_debug_logging_switch(console_handler):
+    stats = BridgeStats()
+    hc, _ = _clients(stats)
+    topic = "homeassistant/switch/grobro/grobro_bridge/debug_logging/set"
+
+    hc._client.on_message(None, None, _msg(topic, b"ON"))
+    assert console_handler.level == logging.DEBUG
+    assert support.debug_logging()
+    # Debug lines contain raw frames, the support bundle keeps INFO lines
+    assert support.LOG_RECORDER.level == logging.INFO
+    state = [c for c in hc._client.publish.call_args_list if c.args[0].endswith("grobro_bridge/state")][-1]
+    assert json.loads(state.args[1])["debug_logging"] == "ON"
+
+    hc._client.on_message(None, None, _msg(topic, b"OFF"))
+    assert console_handler.level == logging.ERROR
+    assert not support.debug_logging()
+
+
+def test_debug_logging_off_with_log_level_debug_falls_back_to_error(console_handler):
+    support.init_console_level(logging.DEBUG)
+    support.set_debug_logging(False)
+    assert console_handler.level == logging.ERROR
+
+
+def test_debug_logging_ignores_other_payloads(console_handler):
+    hc, _ = _clients(BridgeStats())
+    hc._client.on_message(None, None, _msg("homeassistant/switch/grobro/grobro_bridge/debug_logging/set", b"maybe"))
+    assert console_handler.level == logging.ERROR
 
 
 def test_serials_missing_from_the_state_are_masked_in_frames():

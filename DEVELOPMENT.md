@@ -127,12 +127,13 @@ broker, and the inverter communicates with the logger wirelessly. This means:
 | HA discovery | `grobro/ha/discovery.py` | Discovery payload: controls, sensors, device info, entity migration |
 | HA states | `grobro/ha/state.py` | Input and holding register values as states: enums, battery count, status sensor, glitch filter |
 | Value cache | `grobro/ha/value_cache.py` | `KEEP_LAST_VALUES` and the persisted battery count |
-| HA commands | `grobro/ha/commands.py` | Commands from HA, packed registers, config read sequencing, time sync |
+| HA commands | `grobro/ha/commands.py` | Commands from HA, packed registers, config read sequencing |
+| Time sync | `grobro/ha/time_sync.py` | `AUTO_TIME_SYNC`, the `Auto Time Sync` switch per device (`time_sync.json`), wake-up and 00:00/12:00 sync |
 | Firmware | `grobro/ha/firmware.py` | NOAH/NEXA firmware version composed like the ShinePhone app shows it |
 | Meter readings | `grobro/ha/meter.py` | `METER_TOPIC`: passes meter readings from MQTT to a NOAH or NEXA |
 | Update entity | `grobro/ha/update.py` | `UPDATE_CHECK`: notify-only update entity for container installs |
 | Health check | `grobro/health.py` | Health file written by the bridge loop, read by the Docker `HEALTHCHECK` |
-| GroBro device | `grobro/ha/bridge.py` | The GroBro device in HA: version, broker connection, seen devices, broker certificate, support bundle button |
+| GroBro device | `grobro/ha/bridge.py` | The GroBro device in HA: version, broker connection, seen devices, broker certificate, support bundle button, debug logging switch |
 | Detected devices | `grobro/detection.py` | Persists the devices identified behind unknown or generic dataloggers (`detected_devices.json`), loaded before the value cache |
 | Certificate check | `grobro/certcheck.py` | Expiry, chain and key type of the device broker certificate |
 | Statistics | `grobro/stats.py` | `BridgeStats`, shared by both clients: messages, decoding errors, last seen, recorded frames |

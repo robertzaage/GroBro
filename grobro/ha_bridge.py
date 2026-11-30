@@ -26,6 +26,7 @@ for _handler in _root.handlers:
     _handler.setLevel(_console_level)
 _root.setLevel(min(_console_level, logging.INFO))
 _root.addHandler(support.LOG_RECORDER)
+support.init_console_level(_console_level)
 LOG = logging.getLogger(__name__)
 
 # Configuration from environment variables

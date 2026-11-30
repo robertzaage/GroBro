@@ -80,6 +80,33 @@ class LogRecorder(logging.Handler):
 
 LOG_RECORDER = LogRecorder()
 
+# Console level from LOG_LEVEL, restored when the Debug Logging switch is turned off
+_console_level = logging.ERROR
+
+
+def init_console_level(level: int) -> None:
+    global _console_level
+    _console_level = level
+
+
+def debug_logging() -> bool:
+    return logging.getLogger().getEffectiveLevel() <= logging.DEBUG
+
+
+def set_debug_logging(on: bool) -> None:
+    """Switch the console log to DEBUG and back to LOG_LEVEL, or ERROR if that is DEBUG.
+
+    The support bundle keeps INFO lines: debug lines contain raw frames, whose serials and
+    network settings the anonymizer can't mask.
+    """
+    level = logging.DEBUG if on else (_console_level if _console_level > logging.DEBUG else logging.ERROR)
+    root = logging.getLogger()
+    for handler in root.handlers:
+        if handler is not LOG_RECORDER:
+            handler.setLevel(level)
+    root.setLevel(min(level, logging.INFO))
+    LOG.warning("Debug logging %s", "on" if on else "off")
+
 
 class Anonymizer:
     """Replaces serials by masked values of the same length, so frames keep their layout."""
