@@ -10,6 +10,7 @@ from threading import Timer
 
 from grobro import certcheck, settings, support, version
 from grobro.ha.base import ClientState
+from grobro.ha.time_sync import supports_time_sync
 from grobro.model.growatt_registers import INVERTER_SERIALS, get_device_type_name
 
 LOG = logging.getLogger(__name__)
@@ -189,6 +190,23 @@ class BridgeMixin(ClientState):
         hosts = [config.remote_ip or config.remote_url for config in list(self._config_cache.values())]
         return certcheck.devices_verify(hosts)
 
+    def _bundle_device_details(self) -> dict[str, dict]:
+        """Per device: datalogger firmware and model, last settings read and clock sync."""
+        details: dict[str, dict] = {}
+        devices = set(self._config_cache) | set(self._last_read_all) | set(self._last_time_sync)
+        for device_id in devices:
+            entry: dict = {
+                "last_read_all": support.iso(self._last_read_all.get(device_id)),
+                "last_time_sync": support.iso(self._last_time_sync.get(device_id)),
+            }
+            if supports_time_sync(device_id):
+                entry["auto_time_sync"] = self.auto_time_sync_enabled(device_id)
+            config = self._config_cache.get(device_id)
+            if config:
+                entry["datalogger"] = support.datalogger_details(config)
+            details[device_id] = entry
+        return details
+
     def _handle_bridge_command(self, cmd_type: str, cmd_name: str, payload: str = ""):
         if cmd_type == "switch" and cmd_name == "debug_logging":
             if payload in ("ON", "OFF"):
@@ -197,7 +215,9 @@ class BridgeMixin(ClientState):
             return
         if cmd_type != "button" or cmd_name != "support_bundle":
             return
-        bundle = support.build_bundle(self._stats, dict(self._last_states), dict(self._holding_values))
+        bundle = support.build_bundle(
+            self._stats, dict(self._last_states), dict(self._holding_values), self._bundle_device_details()
+        )
         path = support.write_bundle(bundle)
         if path:
             self._stats.last_support_bundle = path
