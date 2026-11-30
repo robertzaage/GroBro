@@ -95,7 +95,7 @@ def _bat_count_known(device_id: str) -> bool:
 
 
 def map_enum_value(reg, value):
-    """Wandelt ENUM-INT_MAP-Werte in Klartext um (falls vorhanden)."""
+    """Text of an ENUM value with an INT_MAP, the value itself if there is none."""
     try:
         data = getattr(reg.growatt, "data", None)
         if not data or getattr(data, "data_type", None) != "ENUM":
@@ -105,7 +105,7 @@ def map_enum_value(reg, value):
             return value
         return enum_opts.values.get(str(value), enum_opts.values.get(value, str(value)))
     except Exception as e:
-        LOG.warning("Enum mapping failed for %s=%s: %s", reg, value, e)
+        LOG.warning("Mapping value %s of %s failed: %s", value, reg, e)
         return value
 
 
@@ -352,7 +352,7 @@ class StateMixin(ClientState):
     """Publishes device values as Home Assistant states."""
 
     def publish_input_register(self, state: HomeAssistantInputRegister):
-        LOG.debug("HA: publish: %s", state)
+        LOG.debug("Publishing %s", state)
         device_id = state.device_id
         state = self._add_combined_firmware(state)
         prev_max_bat = _MAX_BAT_CACHE.get(device_id)
@@ -464,13 +464,13 @@ class StateMixin(ClientState):
 
     def publish_holding_register_input(self, ha_input: HomeAssistantHoldingRegisterInput):
         try:
-            LOG.debug("HA: publish: %s", ha_input)
+            LOG.debug("Publishing %s", ha_input)
             for value in ha_input.payload:
                 topic = f"{settings.HA_BASE_TOPIC}/{value.register_def.type}/grobro/{ha_input.device_id}/{value.name}/get"
                 self._holding_values[(ha_input.device_id, value.name)] = str(value.value)
                 self._client.publish(topic, value.value, retain=True)
         except Exception as e:
-            LOG.error(f"HA: publish msg: {e}")
+            LOG.error("Publishing the settings of %s failed: %s", ha_input.device_id, e)
 
     def _detect_neo_pv_count(self, device_id: str, payload: dict) -> None:
         if not (device_id.startswith("QMN") or device_id.startswith("PTQ") or device_id.startswith("VWQ")):
@@ -486,7 +486,7 @@ class StateMixin(ClientState):
 
         if pv > 0:
             if abs(pv - (p1 + p2 + p3 + p4)) < 10 and (p3 > 0 or p4 > 0):
-                LOG.info("Detected NEO 4-PV-input inverter: %s (Ppv=%s, sum4=%s)", device_id, pv, p1 + p2 + p3 + p4)
+                LOG.info("Detected a NEO with 4 PV inputs: %s (Ppv %s, PV1-4 %s)", device_id, pv, p1 + p2 + p3 + p4)
                 self._neo_pv_count[device_id] = 4
                 return
             if abs(pv - (p1 + p2)) < 10:

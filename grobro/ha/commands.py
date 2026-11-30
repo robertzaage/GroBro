@@ -115,7 +115,7 @@ class CommandsMixin(ClientState):
 
         known_registers = get_known_registers(device_id)
         if not known_registers:
-            LOG.info("Unknown device type: %s", device_id)
+            LOG.info("Unknown device type of %s", device_id)
             return
 
         if cmd_type == "switch" and cmd_name == SWITCH_NAME and action == "set":
@@ -265,7 +265,7 @@ class CommandsMixin(ClientState):
             )
         )
 
-        LOG.debug("Triggering read-after-write for Command %s register %s", cmd_name, pos.register_no)
+        LOG.debug("Reading back %s, register %s", cmd_name, pos.register_no)
         self._send_command(
             make_modbus_command(
                 device_id,
@@ -320,7 +320,7 @@ class CommandsMixin(ClientState):
                 current = self._holding_values.get((device_id, name))
                 if current is None:
                     LOG.warning(
-                        "Unknown value of %s for %s, reading register %s first. Please try again.",
+                        "Unknown value of %s for %s, reading register %s first, please try again",
                         name, device_id, register_no,
                     )
                     self._send_command(
@@ -331,7 +331,7 @@ class CommandsMixin(ClientState):
                     value = _to_register_value(other, other.homeassistant.type, current)
                 except ValueError:
                     LOG.error(
-                        "Invalid value %s of %s for %s, cannot change %s. Please set %s first.",
+                        "Invalid value %s of %s for %s, cannot change %s, set %s first",
                         current, name, device_id, cmd_name, name,
                     )
                     return None
@@ -370,11 +370,7 @@ class CommandsMixin(ClientState):
             if inflight != register_no:
                 return
 
-            LOG.warning(
-                "Config read timeout for %s register=%s",
-                device_id,
-                register_no,
-            )
+            LOG.warning("No answer from %s for config register %s", device_id, register_no)
 
             self._config_read_inflight.pop(device_id, None)
             self._config_read_timers.pop(device_id, None)
@@ -391,11 +387,7 @@ class CommandsMixin(ClientState):
             if inflight != register_no:
                 return
 
-            LOG.debug(
-                "Config read completed for %s register=%s",
-                device_id,
-                register_no,
-            )
+            LOG.debug("Config read of register %s of %s completed", register_no, device_id)
 
             timer = self._config_read_timers.pop(device_id, None)
             if timer:

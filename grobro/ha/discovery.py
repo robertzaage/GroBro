@@ -78,7 +78,8 @@ class DiscoveryMixin(ClientState):
     def _publish_device_discovery(self, device_id: str, effective_max_bat: int | None = None):
         known_registers = get_known_registers(device_id)
         if not known_registers:
-            LOG.info("Unable to publish unknown device type: %s", device_id)
+            # Runs for every message, the device side already logs unknown devices
+            LOG.debug("No discovery for %s, unknown device type", device_id)
             return
         if effective_max_bat is None:
             effective_max_bat = _resolve_max_bat(device_id)
@@ -446,14 +447,14 @@ class DiscoveryMixin(ClientState):
             config = model.DeviceConfig.from_file(config_path)
             if config:
                 self._config_cache[device_id] = config
-                LOG.info(f"Loaded cached config for {device_id} from file (fallback)")
+                LOG.info("Loaded the saved config of %s", device_id)
 
         # Fallback 2: save minimal config if it was neither in cache nor on disk
         if not config:
             config = model.DeviceConfig(serial_number=device_id)
             self._save_config(config, config_path)
             self._config_cache[device_id] = config
-            LOG.info(f"Saved minimal config for new device: {config}")
+            LOG.info("Saved a new config for %s", device_id)
 
         # Device Info for HA
         device_info: dict = {

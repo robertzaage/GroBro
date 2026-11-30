@@ -56,8 +56,8 @@ class MQTTConfig(BaseModel):
             if tls_ca_file and not os.path.isabs(tls_ca_file):
                 tls_ca_file = os.path.join(settings.CONFIG_DIR, tls_ca_file)
 
-        LOG.info(f"Loading MQTT configuration from environment (prefix: {prefix})")
-        LOG.info(f"MQTT Host: {username if username else 'anonymous'}{':***' if password else ''}@{host}:{port} (TLS: {use_tls})")
+        LOG.info("Loading the %s broker settings from the environment", prefix)
+        LOG.info("%s broker: %s%s@%s:%s, TLS %s", prefix, username or "anonymous", ":***" if password else "", host, port, use_tls)
 
         return MQTTConfig(
             host=host,

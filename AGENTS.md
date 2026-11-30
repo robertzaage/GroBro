@@ -61,6 +61,9 @@ MQTT output (discovery, states, commands), so an unexpected diff is a regression
 - Python 3.11+, line length 120, ruff rules `F`, `I`, `B`, `UP`.
 - Comments explain why, not what. Docstrings are short.
 - User-facing text (docs, entity names, log messages) is plain English, short sentences.
+- Log messages: `%s` arguments instead of f-strings, no prefixes, no closing period or `...`.
+  Errors read "<doing something> failed: <error>" and name the device or topic. INFO lines and
+  above go into the support bundle, so config values, hosts and raw frames are logged at DEBUG.
 - `CHANGELOG.md`: newest section on top, `### New Features` / `### Bug Fixes`, bullets start
   with `+ `, written as user-facing sentences, ending with ` (#issue)` if there is one.
 - Commit messages: one short subject line.

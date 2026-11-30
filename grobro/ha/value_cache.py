@@ -80,7 +80,7 @@ class ValueCacheMixin(ClientState):
                         data = json.load(f)
                     cached = data["values"]
                 except Exception as e:
-                    LOG.warning("Failed to load state cache %s: %s", fname, e)
+                    LOG.warning("Loading state cache %s failed: %s", fname, e)
                     continue
                 if isinstance(data.get("max_bat"), int):
                     _MAX_BAT_CACHE[device_id] = data["max_bat"]
@@ -190,7 +190,7 @@ class ValueCacheMixin(ClientState):
             os.replace(tmp_path, path)
             self._value_cache_dirty.discard(device_id)
         except Exception as e:
-            LOG.warning("Failed to persist state cache for %s: %s", device_id, e)
+            LOG.warning("Saving the state cache of %s failed: %s", device_id, e)
 
     def _publish_offline_values(self, device_id: str):
         """Drop live readings of a timed-out device to 0 and publish the result."""

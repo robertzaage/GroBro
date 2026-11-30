@@ -67,7 +67,7 @@ class Client(DiscoveryMixin, StateMixin, ValueCacheMixin, CommandsMixin, TimeSyn
         self._config_read_lock = Lock()
 
         # Setup target MQTT client for publishing
-        LOG.info(f"Connecting to HA broker at '{mqtt_config.host}:{mqtt_config.port}'")
+        LOG.info("Connecting to the Home Assistant broker at '%s:%s'", mqtt_config.host, mqtt_config.port)
 
         client_id_suffix = settings.MQTT_CLIENT_SUFFIX
         client_id = f"grobro-ha{('-' + client_id_suffix) if client_id_suffix else ''}"
@@ -114,7 +114,7 @@ class Client(DiscoveryMixin, StateMixin, ValueCacheMixin, CommandsMixin, TimeSyn
         try:
             os.makedirs(settings.CONFIG_DIR, exist_ok=True)
         except OSError as e:
-            LOG.warning("Cannot create config dir %s, persistence disabled: %s", settings.CONFIG_DIR, e)
+            LOG.warning("Creating the config dir %s failed, nothing is saved: %s", settings.CONFIG_DIR, e)
 
         # Detected devices first, the register maps decide what the value cache keeps
         detection.load()
@@ -148,7 +148,7 @@ class Client(DiscoveryMixin, StateMixin, ValueCacheMixin, CommandsMixin, TimeSyn
         try:
             self._client.publish(settings.BRIDGE_AVAILABILITY_TOPIC, "offline", retain=True).wait_for_publish(timeout=3)
         except (RuntimeError, ValueError) as e:
-            LOG.warning("Could not publish the offline state: %s", e)
+            LOG.warning("Publishing the offline state failed: %s", e)
         self._client.loop_stop()
         self._client.disconnect()
 
@@ -158,10 +158,10 @@ class Client(DiscoveryMixin, StateMixin, ValueCacheMixin, CommandsMixin, TimeSyn
         config_path = os.path.join(settings.CONFIG_DIR, f"config_{device_id}.json")
         existing_config = model.DeviceConfig.from_file(config_path)
         if existing_config is None or existing_config != config:
-            LOG.info(f"Saving updated config for {device_id}")
+            LOG.info("Saving the updated config of %s", device_id)
             self._save_config(config, config_path)
         else:
-            LOG.debug(f"No config change for {device_id}")
+            LOG.debug("No config change for %s", device_id)
         self._config_cache[device_id] = config
 
         if device_id in self._discovery_cache:
@@ -186,7 +186,7 @@ class Client(DiscoveryMixin, StateMixin, ValueCacheMixin, CommandsMixin, TimeSyn
         try:
             config.to_file(path)
         except OSError as e:
-            LOG.warning("Failed to persist config %s: %s", path, e)
+            LOG.warning("Saving config %s failed: %s", path, e)
 
     # ------------------- MQTT Callbacks -------------------
 
@@ -195,12 +195,15 @@ class Client(DiscoveryMixin, StateMixin, ValueCacheMixin, CommandsMixin, TimeSyn
         return self._connected
 
     def _on_disconnect(self, client, userdata, flags, reason_code, properties):
-        LOG.warning("Disconnected from HA MQTT server: %s", reason_code)
+        LOG.warning("Disconnected from the Home Assistant broker: %s", reason_code)
         self._connected = False
 
     def _on_connect(self, client, userdata, flags, reason_code, properties):
         self._connected = not getattr(reason_code, "is_failure", False)
-        LOG.info(f"Connected to HA MQTT server with result code {reason_code}")
+        if self._connected:
+            LOG.info("Connected to the Home Assistant broker")
+        else:
+            LOG.warning("Connecting to the Home Assistant broker failed: %s", reason_code)
         # A restarted broker may have lost the retained migration stubs, send them once more
         self._migrated_devices.clear()
         self._time_sync_state_sent.clear()
@@ -248,7 +251,7 @@ class Client(DiscoveryMixin, StateMixin, ValueCacheMixin, CommandsMixin, TimeSyn
 
     def _reset_device_timer(self, device_id: str):
         def set_device_unavailable(d_id: str):
-            LOG.warning("Device %s timed out. Mark it as unavailable.", d_id)
+            LOG.warning("No data from %s for %s seconds, marking it unavailable", d_id, settings.DEVICE_TIMEOUT)
             self._publish_offline_values(d_id)
             self._publish_availability(d_id, False)
 

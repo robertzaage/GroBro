@@ -63,7 +63,7 @@ def load() -> None:
     except FileNotFoundError:
         return
     except (OSError, ValueError) as e:
-        LOG.warning("Cannot read %s: %s", _path(), e)
+        LOG.warning("Reading %s failed: %s", _path(), e)
         return
     if not isinstance(devices, dict):
         return
@@ -94,4 +94,4 @@ def save_if_changed() -> None:
             os.replace(tmp, path)
             _saved = current
         except OSError as e:
-            LOG.warning("Failed to persist %s: %s", path, e)
+            LOG.warning("Saving %s failed: %s", path, e)

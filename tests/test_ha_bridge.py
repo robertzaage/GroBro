@@ -41,7 +41,7 @@ class TestModule:
                 import grobro.ha_bridge as mod
                 importlib.reload(mod)
                 captured = capsys.readouterr()
-                assert "Failed to setup logger" in captured.out
+                assert "Invalid LOG_LEVEL" in captured.out
 
     def test_config_from_env_source_prefix(self):
         import importlib

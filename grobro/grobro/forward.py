@@ -47,10 +47,10 @@ class CloudForwardMixin:
                     unscrambled = parser.unscramble(bytes(msg.payload))
                     msg_type = struct.unpack_from(">H", unscrambled, 6)[0]
                     if msg_type in CONFIG_WRITE_MESSAGE_TYPES:
-                        LOG.warning("Blocked config write from Growatt Cloud for %s", device_id)
+                        LOG.warning("Blocked a config write from the Growatt Cloud to %s", device_id)
                         return
                 except Exception as e:
-                    LOG.error("Failed to inspect message before forwarding: %s", e)
+                    LOG.error("Checking the message of %s before forwarding failed: %s", device_id, e)
                     return
 
             forward_client = self._connect_to_growatt_server(device_id)
@@ -61,29 +61,26 @@ class CloudForwardMixin:
                 retain=msg.retain,
             )
         except Exception as e:
-            LOG.error(f"Forwarding to Growatt Cloud failed: {e}")
+            LOG.error("Forwarding the message of %s to the Growatt Cloud failed: %s", device_id, e)
 
     def _on_message_forward_client(self, client, userdata, msg: MQTTMessage):
         from grobro.grobro.client import _extract_device_id, dump_message_binary
 
-        LOG.debug("Received Growatt forward message: %s: %s", msg.topic, msg.payload)
+        LOG.debug("Received from the Growatt Cloud on %s: %s", msg.topic, msg.payload)
         if settings.DUMP_MESSAGES:
             dump_message_binary(msg.topic, msg.payload)
         try:
             device_id = _extract_device_id(msg.topic)
 
             unscrambled = parser.unscramble(bytes(msg.payload))
-            LOG.debug("Received Growatt forward: %s %s", msg.topic, unscrambled.hex(" "))
+            LOG.debug("Unscrambled from the Growatt Cloud %s: %s", msg.topic, unscrambled.hex(" "))
 
             if not settings.GROWATT_CLOUD_ENABLED:
                 return
             if settings.GROWATT_CLOUD != "true" and device_id not in settings.GROWATT_CLOUD_FILTER:
-                LOG.debug(
-                    "Dropping Growatt message for device %s not in GROWATT_CLOUD filter",
-                    device_id,
-                )
+                LOG.debug("Dropping a Growatt Cloud message for %s, it isn't in GROWATT_CLOUD", device_id)
                 return
-            LOG.debug("Forwarding message from Growatt for client %s", device_id)
+            LOG.debug("Forwarding a Growatt Cloud message to %s", device_id)
             # We need to publish the messages from Growatt on the Topic
             # s/33/{deviceid}. Growatt sends them on Topic s/{deviceid}
             self._client.publish(
@@ -94,7 +91,7 @@ class CloudForwardMixin:
                 properties=MQTT_PROP_FORWARD_GROWATT,
             )
         except Exception as e:
-            LOG.error(f"Forwarding message: {e}")
+            LOG.error("Forwarding the Growatt Cloud message on %s failed: %s", msg.topic, e)
 
     def _connect_to_growatt_server(self, client_id):
         """Connect to the Growatt Cloud broker as the device, one connection per device."""

@@ -46,9 +46,7 @@ class Client(ConfigMixin, ModbusMixin, CloudForwardMixin):
     def __init__(self, grobro_mqtt: MQTTConfig, forward_mqtt: MQTTConfig, stats: BridgeStats | None = None):
         self._forward_clients: dict[str, mqtt.Client] = {}
         self._stats = stats or BridgeStats()
-        LOG.info(
-            f"Connecting to GroBro broker at '{grobro_mqtt.host}:{grobro_mqtt.port}'"
-        )
+        LOG.info("Connecting to the device broker at '%s:%s'", grobro_mqtt.host, grobro_mqtt.port)
         client_id_suffix = settings.MQTT_CLIENT_SUFFIX
         client_id = f"grobro-grobro{('-' + client_id_suffix) if client_id_suffix else ''}"
         self._type_code_requested: set[str] = set()
@@ -70,11 +68,11 @@ class Client(ConfigMixin, ModbusMixin, CloudForwardMixin):
         self._ptq_for_raq: dict[str, str] = {}
 
     def start(self):
-        LOG.info("GroBro: Start")
+        LOG.info("Starting the device broker connection")
         self._client.loop_start()
 
     def stop(self):
-        LOG.info("GroBro: Stop")
+        LOG.info("Stopping the device broker connection")
         self._client.loop_stop()
         self._client.disconnect()
         for client in self._forward_clients.values():
@@ -86,7 +84,7 @@ class Client(ConfigMixin, ModbusMixin, CloudForwardMixin):
         final_payload = append_crc(scrambled)
 
         topic = f"s/33/{cmd.device_id}"
-        LOG.debug("Send command: %s: %s: %s", type(cmd).__name__, topic, cmd)
+        LOG.debug("Sending %s on %s: %s", type(cmd).__name__, topic, cmd)
 
         result = self._client.publish(
             topic,
@@ -95,27 +93,31 @@ class Client(ConfigMixin, ModbusMixin, CloudForwardMixin):
         )
         status = result[0]
         if status != 0:
-            LOG.warning("Sending failed: %s", result)
+            LOG.warning("Sending to %s failed with code %s", topic, status)
 
 
     def _on_connect(self, client, userdata, flags, reason_code, properties):
-        LOG.info(f"Connected to GroBro MQTT server with result code {reason_code}")
-        self._stats.set_source_connected(not getattr(reason_code, "is_failure", False))
+        failed = getattr(reason_code, "is_failure", False)
+        if failed:
+            LOG.warning("Connecting to the device broker failed: %s", reason_code)
+        else:
+            LOG.info("Connected to the device broker")
+        self._stats.set_source_connected(not failed)
         self._client.subscribe("c/#")
 
     def _on_disconnect(self, client, userdata, flags, reason_code, properties):
-        LOG.warning("Disconnected from GroBro MQTT server: %s", reason_code)
+        LOG.warning("Disconnected from the device broker: %s", reason_code)
         self._stats.set_source_connected(False)
 
     def _on_message(self, client, userdata, msg: MQTTMessage):
         # check for forwarded messages and ignore them
         forwarded_for = get_property(msg, "forwarded-for")
         if forwarded_for and forwarded_for in ["ha", "growatt"]:
-            LOG.debug("Message forwarded from %s. Skipping...", forwarded_for)
+            LOG.debug("Skipping a message forwarded from %s", forwarded_for)
             return
 
         file = get_property(msg, "file")
-        LOG.debug("Received message (%s): %s: %s", file, msg.topic, msg.payload)
+        LOG.debug("Received %s (file %s): %s", msg.topic, file, msg.payload)
         if settings.DUMP_MESSAGES:
             dump_message_binary(msg.topic, msg.payload)
         device_id = None
@@ -125,7 +127,7 @@ class Client(ConfigMixin, ModbusMixin, CloudForwardMixin):
             self._forward_to_cloud(msg, device_id)
 
             unscrambled = parser.unscramble(bytes(msg.payload))
-            LOG.debug("Received: %s %s", msg.topic, unscrambled.hex(" "))
+            LOG.debug("Unscrambled %s: %s", msg.topic, unscrambled.hex(" "))
 
             # Read msg_type from both possible offsets
             msg_type_4 = struct.unpack_from(">H", unscrambled, 4)[0]
@@ -138,7 +140,7 @@ class Client(ConfigMixin, ModbusMixin, CloudForwardMixin):
                 self._handle_config_read_response(unscrambled)
             elif msg_type == 280:
                 cfg = parser.parse_config_ack(unscrambled)
-                LOG.info("Received config write response for %s reg=%s accepted", cfg["device_id"], cfg["register_no"])
+                LOG.info("%s accepted the write of config register %s", cfg["device_id"], cfg["register_no"])
             elif msg_type == 0x6F64:
                 self._handle_smart_meter(unscrambled)
             elif self._handle_noah_config(device_id, unscrambled):
@@ -148,16 +150,16 @@ class Client(ConfigMixin, ModbusMixin, CloudForwardMixin):
             elif not self._handle_modbus(device_id, unscrambled):
                 # NOAH: msg type 37 is the response when setting a register was successful,
                 # msg type 831 looks like published holding registers. Both aren't handled yet.
-                LOG.debug("Unknown msg_type %s: %s", msg_type, unscrambled.hex())
+                LOG.debug("Unknown message type %s from %s: %s", msg_type, device_id, unscrambled.hex())
         except Exception as e:
             self._stats.decode_error(device_id)
-            LOG.error(f"Processing message: {e}")
+            LOG.error("Processing the message of %s on %s failed: %s", device_id, msg.topic, e)
 
 
 # Ensure that the dump directory exists
 if settings.DUMP_MESSAGES and not os.path.exists(settings.DUMP_DIR):
     os.makedirs(settings.DUMP_DIR, exist_ok=True)
-    LOG.info(f"Dump directory created: {settings.DUMP_DIR}")
+    LOG.info("Created the dump directory %s", settings.DUMP_DIR)
 
 
 def dump_message_binary(topic, payload):
@@ -176,7 +178,7 @@ def dump_message_binary(topic, payload):
         with open(file_path, "wb") as f:
             f.write(payload)
     except Exception as e:
-        LOG.error(f"Failed to dump message for topic {topic}: {e}")
+        LOG.error("Dumping the message on %s failed: %s", topic, e)
 
 
 
