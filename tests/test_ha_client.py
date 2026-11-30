@@ -1744,10 +1744,15 @@ def test_nexa_pack_serial_registers():
 def test_config_message_fills_datalogger_settings(ha_client):
     from grobro.model.device_config import DeviceConfig
     ha_client._client.publish.reset_mock()
-    config = DeviceConfig(serial_number="QMN000ABC1D2E3FG", data_interval="5", remote_url="mqtt.example.com", password="secret")
+    config = DeviceConfig(
+        serial_number="QMN000ABC1D2E3FG", data_interval="5", remote_url="mqtt.example.com", password="secret",
+        wifi_signal="-064",
+    )
     ha_client.set_config("QMN000ABC1D2E3FG", config)
     published = {c.args[0]: c.args[1] for c in ha_client._client.publish.call_args_list}
-    assert published["homeassistant/config/grobro/QMN000ABC1D2E3FG/4/get"] == "5"
+    # Numbers come as text in the config message
+    assert published["homeassistant/config/grobro/QMN000ABC1D2E3FG/4/get"] == 5
+    assert published["homeassistant/config/grobro/QMN000ABC1D2E3FG/76/get"] == -64
     assert published["homeassistant/config/grobro/QMN000ABC1D2E3FG/19/get"] == "mqtt.example.com"
     assert "secret" not in published.values()
 

@@ -2183,7 +2183,7 @@ true
 ],
 [
 "homeassistant/device/ZGQ000SNAP00001/config",
-"@9e60f93761db",
+"@da843df12b87",
 true
 ],
 [
@@ -2523,7 +2523,7 @@ true
 ],
 [
 "homeassistant/device/ZGQ000SNAP00001/config",
-"@9e60f93761db",
+"@da843df12b87",
 true
 ],
 [
@@ -2653,7 +2653,17 @@ false
 "url": "https://github.com/robertzaage/GroBro"
 }
 },
-"@9e60f93761db": {
+"@c357c0de4a26": {
+"debug_logging": "OFF",
+"decode_errors": 0,
+"devices": 0,
+"last_support_bundle": null,
+"messages": 0,
+"source_connected": "OFF",
+"started": "1970-01-01T00:00:00+00:00",
+"version": "0.0.0-test"
+},
+"@da843df12b87": {
 "avty": [
 {
 "t": "homeassistant/grobro/ZGQ000SNAP00001/availability"
@@ -4101,7 +4111,7 @@ false
 "command_topic": "homeassistant/config/grobro/ZGQ000SNAP00001/31/set",
 "entity_category": "config",
 "icon": "mdi:clock-outline",
-"name": "System Time",
+"name": "Last Time Set",
 "platform": "text",
 "publish": true,
 "state_topic": "homeassistant/config/grobro/ZGQ000SNAP00001/31/get",
@@ -4167,16 +4177,6 @@ false
 "sw": "0.0.0-test",
 "url": "https://github.com/robertzaage/GroBro"
 }
-},
-"@c357c0de4a26": {
-"debug_logging": "OFF",
-"decode_errors": 0,
-"devices": 0,
-"last_support_bundle": null,
-"messages": 0,
-"source_connected": "OFF",
-"started": "1970-01-01T00:00:00+00:00",
-"version": "0.0.0-test"
 },
 "@e97200d6b410": {
 "AFCI_Status": "Waiting",

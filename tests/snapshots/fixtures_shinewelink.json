@@ -498,7 +498,7 @@ true
 ],
 [
 "homeassistant/device/RAQ0E8H042/config",
-"@b65662c68216",
+"@825819e5b503",
 true
 ],
 [
@@ -523,7 +523,7 @@ true
 ],
 [
 "homeassistant/config/grobro/RAQ0E8H042/18/get",
-"7006",
+7006,
 true
 ],
 [
@@ -1033,7 +1033,7 @@ true
 ],
 [
 "homeassistant/device/PTQ0TEST01/config",
-"@b571dd4b2c80",
+"@45ad9251f98a",
 true
 ],
 [
@@ -1180,7 +1180,7 @@ true
 "Warning_code": 0.0,
 "inv_start_delay_time": "<"
 },
-"@b571dd4b2c80": {
+"@45ad9251f98a": {
 "avty": [
 {
 "t": "homeassistant/grobro/PTQ0TEST01/availability"
@@ -1638,7 +1638,7 @@ true
 "command_topic": "homeassistant/config/grobro/PTQ0TEST01/31/set",
 "entity_category": "config",
 "icon": "mdi:clock-outline",
-"name": "System Time",
+"name": "Last Time Set",
 "platform": "text",
 "publish": true,
 "state_topic": "homeassistant/config/grobro/PTQ0TEST01/31/get",
@@ -1719,7 +1719,7 @@ true
 "url": "https://github.com/robertzaage/GroBro"
 }
 },
-"@b65662c68216": {
+"@825819e5b503": {
 "avty": [
 {
 "t": "homeassistant/grobro/RAQ0E8H042/availability"
@@ -2177,7 +2177,7 @@ true
 "command_topic": "homeassistant/config/grobro/RAQ0E8H042/31/set",
 "entity_category": "config",
 "icon": "mdi:clock-outline",
-"name": "System Time",
+"name": "Last Time Set",
 "platform": "text",
 "publish": true,
 "state_topic": "homeassistant/config/grobro/RAQ0E8H042/31/get",

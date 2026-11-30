@@ -1958,7 +1958,7 @@ true
 ],
 [
 "homeassistant/device/VWQ000SNAP00001/config",
-"@f6ec0fb50f0c",
+"@eae54afe8678",
 true
 ],
 [
@@ -2298,7 +2298,7 @@ true
 ],
 [
 "homeassistant/device/VWQ000SNAP00001/config",
-"@f6ec0fb50f0c",
+"@eae54afe8678",
 true
 ],
 [
@@ -2547,7 +2547,7 @@ false
 "Warning_code": 17.5,
 "inv_start_delay_time": "S076"
 },
-"@f6ec0fb50f0c": {
+"@eae54afe8678": {
 "avty": [
 {
 "t": "homeassistant/grobro/VWQ000SNAP00001/availability"
@@ -3982,7 +3982,7 @@ false
 "command_topic": "homeassistant/config/grobro/VWQ000SNAP00001/31/set",
 "entity_category": "config",
 "icon": "mdi:clock-outline",
-"name": "System Time",
+"name": "Last Time Set",
 "platform": "text",
 "publish": true,
 "state_topic": "homeassistant/config/grobro/VWQ000SNAP00001/31/get",

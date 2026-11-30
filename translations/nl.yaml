@@ -76,7 +76,7 @@ configuration:
     description: "GroBro synchroniseert de tijd van je apparaten wanneer een apparaat na een pauze weer verzendt, bijv. een NEO in de ochtend, en om 00:00 en 12:00 bij apparaten die wakker zijn. De schakelaar Auto Time Sync van een apparaat heeft voorrang. Standaard uitgeschakeld."
   READ_ALL_INTERVAL:
     name: READ_ALL_INTERVAL
-    description: "Leest alle instellingen van je apparaten elke opgegeven aantal minuten, zoals de knop Read All Values, zodat je bedieningselementen altijd de actuele waarden tonen. Elk apparaat wordt ook één keer kort na zijn eerste gegevens gelezen. 0 schakelt het uit, het minimum is 5. Standaard 0."
+    description: "Leest alle instellingen van je apparaten elke opgegeven aantal minuten, zoals de knop Read All Values, zodat je bedieningselementen altijd de actuele waarden tonen. Elk apparaat wordt ook één keer kort na zijn eerste gegevens gelezen. 0 schakelt het uit, het minimum is 5. Standaard 60."
   METER_TOPIC:
     name: METER_TOPIC
     description: "Optioneel. MQTT-topic op de Home Assistant-broker waar je meter het vermogen op de netaansluiting publiceert, bijv. van een Shelly of Tasmota. GroBro geeft het door aan de Smart Mode van een NOAH of NEXA, zonder automatisering. Experimenteel."

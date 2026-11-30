@@ -75,9 +75,10 @@ KEEP_BATTERY_POSITION = env_bool("KEEP_BATTERY_POSITION")
 KEEP_LAST_VALUES = env_bool("KEEP_LAST_VALUES")
 AUTO_TIME_SYNC = env_bool("AUTO_TIME_SYNC")
 # Read all holding and config registers of every device periodically, in minutes (0 = off).
+# Hourly by default: the reads are spaced, and without them the controls stay unknown.
 # Devices don't send their settings by themselves, without it they are only read on request.
 READ_ALL_MIN_INTERVAL = 5
-READ_ALL_INTERVAL = env_int("READ_ALL_INTERVAL", 0)
+READ_ALL_INTERVAL = env_int("READ_ALL_INTERVAL", 60)
 if 0 < READ_ALL_INTERVAL < READ_ALL_MIN_INTERVAL:
     READ_ALL_INTERVAL = READ_ALL_MIN_INTERVAL
 # Delay of the first read after a device sent its first values

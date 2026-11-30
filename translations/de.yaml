@@ -76,7 +76,7 @@ configuration:
     description: Wenn aktiviert, synchronisiert GroBro die Uhrzeit deiner Geräte, wenn ein Gerät nach einer Pause wieder sendet, z.B. ein NEO am Morgen, und um 00:00 und 12:00 Uhr bei Geräten, die wach sind. Der Schalter Auto Time Sync eines Geräts hat Vorrang. Standard ist deaktiviert.
   READ_ALL_INTERVAL:
     name: READ_ALL_INTERVAL
-    description: "Liest alle Einstellungen deiner Geräte im angegebenen Abstand in Minuten, wie der Button Read All Values, damit deine Steuerelemente immer die aktuellen Werte zeigen. Jedes Gerät wird außerdem einmal kurz nach seinen ersten Daten gelesen. 0 schaltet es aus, das Minimum ist 5. Standard ist 0."
+    description: "Liest alle Einstellungen deiner Geräte im angegebenen Abstand in Minuten, wie der Button Read All Values, damit deine Steuerelemente immer die aktuellen Werte zeigen. Jedes Gerät wird außerdem einmal kurz nach seinen ersten Daten gelesen. 0 schaltet es aus, das Minimum ist 5. Standard ist 60."
   METER_TOPIC:
     name: METER_TOPIC
     description: "Optional. MQTT-Topic auf dem Home-Assistant-Broker, auf dem dein Zähler die Leistung am Netzanschluss veröffentlicht, z.B. von einem Shelly oder Tasmota. GroBro gibt sie an den Smart Mode einer NOAH oder NEXA weiter, ohne Automatisierung. Experimentell."
