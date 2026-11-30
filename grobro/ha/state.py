@@ -95,7 +95,7 @@ def _bat_count_known(device_id: str) -> bool:
 
 
 def map_enum_value(reg, value):
-    """Wandelt ENUM-INT_MAP-Werte in Klartext um (falls vorhanden)."""
+    """Text of an ENUM value with an INT_MAP, the value itself if there is none."""
     try:
         data = getattr(reg.growatt, "data", None)
         if not data or getattr(data, "data_type", None) != "ENUM":
