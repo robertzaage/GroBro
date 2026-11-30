@@ -46,3 +46,11 @@ def test_no_broker_installed(monkeypatch, caplog):
     assert addon.mqtt_service() is None
     assert "Reading the MQTT broker of Home Assistant failed" in caplog.text
     assert "token" not in caplog.text
+
+
+def test_answer_without_the_data_envelope(monkeypatch):
+    monkeypatch.setenv("SUPERVISOR_TOKEN", "token")
+    body = {"addon": "core_mosquitto", "host": "core-mosquitto", "port": 1884, "ssl": True, "username": "u", "password": "p"}
+    monkeypatch.setattr(addon.urllib.request, "urlopen", lambda request, timeout: _Response(json.dumps(body).encode()))
+    config = addon.mqtt_service()
+    assert (config.host, config.port, config.use_tls) == ("core-mosquitto", 1884, True)

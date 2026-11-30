@@ -91,7 +91,6 @@ schema:
   METER_INVERT: bool
   KEEP_LAST_VALUES: bool
   DEVICE_BROKER: list(external|builtin)
-  DEVICE_BROKER_PORT: port?
   DEVICE_BROKER_CERT: str?
   DEVICE_BROKER_KEY: str?
   DEVICE_BROKER_ALLOW: str?

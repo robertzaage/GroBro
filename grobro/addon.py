@@ -28,9 +28,13 @@ def mqtt_service() -> MQTTConfig | None:
     request = urllib.request.Request(SERVICE_URL, headers={"Authorization": f"Bearer {token}"})
     try:
         with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
-            data = json.load(response).get("data") or {}
+            body = json.load(response)
     except (OSError, ValueError) as e:
         LOG.warning("Reading the MQTT broker of Home Assistant failed: %s", e)
+        return None
+    # The Supervisor wraps answers in {"result": "ok", "data": {...}}, the docs also show it bare
+    data = body.get("data") if isinstance(body, dict) and isinstance(body.get("data"), dict) else body
+    if not isinstance(data, dict):
         return None
     if not data.get("host"):
         return None

@@ -249,7 +249,7 @@ The container is configured via environment variables. The Home Assistant add-on
 | Variable | Required | Default | Description |
 |---|---|---|---|
 | `DEVICE_BROKER` | | `external` | `external`: your devices connect to Mosquitto or EMQX (`SOURCE_*`). `builtin`: GroBro opens the TLS port for your devices itself, experimental, see [above](#built-in-device-broker-experimental) |
-| `DEVICE_BROKER_PORT` | | `7006` | Port of the built-in device broker |
+| `DEVICE_BROKER_PORT` ⚙️ | | `7006` | Port of the built-in device broker. In the add-on it stays 7006, change the host port in the **Network** section instead |
 | `DEVICE_BROKER_CERT` | | | Certificate (PEM) of the built-in device broker. Empty: a self-signed certificate in `/config/device_broker`, enough for devices set to an IP address |
 | `DEVICE_BROKER_KEY` | | | Private key (PEM) for `DEVICE_BROKER_CERT` |
 | `DEVICE_BROKER_ALLOW` | | | Serials allowed to connect, comma separated. Empty: every device |

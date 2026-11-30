@@ -95,9 +95,6 @@ configuration:
   DEVICE_BROKER:
     name: DEVICE_BROKER
     description: "external: your devices connect to Mosquitto or EMQX (SOURCE_*). builtin: GroBro opens the TLS port for your devices itself, experimental. Also set a host port for 7006/tcp in the Network section. Default is external."
-  DEVICE_BROKER_PORT:
-    name: DEVICE_BROKER_PORT
-    description: "Port of the built-in device broker inside the add-on. Default is 7006."
   DEVICE_BROKER_CERT:
     name: DEVICE_BROKER_CERT
     description: "Certificate (PEM) of the built-in device broker, e.g. /ssl/fullchain.pem. Empty: GroBro creates a self-signed certificate, enough for devices set to an IP address."

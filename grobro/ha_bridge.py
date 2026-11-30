@@ -95,8 +95,15 @@ if __name__ == "__main__":
     if builtin or GROBRO_MQTT_CONFIG.use_tls:
         stats.certificate_check = True
     ha_client = ha.Client(HA_MQTT_CONFIG, stats=stats)
+    devices_verify = ha_client.devices_verify_certificate
+    if builtin and not settings.DEVICE_BROKER_CERT:
+        # GroBro's own self-signed certificate is meant for devices set to an IP address, no
+        # warning about it before the first device config tells where the devices point to
+        def devices_verify():
+            verify = ha_client.devices_verify_certificate()
+            return False if verify is None else verify
     if stats.certificate_check:
-        certificate_monitor = CertificateMonitor(broker_host, broker_port, stats, ha_client.devices_verify_certificate)
+        certificate_monitor = CertificateMonitor(broker_host, broker_port, stats, devices_verify)
     grobro_client = grobro.Client(GROBRO_MQTT_CONFIG, FORWARD_MQTT_CONFIG, stats=stats)
     # With the built-in broker, smart meter readings of NOAH and NEXA go to the Home Assistant broker
     grobro_client.set_external_publish(ha_client._client.publish)

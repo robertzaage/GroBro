@@ -30,14 +30,19 @@ def certificate_files() -> tuple[str, str]:
     if not (os.path.exists(cert) and os.path.exists(key)):
         os.makedirs(directory, exist_ok=True)
         LOG.info("Creating a self-signed certificate for the device broker in %s", directory)
-        subprocess.run(
-            [
-                "openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-sha256",
-                "-days", str(VALID_DAYS), "-subj", "/CN=GroBro device broker",
-                "-keyout", key, "-out", cert,
-            ],
-            check=True,
-            capture_output=True,
-        )
+        try:
+            subprocess.run(
+                [
+                    "openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-sha256",
+                    "-days", str(VALID_DAYS), "-subj", "/CN=GroBro device broker",
+                    "-keyout", key, "-out", cert,
+                ],
+                check=True,
+                capture_output=True,
+            )
+        except (OSError, subprocess.CalledProcessError) as e:
+            raise RuntimeError(
+                f"Creating the device broker certificate failed: {e}. Set DEVICE_BROKER_CERT and DEVICE_BROKER_KEY"
+            ) from e
         os.chmod(key, 0o600)
     return cert, key

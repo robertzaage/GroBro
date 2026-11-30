@@ -372,3 +372,20 @@ def test_cloud_forwarding_with_the_builtin_broker(monkeypatch):
         device.loop_stop()
     finally:
         gc.stop()
+
+
+def test_certificate_settings(monkeypatch, tmp_path):
+    from grobro.broker import certs
+
+    monkeypatch.setattr("grobro.settings.DEVICE_BROKER_CERT", "/ssl/fullchain.pem")
+    monkeypatch.setattr("grobro.settings.DEVICE_BROKER_KEY", "")
+    with pytest.raises(ValueError):
+        certs.certificate_files()
+    monkeypatch.setattr("grobro.settings.DEVICE_BROKER_KEY", "/ssl/privkey.pem")
+    assert certs.certificate_files() == ("/ssl/fullchain.pem", "/ssl/privkey.pem")
+
+    monkeypatch.setattr("grobro.settings.DEVICE_BROKER_CERT", "")
+    monkeypatch.setattr("grobro.settings.DEVICE_BROKER_KEY", "")
+    monkeypatch.setattr(certs.subprocess, "run", lambda *a, **k: (_ for _ in ()).throw(FileNotFoundError("openssl")))
+    with pytest.raises(RuntimeError, match="DEVICE_BROKER_CERT"):
+        certs.certificate_files()
