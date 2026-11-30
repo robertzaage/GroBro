@@ -1142,7 +1142,18 @@ class TestEdgeCases:
                 c = Client(MQTTConfig(host="localhost", port=1883))
                 caplog.set_level("DEBUG")
                 c._on_connect(None, None, None, 0, None)
-                assert "Connected to HA MQTT server" in caplog.text
+                assert "Connected to the Home Assistant broker" in caplog.text
+
+    def test_on_connect_logs_a_refused_login_as_warning(self, caplog):
+        with patch("grobro.ha.client.mqtt.Client"):
+            with patch("grobro.ha.client.os.listdir", return_value=[]):
+                c = Client(MQTTConfig(host="localhost", port=1883))
+                caplog.set_level("INFO")
+                refused = MagicMock(is_failure=True, __str__=lambda self: "Not authorized")
+                c._on_connect(None, None, None, refused, None)
+                warning = [r for r in caplog.records if r.levelname == "WARNING"]
+                assert [r.getMessage() for r in warning] == ["Connecting to the Home Assistant broker failed: Not authorized"]
+                assert "Connected to the" not in caplog.text
 
     def test_on_connect_subscribes_command_topics(self):
         with patch("grobro.ha.client.mqtt.Client") as mqtt_client:

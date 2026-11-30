@@ -88,8 +88,9 @@ class DeviceConfig(BaseModel):
         try:
             with open(file_path) as f:
                 data = json.load(f)
-                LOG.debug(f"Loaded {data}")
+                # Not the data itself, it contains the datalogger password and network settings
+                LOG.debug("Loaded config %s", file_path)
                 return DeviceConfig(**data)
         except Exception as e:
-            LOG.error(f"Failed to load config {file_path}: {e}")
+            LOG.error("Loading config %s failed: %s", file_path, e)
             return None

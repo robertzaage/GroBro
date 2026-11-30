@@ -18,7 +18,7 @@ try:
     logging.basicConfig(level=settings.LOG_LEVEL, format=support.LOG_FORMAT)
 except (TypeError, ValueError) as e:
     logging.basicConfig(level=logging.ERROR, format=support.LOG_FORMAT)
-    print(f"Failed to setup logger {e} USING DEFAULT LOG Level(Error)")
+    print(f"Invalid LOG_LEVEL {settings.LOG_LEVEL}, using ERROR: {e}")
 # The support bundle keeps the last INFO lines, even when the console only shows errors
 _root = logging.getLogger()
 _console_level = _root.level
@@ -63,7 +63,7 @@ class SignalHandler:
         """
         Handles signal by setting RUNNING to false.
         """
-        LOG.info("Signal received, shutting down...")
+        LOG.info("Signal received, shutting down")
         self._running = False
 
     @property
@@ -119,4 +119,4 @@ if __name__ == "__main__":
             certificate_monitor.stop()
         ha_client.stop()
         grobro_client.stop()
-        LOG.info("Stopped both clients. Exiting...")
+        LOG.info("Stopped both clients, exiting")

@@ -119,6 +119,15 @@ class TestClientLifecycle:
         client._client.on_connect(None, None, None, 0, None)
         client._client.subscribe.assert_called_once_with("c/#")
 
+    def test_on_connect_logs_a_refused_login_as_warning(self, client, caplog):
+        caplog.set_level("INFO")
+        refused = MagicMock(is_failure=True, __str__=lambda self: "Not authorized")
+        client._client.on_connect(None, None, None, refused, None)
+        assert [r.getMessage() for r in caplog.records if r.levelname == "WARNING"] == [
+            "Connecting to the device broker failed: Not authorized"
+        ]
+        assert "Connected to the" not in caplog.text
+
 
 class TestClientSend:
     def test_send_command(self, client):
@@ -183,6 +192,18 @@ class TestClientOnMessage:
         client.on_config_read_response.assert_called_once_with(
             "QMN000ABC1D2E3FG", 4, 5
         )
+
+    def test_config_values_stay_out_of_info_lines(self, client, caplog):
+        """INFO lines go into the support bundle, a broker hostname set on the device must not."""
+        caplog.set_level("INFO")
+        client.send_config_message("QMN000ABC1D2E3FG", 19, "home.dyndns.example")
+        data = (Path(DATA_DIR) / "NeoConfigReadResponse_337.bin").read_bytes()
+        client._client.on_message(None, None, _msg("c/33/QMN000ABC1D2E3FG", data))
+        info = [r.getMessage() for r in caplog.records if r.levelno >= 20]
+        assert "Writing config register 19 of QMN000ABC1D2E3FG" in info
+        assert "Read config register 4 of QMN000ABC1D2E3FG" in info
+        assert not any("dyndns" in line for line in info)
+        assert not any(line.endswith(": 5") for line in info)
 
     def test_config_write_ack_280(self, client):
         data = (Path(DATA_DIR) / "NeoConfigWriteAck_DataInterval.bin").read_bytes()

@@ -74,7 +74,7 @@ class ModbusMixin(DeviceClientState):
         self._stats.frames.record(modbus_device_id, unscrambled)
         known_registers = self._identify_device(modbus_device_id, modbus_message)
         if not known_registers:
-            LOG.info("Modbus message from unknown device type: %s", device_id)
+            LOG.info("Unknown device type of %s", device_id)
             self._request_device_type_code(modbus_device_id)
             return True
 
@@ -156,7 +156,7 @@ class ModbusMixin(DeviceClientState):
             # wattage, which spoils the HA statistics. Nobody runs a balcony plant with more
             # than a million watts peak, so such messages are dropped.
             if name == "Ppv" and value > 1000000:
-                LOG.debug("Dropping bad payload: %s", device_id)
+                LOG.debug("Dropping an unreadable message of %s", device_id)
                 return
             state.payload[name] = value
         self._deliver(self.on_input_register, state)

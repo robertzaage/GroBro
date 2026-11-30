@@ -1,4 +1,5 @@
 ### Bug Fixes
++ Log messages are uniform and name the device or topic. A refused broker login shows as a warning instead of "Connected", and config values like the broker hostname of a datalogger no longer end up in the support bundle
 + The `Power factor` sensor of NEO, MOD and TL-XH inverters gets its new settings from 3.2.0. Home Assistant rejected them because of an empty icon and kept the old ones
 + `Read All Values` sends its reads one per second instead of all at once. Dataloggers like the one of the SPF answered only a few of them, so many controls stayed `unknown`
 + GroBro no longer resends the migration stubs for the old per-entity discovery with every message of a device. They are retained, so they now go out once per device and connection. Before, a NEO sending every second put about 200 extra messages per second on the broker

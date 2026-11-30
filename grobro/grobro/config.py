@@ -40,7 +40,7 @@ class ConfigMixin(DeviceClientState):
         final_payload = append_crc(scramble(msg))
         topic = f"s/33/{device_id}"
 
-        LOG.info(f"Sending config read to {device_id} register={register_no}")
+        LOG.info("Reading config register %s of %s", register_no, device_id)
         self._client.publish(topic, final_payload, properties=MQTT_PROP_FORWARD_HA)
 
 
@@ -76,7 +76,9 @@ class ConfigMixin(DeviceClientState):
         final_payload = append_crc(scrambled)
 
         topic = f"s/33/{device_id}"
-        LOG.info(f"Sending config message to {device_id} register={register_no} value={value}")
+        # The value stays out of INFO, the support bundle keeps those lines (hostnames, IPs)
+        LOG.info("Writing config register %s of %s", register_no, device_id)
+        LOG.debug("Value for config register %s of %s: %s", register_no, device_id, value)
 
         self._client.publish(
             topic,
@@ -109,12 +111,9 @@ class ConfigMixin(DeviceClientState):
     def _handle_config_read_response(self, unscrambled: bytes):
         """Config read response (msg type 281)."""
         cfg = parser.parse_config_message(unscrambled)
-        LOG.info(
-            "Received config read response for %s reg=%s value=%s",
-            cfg["device_id"],
-            cfg["register_no"],
-            cfg["value"],
-        )
+        # The value stays out of INFO, the support bundle keeps those lines (hostnames, IPs)
+        LOG.info("Read config register %s of %s", cfg["register_no"], cfg["device_id"])
+        LOG.debug("Config register %s of %s: %s", cfg["register_no"], cfg["device_id"], cfg["value"])
 
         value = cfg["value"]
 
@@ -128,12 +127,7 @@ class ConfigMixin(DeviceClientState):
                             value = int(value)
                         break
         except Exception as e:
-            LOG.debug(
-                "Failed to cast config value for %s reg=%s: %s",
-                cfg["device_id"],
-                cfg["register_no"],
-                e,
-            )
+            LOG.debug("Config register %s of %s has an unexpected value: %s", cfg["register_no"], cfg["device_id"], e)
 
         if self.on_config_read_response:
             self._deliver(self.on_config_read_response, cfg["device_id"], cfg["register_no"], value)
@@ -141,7 +135,7 @@ class ConfigMixin(DeviceClientState):
     def _handle_smart_meter(self, unscrambled: bytes):
         """Smart meter readings (EcoTracker, Shelly etc.) reported by NOAH and NEXA (msg type 0x6F64)."""
         smart_meter = parser.parse_noah_6f64(unscrambled)
-        LOG.debug("Smart Meter data for %s: %s", smart_meter["device_id"], smart_meter["data"])
+        LOG.debug("Smart meter data of %s: %s", smart_meter["device_id"], smart_meter["data"])
         topic = f"{settings.HA_BASE_TOPIC}/sensor/grobro/{smart_meter['device_id']}/smart_meter/state"
         self._client.publish(topic, smart_meter["data"], retain=settings.PUBLISH_SENSORS_RETAINED)
 
@@ -155,6 +149,6 @@ class ConfigMixin(DeviceClientState):
         config = noah_msg.get("config")
         if not (config and config.serial_number):
             return False
-        LOG.info("Received config for %s (sw_version=%s)", config.serial_number, config.sw_version or "?")
+        LOG.info("Received the config of %s, firmware %s", config.serial_number, config.sw_version or "unknown")
         self._deliver(self.on_config, device_id, config)
         return True
