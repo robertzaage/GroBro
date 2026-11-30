@@ -1768,3 +1768,16 @@ def test_battery_slots_survive_a_restart(mock_mqtt, _tmp_config_dir):
     client._load_value_cache(["state_cache_0HVR000TEST0257.json"])
     assert _BAT_SLOTS["0HVR000TEST0257"] == {"0PVP000PACKA001": 2, "0PVP000PACKB002": 3}
     _BAT_SLOTS.clear()
+
+
+def test_readback_waits_after_a_write(monkeypatch):
+    """SPF dataloggers handle one request at a time, the read-back must not follow the write at once (#241)."""
+    from grobro.ha import commands
+
+    timers = []
+    monkeypatch.setattr(commands, "Timer", lambda delay, fn, args: timers.append((delay, fn, args)) or MagicMock())
+    send = MagicMock()
+    commands.start_readback_timer(send, "read")
+    (delay, fn, args), = timers
+    assert delay == commands.READBACK_DELAY >= 2
+    assert fn is send and args == (["read"],)

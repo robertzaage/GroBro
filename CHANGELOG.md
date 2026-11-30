@@ -9,6 +9,8 @@
 + An `Auto Time Sync` switch on every device. `AUTO_TIME_SYNC` is now the default, the switch of a device overrides it and is kept across restarts. The sync at 00:00 and 12:00 skips devices that are asleep, like a NEO at night, they get the time when they wake up
 
 ### Bug Fixes
++ GroBro reads a register back about 3 seconds after writing it, not right away. SPF dataloggers handle one request at a time and missed the write (#241)
++ The SPF `Battery charge energy today/total` sensors are hidden by default, an SPF 6000 ES PLUS sends other values in these registers. The Energy dashboard guide explains the alternative (#241)
 + Serials inside messages are cleaned of stray bytes like the ones in their topic, so they can't end up in topics and file names (ShineWeLink)
 + `Wi-Fi Signal Strength` and `Update Interval` from the config message of a device are numbers, e.g. `-64` instead of `-064`
 + `System Time` is now called `Last Time Set`, it shows the time last set on the device, not its running clock. Existing entity IDs stay the same

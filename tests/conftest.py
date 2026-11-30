@@ -21,6 +21,14 @@ def _reset_bat_count_cache():
 
 
 @pytest.fixture(autouse=True)
+def _immediate_readback(monkeypatch):
+    """The read-back after a write waits READBACK_DELAY, tests see it right away."""
+    from grobro.ha.commands import CommandsMixin
+
+    monkeypatch.setattr(CommandsMixin, "_schedule_readback", lambda self, command: self._send_command(command))
+
+
+@pytest.fixture(autouse=True)
 def _no_read_all_interval(monkeypatch):
     """READ_ALL_INTERVAL is on by default, no reads and timer threads unless a test turns it on."""
     monkeypatch.setattr("grobro.settings.READ_ALL_INTERVAL", 0)

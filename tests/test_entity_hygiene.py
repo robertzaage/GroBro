@@ -11,13 +11,15 @@ MAPS = {
 }
 # Hidden entities must never be what people use for the Energy dashboard or automations
 ALWAYS_VISIBLE_DEVICE_CLASSES = {"power", "energy", "battery"}
+# Hidden on purpose: wrong on at least one model, see the note in their map
+KNOWN_UNRELIABLE = {"spf.Battery_Charge_Today", "spf.Battery_Charge_Total"}
 
 
 @pytest.mark.parametrize("family", MAPS)
 def test_important_entities_stay_visible(family):
     for name, reg in MAPS[family].input_registers.items():
         ha = reg.homeassistant
-        if ha.enabled_by_default:
+        if ha.enabled_by_default or f"{family}.{name}" in KNOWN_UNRELIABLE:
             continue
         assert ha.device_class not in ALWAYS_VISIBLE_DEVICE_CLASSES, f"{family}.{name}"
         assert ha.state_class not in ("total", "total_increasing"), f"{family}.{name}"
