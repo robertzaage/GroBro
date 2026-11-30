@@ -336,3 +336,39 @@ def test_grobro_with_the_builtin_broker(monkeypatch, tmp_path):
     finally:
         gc.stop()
     assert not stats.source_connected
+
+
+def test_cloud_forwarding_with_the_builtin_broker(monkeypatch):
+    """Device messages go to the Growatt Cloud, its answers back to the device."""
+    from unittest.mock import MagicMock
+
+    from grobro import grobro
+    from grobro.model.mqtt_config import MQTTConfig
+
+    monkeypatch.setattr("grobro.settings.DEVICE_BROKER", "builtin")
+    monkeypatch.setattr("grobro.settings.DEVICE_BROKER_PORT", 0)
+    monkeypatch.setattr("grobro.settings.GROWATT_CLOUD", "true")
+    monkeypatch.setattr("grobro.settings.GROWATT_CLOUD_ENABLED", True)
+    gc = grobro.Client(MQTTConfig(host="unused", port=1), MQTTConfig(host="forward", port=7006))
+    cloud = MagicMock()
+    gc._connect_to_growatt_server = MagicMock(return_value=cloud)
+    gc.start()
+    try:
+        broker = gc._client.broker
+        device = _paho(broker)
+        device.subscribe(f"s/33/{SERIAL}")
+        assert wait_for(lambda: broker.connected_devices() == [SERIAL])
+
+        frame = (Path(__file__).parent / "model" / "data" / "NeoInputRegister.bin").read_bytes()
+        device.publish(f"c/33/{SERIAL}", frame)
+        assert wait_for(lambda: cloud.publish.called)
+        assert cloud.publish.call_args.args[0] == f"c/33/{SERIAL}"
+
+        time.sleep(0.1)
+        answer = MagicMock(topic=f"s/{SERIAL}", payload=frame, qos=0, retain=False)
+        gc._on_message_forward_client(None, None, answer)
+        assert wait_for(lambda: device.messages == [(f"s/33/{SERIAL}", frame)])
+        device.disconnect()
+        device.loop_stop()
+    finally:
+        gc.stop()
