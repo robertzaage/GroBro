@@ -16,7 +16,7 @@ configuration:
     description: Password for the source MQTT broker
   TARGET_MQTT_HOST:
     name: TARGET_MQTT_HOST
-    description: Hostname or IP of the target MQTT broker (for Home Assistant)
+    description: "Hostname or IP of the target MQTT broker (for Home Assistant). Empty: the MQTT broker of Home Assistant (e.g. the Mosquitto add-on), port and login then come from Home Assistant."
   TARGET_MQTT_PORT:
     name: TARGET_MQTT_PORT
     description: Port number of the target MQTT broker
@@ -92,3 +92,15 @@ configuration:
   KEEP_LAST_VALUES:
     name: KEEP_LAST_VALUES
     description: When enabled, values missing from a device's data (e.g. a disconnected battery) keep their last known value instead of showing "unknown", and state-like values such as SoC and status are restored after a restart. Live readings like power drop to 0 when the device stops reporting and are not restored after a restart. Absent temperature sensors show "unknown". Default is false.
+  DEVICE_BROKER:
+    name: DEVICE_BROKER
+    description: "external: your devices connect to Mosquitto or EMQX (SOURCE_*). builtin: GroBro opens the TLS port for your devices itself. Also set a host port for 7006/tcp in the Network section. Default is external."
+  DEVICE_BROKER_CERT:
+    name: DEVICE_BROKER_CERT
+    description: "Certificate (PEM) of the built-in device broker, e.g. /ssl/fullchain.pem. Empty: GroBro creates a self-signed certificate, enough for devices set to an IP address."
+  DEVICE_BROKER_KEY:
+    name: DEVICE_BROKER_KEY
+    description: "Private key (PEM) for DEVICE_BROKER_CERT, e.g. /ssl/privkey.pem."
+  DEVICE_BROKER_ALLOW:
+    name: DEVICE_BROKER_ALLOW
+    description: "Serials of the devices allowed to connect to the built-in device broker, comma separated. Empty: every device."

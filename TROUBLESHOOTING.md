@@ -43,6 +43,16 @@ Some dataloggers (e.g. ShineWeLink, the ShineWiFi-X of MOD inverters, MIN TL-XH)
 
 In this case use [EMQX](https://github.com/emqx/emqx) as source broker on the TLS port. Since EMQX 6.3 it checks this too, so turn off its strict mode, at best only for the zone of the device listener (`mqtt.strict_mode = false`, see the [EMQX docs](https://docs.emqx.com/en/emqx/latest/configuration/mqtt.html)). Use its TLS listener, the plain listener rejects the connection with `invalid_proto_name`.
 
+Or use the [built-in device broker](CONFIGURATION.md#built-in-device-broker) of GroBro (`DEVICE_BROKER=builtin`), it accepts these dataloggers.
+
+## Device doesn't connect to the built-in device broker
+
+- The GroBro log shows `Device broker listening on port 7006` after the start and `Device <serial> connected to the device broker` when a device logs in.
+- Add-on: the port is only reachable with a host port for `7006/tcp` in the **Network** section. Container: publish it, e.g. `-p 7006:7006`. Use that host port on your device.
+- Nothing else may listen on that host port, e.g. a TLS listener of the Mosquitto add-on.
+- Devices set to a hostname reject the self-signed certificate of GroBro, use their IP address or set `DEVICE_BROKER_CERT` and `DEVICE_BROKER_KEY`, see [Certificates](CERTIFICATES.md).
+- With `DEVICE_BROKER_ALLOW`, only the serials listed there get in. The log shows `refused <serial>` for the others.
+
 ## Discovery and telemetry
 
 Once both bridge logins work, verify a real device connects to the source broker, publishes messages, and GroBro decodes them. The GroBro device in Home Assistant shows the source broker connection and lists every device it received messages from, with its decoding errors. Then check MQTT discovery and sensor values in Home Assistant. Controls stay empty until the settings were read, see [Controls without a value](HOME_ASSISTANT.md#controls-without-a-value). The `DEVICE_TIMEOUT` option enables offline tracking when greater than zero; tune it to the reporting interval. Do not interpret unavailable power as measured zero unless the device actually reports it.

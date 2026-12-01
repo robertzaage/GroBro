@@ -40,6 +40,7 @@ All values and controls per device are listed in the [register maps](https://rob
 - Works without the Growatt Cloud, optionally forwards to it so the ShinePhone app keeps working
 - Runs as Home Assistant add-on or as container
 - No domain or open port needed: with the IP address of your broker, a self-signed certificate is enough
+- Optional built-in device broker: GroBro opens the TLS port for your devices itself, no Mosquitto or EMQX setup for them, and it accepts the dataloggers Mosquitto drops
 - Optional TLS certificate verification for the MQTT connections
 
 **Home Assistant**
@@ -51,7 +52,7 @@ All values and controls per device are listed in the [register maps](https://rob
 
 **Control**
 - Output power, charge and discharge limits, time slots, export limit, the inverter power switch and more. Battery controls for TL-XH, MOD, SPH and SPF are experimental
-- Reads all settings periodically if you like, so controls always show the current value
+- Reads all settings every hour, so controls always show the current value
 - Optional automatic clock sync, so daily energy also resets without the Growatt Cloud. It can be switched per device
 - Blueprints for zero export, smart meter readings and fault notifications, and dashboard examples
 - Smart Mode of NOAH and NEXA with the meter you already have: straight from MQTT (e.g. Shelly, Tasmota) or from Home Assistant (experimental)
@@ -70,9 +71,9 @@ Example of a Growatt NEO 800M-X sending its data to Home Assistant:
 
 ## Setup Instructions
 
-1. Set up an MQTT broker **with TLS** (Mosquitto, or EMQX for dataloggers Mosquitto rejects). If your devices use its IP address, a self-signed certificate is enough
+1. Set up an MQTT broker **with TLS** for your devices (Mosquitto, or EMQX for dataloggers Mosquitto rejects). If your devices use its IP address, a self-signed certificate is enough. Or let GroBro open the port itself with the [built-in device broker](https://github.com/robertzaage/GroBro/blob/main/CONFIGURATION.md#built-in-device-broker)
 2. Configure your Growatt device to send its data to this broker
-3. Run GroBro as Home Assistant add-on or container
+3. Run GroBro as Home Assistant add-on or container. Home Assistant itself needs its MQTT broker as usual, e.g. the Mosquitto add-on
 
 See the [Configuration Guide](https://github.com/robertzaage/GroBro/blob/main/CONFIGURATION.md) for details and a [diagram of the whole setup](https://github.com/robertzaage/GroBro/blob/main/CONFIGURATION.md#how-it-fits-together).
 
@@ -99,7 +100,7 @@ The add-on runs on 64-bit systems (`aarch64`, `amd64`), like Home Assistant itse
 
 2. Refresh your add-ons in your `Add-On Store` and search for `GroBro`
 3. Click the `Install` button to install the add-on
-4. Configure the `GroBro` add-on with your source and target MQTT brokers
+4. Configure the `GroBro` add-on with the broker your devices connect to, or the [built-in device broker](https://github.com/robertzaage/GroBro/blob/main/CONFIGURATION.md#built-in-device-broker). Leave `TARGET_MQTT_HOST` empty to use the MQTT broker of Home Assistant
 5. Start the `GroBro` add-on
 6. Check the logs of the `GroBro` add-on to see it in action
 

@@ -177,6 +177,27 @@ class TestBridgeDevice:
         assert devices["VWQ0000000001"]["inverter_serial"] == "XHL0000001"
         assert devices["VWQ0000000001"]["decode_errors"] == 1
 
+    def test_connection_state_with_the_builtin_broker(self, ha_client, stats):
+        stats.message_received("QMN000000000000")
+        stats.device_broker_info = lambda: {
+            "QMN000000000000": {"connected": False, "connected_since": 1.0, "last_disconnect": 2.0},
+            # logged in, but nothing sent yet
+            "RAQ0000000001": {"connected": True, "connected_since": 1_764_576_000.0},
+        }
+        ha_client._publish_bridge_state()
+        devices = json.loads(_published(ha_client, "homeassistant/grobro/grobro_bridge/devices")[0])
+        assert devices["QMN000000000000"]["connected"] is False
+        assert devices["QMN000000000000"]["connected_since"] is None
+        assert devices["RAQ0000000001"]["connected"] is True
+        assert devices["RAQ0000000001"]["connected_since"].startswith("2025-12-01")
+        assert devices["RAQ0000000001"]["messages"] == 0
+
+    def test_no_connection_state_with_an_external_broker(self, ha_client, stats):
+        stats.message_received("QMN000000000000")
+        ha_client._publish_bridge_state()
+        devices = json.loads(_published(ha_client, "homeassistant/grobro/grobro_bridge/devices")[0])
+        assert "connected" not in devices["QMN000000000000"]
+
     def test_republished_after_ha_restart(self, ha_client):
         ha_client._client.on_message(None, None, _msg("homeassistant/status", b"online"))
         _published(ha_client, "homeassistant/device/grobro_bridge/config")

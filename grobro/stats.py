@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import time
+from collections.abc import Callable
 from threading import Lock
 
 from grobro.support import FrameRecorder
@@ -22,6 +23,8 @@ class BridgeStats:
         self.frames = FrameRecorder()
         # Modbus frames the Growatt Cloud sent to the devices, to see what it changes (#194)
         self.cloud_frames = FrameRecorder()
+        # Per device what the built-in device broker saw, set by its transport (DEVICE_BROKER=builtin)
+        self.device_broker_info: Callable[[], dict[str, dict]] | None = None
         self.last_support_bundle: str | None = None
         # TLS certificate of the device broker, see certcheck.py. None: not checked (no TLS)
         self.certificate_check = False

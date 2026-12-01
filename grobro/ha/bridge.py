@@ -166,7 +166,11 @@ class BridgeMixin(ClientState):
             "debug_logging": "ON" if support.debug_logging() else "OFF",
         }
         attributes = {}
-        for device_id, info in sorted(devices.items()):
+        # With the built-in device broker: whether a device is logged in right now, also one
+        # that is connected but sends nothing
+        broker_info = stats.device_broker_info() if stats.device_broker_info else {}
+        for device_id in sorted(set(devices) | set(broker_info)):
+            info = devices.get(device_id, {})
             entry = {
                 "type": get_device_type_name(device_id),
                 "last_seen": _iso(info.get("last_seen")),
@@ -175,6 +179,10 @@ class BridgeMixin(ClientState):
             }
             if device_id in INVERTER_SERIALS:
                 entry["inverter_serial"] = INVERTER_SERIALS[device_id]
+            if device_id in broker_info:
+                connected = broker_info[device_id].get("connected", False)
+                entry["connected"] = connected
+                entry["connected_since"] = _iso(broker_info[device_id].get("connected_since")) if connected else None
             attributes[device_id] = entry
         certificate = certcheck.for_devices(stats.broker_certificate, self.devices_verify_certificate())
         if stats.certificate_check:

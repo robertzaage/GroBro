@@ -12,6 +12,7 @@ import paho.mqtt.client as mqtt
 from paho.mqtt.client import MQTTMessage
 
 from grobro import model, settings
+from grobro.broker.transport import BuiltinTransport
 from grobro.grobro import parser
 from grobro.grobro.builder import append_crc, scramble
 from grobro.grobro.config import ConfigMixin
@@ -44,26 +45,34 @@ class Client(ConfigMixin, ModbusMixin, CloudForwardMixin):
     def __init__(self, grobro_mqtt: MQTTConfig, forward_mqtt: MQTTConfig, stats: BridgeStats | None = None):
         self._forward_clients: dict[str, mqtt.Client] = {}
         self._stats = stats or BridgeStats()
-        LOG.info("Connecting to the device broker at '%s:%s'", grobro_mqtt.host, grobro_mqtt.port)
-        client_id_suffix = settings.MQTT_CLIENT_SUFFIX
-        client_id = f"grobro-grobro{('-' + client_id_suffix) if client_id_suffix else ''}"
         self._type_code_requested: set[str] = set()
 
-        self._client = mqtt.Client(
-            client_id=client_id,
-            callback_api_version=mqtt.CallbackAPIVersion.VERSION2,
-            protocol=mqtt.MQTTv5,
-        )
-
-        if grobro_mqtt.username and grobro_mqtt.password:
-            self._client.username_pw_set(grobro_mqtt.username, grobro_mqtt.password)
-        grobro_mqtt.configure_tls(self._client)
-        self._client.connect(grobro_mqtt.host, grobro_mqtt.port, 60)
+        if settings.DEVICE_BROKER == "builtin":
+            LOG.info("Using the built-in device broker on port %s", settings.DEVICE_BROKER_PORT)
+            self._client = BuiltinTransport(self._stats)  # type: ignore[assignment]
+        else:
+            LOG.info("Connecting to the device broker at '%s:%s'", grobro_mqtt.host, grobro_mqtt.port)
+            client_id_suffix = settings.MQTT_CLIENT_SUFFIX
+            client_id = f"grobro-grobro{('-' + client_id_suffix) if client_id_suffix else ''}"
+            self._client = mqtt.Client(
+                client_id=client_id,
+                callback_api_version=mqtt.CallbackAPIVersion.VERSION2,
+                protocol=mqtt.MQTTv5,
+            )
+            if grobro_mqtt.username and grobro_mqtt.password:
+                self._client.username_pw_set(grobro_mqtt.username, grobro_mqtt.password)
+            grobro_mqtt.configure_tls(self._client)
+            self._client.connect(grobro_mqtt.host, grobro_mqtt.port, 60)
         self._client.on_message = self._on_message
         self._client.on_connect = self._on_connect
         self._client.on_disconnect = self._on_disconnect
         self._forward_mqtt_config = forward_mqtt
         self._ptq_for_raq: dict[str, str] = {}
+
+    def set_external_publish(self, publish) -> None:
+        """Where messages that aren't for a device go, only used with the built-in broker."""
+        if isinstance(self._client, BuiltinTransport):
+            self._client.external_publish = publish
 
     def start(self):
         LOG.info("Starting the device broker connection")
@@ -182,6 +191,9 @@ def dump_message_binary(topic, payload):
 
 
 def get_property(msg, prop) -> str | None:
+    # Messages of the built-in device broker have no MQTT 5 properties
+    if msg.properties is None:
+        return None
     props = msg.properties.json().get("UserProperty", [])
     for key, value in props:
         if key == prop:

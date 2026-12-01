@@ -56,6 +56,19 @@ DUMP_DIR = os.path.join(CONFIG_DIR, "dump")
 GROWATT_CLOUD, GROWATT_CLOUD_ENABLED, GROWATT_CLOUD_FILTER = parse_growatt_cloud(os.getenv("GROWATT_CLOUD", "false"))
 GROWATT_CLOUD_CONFIG_FILTER = env_bool("GROWATT_CLOUD_CONFIG_FILTER")
 
+# Built-in device broker: GroBro opens the TLS port for the dataloggers itself, instead of
+# connecting to Mosquitto or EMQX (SOURCE_*). See grobro/broker.
+DEVICE_BROKER = os.getenv("DEVICE_BROKER", "external").strip().lower()
+if DEVICE_BROKER not in ("external", "builtin"):
+    DEVICE_BROKER = "external"
+DEVICE_BROKER_PORT = env_int("DEVICE_BROKER_PORT", 7006)
+# Certificate and key (PEM). Empty: a self-signed certificate in CONFIG_DIR, enough for devices
+# set to an IP address.
+DEVICE_BROKER_CERT = os.getenv("DEVICE_BROKER_CERT", "").strip()
+DEVICE_BROKER_KEY = os.getenv("DEVICE_BROKER_KEY", "").strip()
+# Serials allowed to connect, comma separated. Empty: every device.
+DEVICE_BROKER_ALLOW = {s.strip().upper() for s in os.getenv("DEVICE_BROKER_ALLOW", "").split(",") if s.strip()}
+
 # Home Assistant
 HA_BASE_TOPIC = os.getenv("HA_BASE_TOPIC", "homeassistant")
 # Availability of GroBro itself, set to offline on stop and by the MQTT last will.

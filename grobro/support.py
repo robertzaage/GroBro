@@ -16,7 +16,7 @@ from collections import deque
 from datetime import UTC, datetime
 from threading import Lock
 
-from grobro import settings, version
+from grobro import addon, settings, version
 from grobro.certcheck import _is_ip as is_ip
 from grobro.model.growatt_registers import (
     DETECTED_DEVICES,
@@ -41,6 +41,7 @@ SAFE_SETTINGS = (
     "LOG_LEVEL", "HA_BASE_TOPIC", "PUBLISH_SENSORS_RETAINED", "DEVICE_TIMEOUT", "AVAILABILITY_SENSOR",
     "MAX_SLOTS", "MAX_BAT", "FILTER_DATA_GLITCHES", "KEEP_BATTERY_POSITION", "KEEP_LAST_VALUES",
     "AUTO_TIME_SYNC", "TIME_SYNC_HOURS", "READ_ALL_INTERVAL", "METER_JSON_PATH", "METER_INVERT", "GROWATT_CLOUD_ENABLED", "GROWATT_CLOUD_CONFIG_FILTER", "DUMP_MESSAGES",
+    "DEVICE_BROKER", "DEVICE_BROKER_PORT",
 )
 
 
@@ -190,6 +191,15 @@ def certificate_details(result: dict | None) -> dict | None:
     return details
 
 
+def _broker_details(info: dict) -> dict:
+    """What the built-in device broker saw of a device, with readable times."""
+    details = dict(info)
+    for key in ("connected_since", "last_disconnect"):
+        if key in details:
+            details[key] = iso(details[key])
+    return details
+
+
 def environment(stats) -> dict:
     now = datetime.now().astimezone()
     return {
@@ -237,10 +247,11 @@ def build_bundle(
     """Collect the bundle. last_states and holding_values are the HA client's caches, device_details
     the per device additions of the HA client (datalogger, last read and sync)."""
     device_details = device_details or {}
+    broker_info = stats.device_broker_info() if getattr(stats, "device_broker_info", None) else {}
     frames = stats.frames.frames()
     cloud_frames = stats.cloud_frames.frames()
     devices = stats.devices()
-    device_ids = sorted(set(devices) | set(frames) | set(cloud_frames) | set(device_details))
+    device_ids = sorted(set(devices) | set(frames) | set(cloud_frames) | set(device_details) | set(broker_info))
 
     states: dict[str, dict] = {}
     for device_id in device_ids:
@@ -284,6 +295,7 @@ def build_bundle(
             "state": _mask(states[device_id], anonymizer),
             "holding_registers": _mask(holding, anonymizer),
             **_mask(device_details.get(device_id, {}), anonymizer),
+            **({"device_broker": _broker_details(broker_info[device_id])} if device_id in broker_info else {}),
             "frames": [
                 {"time": ts, "hex": anonymizer.frame(frame).hex()}
                 for ts, frame in frames.get(device_id, [])
@@ -302,7 +314,13 @@ def build_bundle(
     return {
         "grobro_version": version.VERSION,
         "generated": datetime.now(UTC).isoformat(timespec="seconds"),
-        "settings": {name: getattr(settings, name, None) for name in SAFE_SETTINGS},
+        "settings": {
+            **{name: getattr(settings, name, None) for name in SAFE_SETTINGS},
+            # Facts instead of values: certificate paths can name a domain, the allow list holds serials
+            "DEVICE_BROKER_OWN_CERT": bool(settings.DEVICE_BROKER_CERT),
+            "DEVICE_BROKER_ALLOW_COUNT": len(settings.DEVICE_BROKER_ALLOW),
+            "TARGET_FROM_HOME_ASSISTANT": addon.using_service,
+        },
         "environment": environment(stats),
         "broker_certificate": certificate_details(stats.broker_certificate),
         "messages": stats.messages,

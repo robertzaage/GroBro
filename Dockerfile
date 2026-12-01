@@ -1,7 +1,8 @@
 # Home Assistant builds the add-on from this Dockerfile, the container image uses it as well
 FROM python:3.13-alpine
 
-RUN apk add --no-cache jq
+# openssl creates the self-signed certificate of the built-in device broker
+RUN apk add --no-cache jq openssl
 
 COPY requirements.txt /tmp
 ENV PATH="/venv/bin:$PATH"

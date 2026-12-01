@@ -23,6 +23,7 @@ MQTT output (discovery, states, commands), so an unexpected diff is a regression
 
 ## Layout
 
+- `grobro/broker/`: built-in MQTT 3.1.1 server for the dataloggers (`DEVICE_BROKER=builtin`).
 - `grobro/grobro/`: device side, split into mixins (`config`, `modbus`, `forward`) combined in
   `client.py`. Unscrambling, parsing, device detection, commands to devices.
 - `grobro/ha/`: Home Assistant side, split into mixins (`discovery`, `state`, `value_cache`,

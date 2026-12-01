@@ -1,3 +1,7 @@
+### New Features
++ The add-on finds the MQTT broker of Home Assistant by itself: leave `TARGET_MQTT_HOST` empty and GroBro uses it with a login from Home Assistant. Existing settings keep working
++ Built-in device broker: with `DEVICE_BROKER=builtin` GroBro opens the TLS port for your devices itself, no Mosquitto or EMQX needed for them. It accepts the dataloggers Mosquitto drops and creates a self-signed certificate for devices set to an IP address. The `Devices` sensor shows which devices are connected
+
 ## v3.3.0
 ### New Features
 + `READ_ALL_INTERVAL` is `60` by default: GroBro reads the settings of every device shortly after its first data and then every hour, so controls no longer stay `unknown`. `0` turns it off

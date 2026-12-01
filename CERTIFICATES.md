@@ -13,17 +13,19 @@ openssl req -x509 -newkey rsa:2048 -nodes -days 3650 -subj "/CN=grobro" \
 
 Use `fullchain.pem` as `certfile` and `privkey.pem` as `keyfile` in Mosquitto, then enter the IP address of your broker on your device (see [Point your device to the broker](CONFIGURATION.md#point-your-device-to-the-broker)).
 
+With the [built-in device broker](CONFIGURATION.md#built-in-device-broker) you don't need this step: GroBro creates such a certificate itself in `/config/device_broker`.
+
 The connection is encrypted, but the device can't tell your broker from another device on your network that pretends to be it. Keep the logins on your broker. If you set a hostname instead, you need a certificate from a public CA, see below.
 
 ## Broker set as a hostname
 
 Set to a hostname, Growatt devices verify the certificate against the root certificates built into their firmware (see the list below). A self-signed certificate or your own CA is rejected, even with the complete chain. A certificate from a public CA like Let's Encrypt works, and you don't need to add the root certificate: the device has it built in. This was tested on a NEO with a Let's Encrypt chain without the root and reported for a NOAH.
 
-Use the `fullchain.pem` your ACME client creates, e.g. certbot in `/etc/letsencrypt/live/<your-domain>/`. It contains your certificate and the intermediate certificate.
+Use the `fullchain.pem` your ACME client creates, e.g. certbot in `/etc/letsencrypt/live/<your-domain>/`. It contains your certificate and the intermediate certificate. With the built-in device broker, set `DEVICE_BROKER_CERT` to it and `DEVICE_BROKER_KEY` to `privkey.pem`. In the add-on these are e.g. `/ssl/fullchain.pem` and `/ssl/privkey.pem` from the Let's Encrypt add-on.
 
 ### Tips
 
-- Check the chain your broker sends with `openssl s_client -showcerts -connect mqtt.example.com:7006`. It must contain at least your certificate and the intermediate. With TLS to the device broker, the `Broker Certificate` sensor of the GroBro device checks it every 12 hours.
+- Check the chain your broker sends with `openssl s_client -showcerts -connect mqtt.example.com:7006`. It must contain at least your certificate and the intermediate. With TLS to the device broker or the built-in device broker, the `Broker Certificate` sensor of the GroBro device checks it every 12 hours.
 - Renewed certificates may come from a different intermediate. Make sure your broker picks up the new `fullchain.pem` after every renewal.
 - Some dataloggers were reported to reject ECDSA certificates (e.g. the ShineWeLink with a Let's Encrypt `E8` chain) and only connect with an RSA certificate (`R13` chain with `ISRG Root X1`). If the TLS handshake fails although the chain is fine, request an RSA certificate, e.g. with `certbot --key-type rsa`.
 - If a device still refuses the connection, append the root certificate of your chain as a last resort. The `issuer` of the last certificate in `fullchain.pem` names it, download it from the [Let's Encrypt certificate list](https://letsencrypt.org/certificates/) and run `cat fullchain.pem root.pem > chain-full.pem`.

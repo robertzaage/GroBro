@@ -16,7 +16,7 @@ configuration:
     description: "Wachtwoord voor de bron-MQTT-broker"
   TARGET_MQTT_HOST:
     name: TARGET_MQTT_HOST
-    description: "Hostnaam of IP van de doel-MQTT-broker (voor Home Assistant)"
+    description: "Hostnaam of IP van de doel-MQTT-broker (voor Home Assistant). Leeg: de MQTT-broker van Home Assistant (bijv. de Mosquitto-add-on), poort en login komen dan van Home Assistant."
   TARGET_MQTT_PORT:
     name: TARGET_MQTT_PORT
     description: "Poort van de doel-MQTT-broker"
@@ -92,3 +92,15 @@ configuration:
   KEEP_LAST_VALUES:
     name: KEEP_LAST_VALUES
     description: "Indien ingeschakeld behouden waarden die in de apparaatgegevens ontbreken (bijv. bij een losgekoppelde batterij) hun laatst bekende waarde in plaats van \"onbekend\" te tonen, en statuswaarden zoals SoC en status worden na een herstart hersteld. Live-metingen zoals vermogen vallen terug naar 0 als het apparaat niets meer meldt en worden na een herstart niet hersteld. Ontbrekende temperatuursensoren tonen \"onbekend\". Standaard uitgeschakeld."
+  DEVICE_BROKER:
+    name: DEVICE_BROKER
+    description: "external: je apparaten verbinden met Mosquitto of EMQX (SOURCE_*). builtin: GroBro opent zelf de TLS-poort voor je apparaten. Stel dan ook een hostpoort in voor 7006/tcp in de sectie Netwerk. Standaard external."
+  DEVICE_BROKER_CERT:
+    name: DEVICE_BROKER_CERT
+    description: "Certificaat (PEM) van de ingebouwde broker, bijv. /ssl/fullchain.pem. Leeg: GroBro maakt een zelfondertekend certificaat, genoeg voor apparaten die op een IP-adres zijn ingesteld."
+  DEVICE_BROKER_KEY:
+    name: DEVICE_BROKER_KEY
+    description: "Privésleutel (PEM) bij DEVICE_BROKER_CERT, bijv. /ssl/privkey.pem."
+  DEVICE_BROKER_ALLOW:
+    name: DEVICE_BROKER_ALLOW
+    description: "Serienummers van de apparaten die met de ingebouwde broker mogen verbinden, gescheiden door komma's. Leeg: alle apparaten."

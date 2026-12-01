@@ -12,7 +12,17 @@ Growatt devices only connect to a broker **with TLS**. Set to the IP address of 
 
 Set to a hostname instead, the devices need a certificate from a public CA like Let's Encrypt, a self-signed one is rejected, see the [certificate guide](https://github.com/robertzaage/GroBro/blob/main/CERTIFICATES.md).
 
-Some dataloggers (e.g. ShineWeLink, MIN TL-XH, MOD) are dropped by Mosquitto. For them use EMQX, see [troubleshooting](https://github.com/robertzaage/GroBro/blob/main/TROUBLESHOOTING.md#device-connects-but-mosquitto-drops-it).
+Some dataloggers (e.g. ShineWeLink, MIN TL-XH, MOD) are dropped by Mosquitto. For them use EMQX, see [troubleshooting](https://github.com/robertzaage/GroBro/blob/main/TROUBLESHOOTING.md#device-connects-but-mosquitto-drops-it), or the built-in device broker below.
+
+### Built-in device broker
+
+Instead of the TLS listener in Mosquitto, GroBro can open the port for your devices itself. It also accepts the dataloggers Mosquitto drops:
+
+1. Set `DEVICE_BROKER` to `builtin`.
+2. In the **Network** section of the add-on, set a host port for `7006/tcp`, e.g. `7006`. If Mosquitto already listens on 7006, take another port.
+3. Point your devices to the IP address of your Home Assistant and that port.
+
+No certificate, no device logins and no `SOURCE_*` options are needed: GroBro creates a self-signed certificate, which devices set to an IP address accept. The Mosquitto add-on is still needed, for Home Assistant itself.
 
 ## Configuration
 
@@ -21,8 +31,7 @@ Some dataloggers (e.g. ShineWeLink, MIN TL-XH, MOD) are dropped by Mosquitto. Fo
 | `SOURCE_MQTT_HOST`, `SOURCE_MQTT_PORT` | The broker your devices connect to, e.g. `homeassistant.local` and `7006` |
 | `SOURCE_MQTT_TLS` | On |
 | `SOURCE_MQTT_USER`, `SOURCE_MQTT_PASS` | The GroBro login on that broker |
-| `TARGET_MQTT_HOST`, `TARGET_MQTT_PORT` | The broker Home Assistant uses, usually `homeassistant.local` and `1883` |
-| `TARGET_MQTT_USER`, `TARGET_MQTT_PASS` | A login on that broker |
+| `TARGET_MQTT_HOST` | Leave empty: GroBro uses the MQTT broker of Home Assistant with a login it gets from Home Assistant. Only fill in `TARGET_*` for another broker |
 
 All other options are optional. Every option is explained in the [configuration guide](https://github.com/robertzaage/GroBro/blob/main/CONFIGURATION.md#environment-variable-reference).
 
