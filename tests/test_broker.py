@@ -130,7 +130,8 @@ def test_datalogger_publishes_and_receives_commands(broker):
     client = _paho(broker)
     client.subscribe(f"s/33/{SERIAL}")
     assert wait_for(lambda: broker.connected_devices() == [SERIAL])
-    assert broker.states == [(SERIAL, True)]
+    # The state is reported right after the session is registered
+    assert wait_for(lambda: broker.states == [(SERIAL, True)])
 
     client.publish(f"c/33/{SERIAL}", b"\x00\x01data", qos=1)
     assert wait_for(lambda: broker.received == [(SERIAL, f"c/33/{SERIAL}", b"\x00\x01data")])
