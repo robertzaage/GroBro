@@ -1,26 +1,25 @@
+## v3.3.0
 ### New Features
-+ The support bundle also contains the firmware and model of each datalogger, when its settings were last read and its clock last set, the result of the certificate check and the time zone and Python version. Network settings stay out
-+ `READ_ALL_INTERVAL` is `60` by default: GroBro reads the settings of every device shortly after its first data and then every hour, so controls no longer stay `unknown` until you press `Read All Values`. Set it to `0` to turn it off
-+ The `Status` sensor and the `Fault` event of TL-X, TL-XH and MOD inverters show readable fault and warning texts from the Growatt manuals
++ `READ_ALL_INTERVAL` is `60` by default: GroBro reads the settings of every device shortly after its first data and then every hour, so controls no longer stay `unknown`. `0` turns it off
++ An `Auto Time Sync` switch on every device overrides `AUTO_TIME_SYNC` and is kept across restarts. The sync at 00:00 and 12:00 skips sleeping devices, they get the time when they wake up
++ A `Debug Logging` switch on the GroBro device turns on debug logging without a restart
++ Readable fault and warning texts for TL-X, TL-XH and MOD inverters in the `Status` sensor and the `Fault` event, from the Growatt manuals
++ New experimental SPF controls for the bulk and float charge voltage, and sensors for the low DC cut-off voltage and the battery feed limits
 + New experimental `Battery 1 Fault` to `Battery 4 Fault` sensors for NEXA
-+ With `GROWATT_CLOUD`, the support bundle also contains the reads and writes the Growatt Cloud sent to the devices, to find out what the cloud changes (#194)
-+ New experimental SPF controls for the bulk and float charge voltage (battery type User only), and sensors for the low DC cut-off voltage and the battery feed limits
-+ A `Debug Logging` switch on the GroBro device turns on debug logging without a restart, until you turn it off or GroBro restarts
-+ An `Auto Time Sync` switch on every device. `AUTO_TIME_SYNC` is now the default, the switch of a device overrides it and is kept across restarts. The sync at 00:00 and 12:00 skips devices that are asleep, like a NEO at night, they get the time when they wake up
++ The support bundle also contains the datalogger firmware, when settings were last read and the clock last set, the certificate check, the time zone and, with `GROWATT_CLOUD`, what the cloud sent to the devices (#194)
 
 ### Bug Fixes
-+ GroBro reads a register back about 3 seconds after writing it, not right away. SPF dataloggers handle one request at a time and missed the write (#241)
-+ The SPF `Battery charge energy today/total` sensors are hidden by default, an SPF 6000 ES PLUS sends other values in these registers. The Energy dashboard guide explains the alternative (#241)
-+ Serials inside messages are cleaned of stray bytes like the ones in their topic, so they can't end up in topics and file names (ShineWeLink)
-+ `Wi-Fi Signal Strength` and `Update Interval` from the config message of a device are numbers, e.g. `-64` instead of `-064`
-+ The weekday switches of a NEXA time slot that runs every day show all days on instead of off. Turning off the last day is refused, the NEXA would run the slot every day
-+ Log messages are uniform and name the device or topic. A refused broker login shows as a warning instead of "Connected", and config values like the broker hostname of a datalogger no longer end up in the support bundle
-+ The `Power factor` sensor of NEO, MOD and TL-XH inverters gets its new settings from 3.2.0. Home Assistant rejected them because of an empty icon and kept the old ones
-+ `Read All Values` sends its reads one per second instead of all at once. Dataloggers like the one of the SPF answered only a few of them, so many controls stayed `unknown`
-+ GroBro no longer resends the migration stubs for the old per-entity discovery with every message of a device. They are retained, so they now go out once per device and connection. Before, a NEO sending every second put about 200 extra messages per second on the broker
-+ GroBro passes at most one smart meter reading every 5 seconds to a NOAH or NEXA, also from the `Smart Meter Reading` control. Faster readings piled up in the NEXA, which only takes about one every 4–5 seconds (#258)
-+ The SPF battery limits use the right scale. `Switch to Grid SoC`, `Switch to Battery SoC` and `Battery Cut-off SoC` showed ten times the value and wrote a tenth of it. They only apply to lithium batteries now, other battery types get the same limits in volts. A new `Battery Type` sensor shows which one applies (#241)
-+ The battery values of MIN TL-XH and TL-XH2 inverters follow the Growatt protocol. Many of them were read from the wrong registers and showed wrong values in the JSON state topic. New diagnostic sensors show the highest and lowest cell voltage
++ The SPF battery limits use the right scale, they showed ten times the value and wrote a tenth of it. The SoC limits only apply to lithium batteries now, other types get them in volts, a new `Battery Type` sensor shows which (#241)
++ `Read All Values` sends one read per second and a write is read back after 3 seconds. SPF dataloggers handle one request at a time and missed most of them (#241)
++ The SPF `Battery charge energy today/total` sensors are hidden by default, an SPF 6000 ES PLUS sends other values there (#241)
++ The battery values of MIN TL-XH and TL-XH2 inverters were read from the wrong registers, they follow the Growatt protocol now. New diagnostic sensors show the highest and lowest cell voltage
++ The `Power factor` of NEO, MOD and TL-XH inverters gets its settings from 3.2.0, Home Assistant rejected them because of an empty icon
++ NEXA time slots that run every day show all weekdays on, and turning off the last day is refused, the NEXA would run the slot every day
++ GroBro passes at most one smart meter reading every 5 seconds to a NOAH or NEXA, faster readings piled up in the NEXA (#258)
++ The migration stubs of the old discovery go out once per device and connection instead of with every message
++ `Wi-Fi Signal Strength` and `Update Interval` are numbers, e.g. `-64` instead of `-064`
++ Serials inside messages are cleaned of stray bytes, so they can't end up in topics and file names (ShineWeLink)
++ Log messages are uniform and name the device. A refused broker login shows as a warning, and config values like broker hostnames stay out of the support bundle
 
 ## v3.2.0
 
