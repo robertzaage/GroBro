@@ -769,7 +769,7 @@ true
 ],
 [
 "homeassistant/device/HAQ000SNAP00001/config",
-"@ae3286ee3d11",
+"@a6b6694306b1",
 true
 ],
 [
@@ -949,7 +949,7 @@ true
 ],
 [
 "homeassistant/device/HAQ000SNAP00001/config",
-"@ae3286ee3d11",
+"@a6b6694306b1",
 true
 ],
 [
@@ -1150,7 +1150,7 @@ false
 "Status_Summary": "PV & Grid Supporting Loads – Battery voltage low (4) – Fan lock, Battery overcharged, Overload, Parallel version different, Host lost",
 "System_Status": "PV & Grid Supporting Loads"
 },
-"@ae3286ee3d11": {
+"@a6b6694306b1": {
 "avty": [
 {
 "t": "homeassistant/grobro/HAQ000SNAP00001/availability"
@@ -2352,7 +2352,7 @@ false
 "command_topic": "homeassistant/config/grobro/HAQ000SNAP00001/31/set",
 "entity_category": "config",
 "icon": "mdi:clock-outline",
-"name": "Last Time Set",
+"name": "System Time",
 "platform": "text",
 "publish": true,
 "state_topic": "homeassistant/config/grobro/HAQ000SNAP00001/31/get",

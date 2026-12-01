@@ -498,7 +498,7 @@ true
 ],
 [
 "homeassistant/device/QMN000ABC1D2E3FG/config",
-"@e12cec55ab13",
+"@c1d7d9d75ca1",
 true
 ],
 [
@@ -914,7 +914,7 @@ true
 "Warning_code": 0.0,
 "inv_start_delay_time": "A"
 },
-"@e12cec55ab13": {
+"@c1d7d9d75ca1": {
 "avty": [
 {
 "t": "homeassistant/grobro/QMN000ABC1D2E3FG/availability"
@@ -1372,7 +1372,7 @@ true
 "command_topic": "homeassistant/config/grobro/QMN000ABC1D2E3FG/31/set",
 "entity_category": "config",
 "icon": "mdi:clock-outline",
-"name": "Last Time Set",
+"name": "System Time",
 "platform": "text",
 "publish": true,
 "state_topic": "homeassistant/config/grobro/QMN000ABC1D2E3FG/31/get",

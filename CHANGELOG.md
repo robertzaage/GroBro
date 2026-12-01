@@ -13,7 +13,6 @@
 + The SPF `Battery charge energy today/total` sensors are hidden by default, an SPF 6000 ES PLUS sends other values in these registers. The Energy dashboard guide explains the alternative (#241)
 + Serials inside messages are cleaned of stray bytes like the ones in their topic, so they can't end up in topics and file names (ShineWeLink)
 + `Wi-Fi Signal Strength` and `Update Interval` from the config message of a device are numbers, e.g. `-64` instead of `-064`
-+ `System Time` is now called `Last Time Set`, it shows the time last set on the device, not its running clock. Existing entity IDs stay the same
 + The weekday switches of a NEXA time slot that runs every day show all days on instead of off. Turning off the last day is refused, the NEXA would run the slot every day
 + Log messages are uniform and name the device or topic. A refused broker login shows as a warning instead of "Connected", and config values like the broker hostname of a datalogger no longer end up in the support bundle
 + The `Power factor` sensor of NEO, MOD and TL-XH inverters gets its new settings from 3.2.0. Home Assistant rejected them because of an empty icon and kept the old ones

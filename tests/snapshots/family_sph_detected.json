@@ -1312,7 +1312,7 @@ true
 ],
 [
 "homeassistant/device/XYZ000SNAP00001/config",
-"@3fbeb602b156",
+"@173aeb6857da",
 true
 ],
 [
@@ -1567,7 +1567,7 @@ true
 ],
 [
 "homeassistant/device/XYZ000SNAP00001/config",
-"@3fbeb602b156",
+"@173aeb6857da",
 true
 ],
 [
@@ -1587,7 +1587,7 @@ false
 ]
 ],
 "payloads": {
-"@3fbeb602b156": {
+"@173aeb6857da": {
 "avty": [
 {
 "t": "homeassistant/grobro/XYZ000SNAP00001/availability"
@@ -2768,7 +2768,7 @@ false
 "command_topic": "homeassistant/config/grobro/XYZ000SNAP00001/31/set",
 "entity_category": "config",
 "icon": "mdi:clock-outline",
-"name": "Last Time Set",
+"name": "System Time",
 "platform": "text",
 "publish": true,
 "state_topic": "homeassistant/config/grobro/XYZ000SNAP00001/31/get",
