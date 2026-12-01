@@ -14,7 +14,7 @@ Set to a hostname instead, the devices need a certificate from a public CA like 
 
 Some dataloggers (e.g. ShineWeLink, MIN TL-XH, MOD) are dropped by Mosquitto. For them use EMQX, see [troubleshooting](https://github.com/robertzaage/GroBro/blob/main/TROUBLESHOOTING.md#device-connects-but-mosquitto-drops-it), or the built-in device broker below.
 
-### Built-in device broker (experimental)
+### Built-in device broker
 
 Instead of the TLS listener in Mosquitto, GroBro can open the port for your devices itself. It also accepts the dataloggers Mosquitto drops:
 

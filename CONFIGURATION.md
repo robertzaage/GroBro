@@ -51,7 +51,7 @@ flowchart LR
 
 Your device sends its data to a TLS port of your broker. GroBro reads it, decodes it and publishes the values back to the broker in the format of Home Assistant MQTT discovery. Controls take the same way back to the device. Nothing needs the internet.
 
-With the [built-in device broker](#built-in-device-broker-experimental), GroBro takes the place of port 7006: your device connects to GroBro directly, and the broker only keeps port 1883 for GroBro and Home Assistant.
+With the [built-in device broker](#built-in-device-broker), GroBro takes the place of port 7006: your device connects to GroBro directly, and the broker only keeps port 1883 for GroBro and Home Assistant.
 
 What you need:
 
@@ -65,7 +65,7 @@ Optional:
 - **Without Home Assistant**: GroBro publishes all values of a device as JSON to `homeassistant/grobro/<serial>/state`. Any MQTT client can subscribe to it.
 - **Growatt Cloud**: with `GROWATT_CLOUD=true` GroBro forwards the messages, so the ShinePhone app keeps working.
 
-## Built-in device broker (experimental)
+## Built-in device broker
 
 With `DEVICE_BROKER=builtin` GroBro opens the TLS port for your devices itself, so you don't need Mosquitto or EMQX for them. It also accepts the dataloggers Mosquitto drops (see [troubleshooting](TROUBLESHOOTING.md#device-connects-but-mosquitto-drops-it)). GroBro still needs the broker of Home Assistant: the add-on finds it by itself while `TARGET_MQTT_HOST` is empty, the container uses `TARGET_*`.
 
@@ -250,7 +250,7 @@ The container is configured via environment variables. The Home Assistant add-on
 
 | Variable | Required | Default | Description |
 |---|---|---|---|
-| `DEVICE_BROKER` | | `external` | `external`: your devices connect to Mosquitto or EMQX (`SOURCE_*`). `builtin`: GroBro opens the TLS port for your devices itself, experimental, see [above](#built-in-device-broker-experimental) |
+| `DEVICE_BROKER` | | `external` | `external`: your devices connect to Mosquitto or EMQX (`SOURCE_*`). `builtin`: GroBro opens the TLS port for your devices itself, see [above](#built-in-device-broker) |
 | `DEVICE_BROKER_PORT` ⚙️ | | `7006` | Port of the built-in device broker. In the add-on it stays 7006, change the host port in the **Network** section instead |
 | `DEVICE_BROKER_CERT` | | | Certificate (PEM) of the built-in device broker. Empty: a self-signed certificate in `/config/device_broker`, enough for devices set to an IP address |
 | `DEVICE_BROKER_KEY` | | | Private key (PEM) for `DEVICE_BROKER_CERT` |

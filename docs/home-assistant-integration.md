@@ -118,9 +118,10 @@ entities don't stay unknown until the next device message.
 Devices with `Inverter_Status` or `System_Status` and `Derating_Mode` or `Fault_code` get a
 synthetic `Status_Summary` entity, e.g. `Normal – Grid voltage high` or
 `Fault – PV isolation low (26)`. Fault and warning texts live in `grobro/model/growatt_codes.py`
-per register map. Only add tables from the official Growatt protocol documents there; codes
-without a known text are shown as `Code <n>`. NEO, TL-XH and MOD fault main codes (3105) have no
-documented table yet.
+per register map. Only add tables from official Growatt documents there: the protocol documents
+(SPH/SPA, SPF) or the troubleshooting tables of the manuals (TL-X, TL-XH and MOD fault and warning
+main codes 3105/3106, from the MOD TL3-XH manual). Codes without a known text are shown as
+`Code <n>` or `Warning <n>`. The NEO has no table, its codes stay raw.
 
 ### Smart meter readings (NOAH, NEXA)
 

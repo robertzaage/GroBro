@@ -94,7 +94,7 @@ configuration:
     description: "Indien ingeschakeld behouden waarden die in de apparaatgegevens ontbreken (bijv. bij een losgekoppelde batterij) hun laatst bekende waarde in plaats van \"onbekend\" te tonen, en statuswaarden zoals SoC en status worden na een herstart hersteld. Live-metingen zoals vermogen vallen terug naar 0 als het apparaat niets meer meldt en worden na een herstart niet hersteld. Ontbrekende temperatuursensoren tonen \"onbekend\". Standaard uitgeschakeld."
   DEVICE_BROKER:
     name: DEVICE_BROKER
-    description: "external: je apparaten verbinden met Mosquitto of EMQX (SOURCE_*). builtin: GroBro opent zelf de TLS-poort voor je apparaten, experimenteel. Stel dan ook een hostpoort in voor 7006/tcp in de sectie Netwerk. Standaard external."
+    description: "external: je apparaten verbinden met Mosquitto of EMQX (SOURCE_*). builtin: GroBro opent zelf de TLS-poort voor je apparaten. Stel dan ook een hostpoort in voor 7006/tcp in de sectie Netwerk. Standaard external."
   DEVICE_BROKER_CERT:
     name: DEVICE_BROKER_CERT
     description: "Certificaat (PEM) van de ingebouwde broker, bijv. /ssl/fullchain.pem. Leeg: GroBro maakt een zelfondertekend certificaat, genoeg voor apparaten die op een IP-adres zijn ingesteld."

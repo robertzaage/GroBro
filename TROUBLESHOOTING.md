@@ -43,7 +43,7 @@ Some dataloggers (e.g. ShineWeLink, the ShineWiFi-X of MOD inverters, MIN TL-XH)
 
 In this case use [EMQX](https://github.com/emqx/emqx) as source broker on the TLS port. Since EMQX 6.3 it checks this too, so turn off its strict mode, at best only for the zone of the device listener (`mqtt.strict_mode = false`, see the [EMQX docs](https://docs.emqx.com/en/emqx/latest/configuration/mqtt.html)). Use its TLS listener, the plain listener rejects the connection with `invalid_proto_name`.
 
-Or use the [built-in device broker](CONFIGURATION.md#built-in-device-broker-experimental) of GroBro (`DEVICE_BROKER=builtin`), it accepts these dataloggers.
+Or use the [built-in device broker](CONFIGURATION.md#built-in-device-broker) of GroBro (`DEVICE_BROKER=builtin`), it accepts these dataloggers.
 
 ## Device doesn't connect to the built-in device broker
 

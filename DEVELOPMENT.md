@@ -345,6 +345,12 @@ tests/
 ├── test_entity_hygiene.py          # Entity names and entities hidden by default
 ├── test_blueprints.py              # Blueprints and dashboard examples
 ├── test_translations.py            # Add-on option translations are complete
+├── test_time_sync.py               # Auto Time Sync switch and the scheduled sync
+├── test_xh2_registers.py           # TL-XH battery block against a real capture
+├── test_serials.py                 # Serials cleaned of stray bytes
+├── test_register_docs.py           # Generated register pages
+├── test_broker.py                  # Built-in device broker over real TLS connections
+├── test_addon.py                   # MQTT broker of Home Assistant from the Supervisor
 ├── snapshots/                      # The recorded snapshots
 └── model/
     ├── test_commands.py            # Binary fixture roundtrip + parsing

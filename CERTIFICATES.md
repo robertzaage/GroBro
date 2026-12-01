@@ -13,7 +13,7 @@ openssl req -x509 -newkey rsa:2048 -nodes -days 3650 -subj "/CN=grobro" \
 
 Use `fullchain.pem` as `certfile` and `privkey.pem` as `keyfile` in Mosquitto, then enter the IP address of your broker on your device (see [Point your device to the broker](CONFIGURATION.md#point-your-device-to-the-broker)).
 
-With the [built-in device broker](CONFIGURATION.md#built-in-device-broker-experimental) you don't need this step: GroBro creates such a certificate itself in `/config/device_broker`.
+With the [built-in device broker](CONFIGURATION.md#built-in-device-broker) you don't need this step: GroBro creates such a certificate itself in `/config/device_broker`.
 
 The connection is encrypted, but the device can't tell your broker from another device on your network that pretends to be it. Keep the logins on your broker. If you set a hostname instead, you need a certificate from a public CA, see below.
 

@@ -94,7 +94,7 @@ configuration:
     description: When enabled, values missing from a device's data (e.g. a disconnected battery) keep their last known value instead of showing "unknown", and state-like values such as SoC and status are restored after a restart. Live readings like power drop to 0 when the device stops reporting and are not restored after a restart. Absent temperature sensors show "unknown". Default is false.
   DEVICE_BROKER:
     name: DEVICE_BROKER
-    description: "external: your devices connect to Mosquitto or EMQX (SOURCE_*). builtin: GroBro opens the TLS port for your devices itself, experimental. Also set a host port for 7006/tcp in the Network section. Default is external."
+    description: "external: your devices connect to Mosquitto or EMQX (SOURCE_*). builtin: GroBro opens the TLS port for your devices itself. Also set a host port for 7006/tcp in the Network section. Default is external."
   DEVICE_BROKER_CERT:
     name: DEVICE_BROKER_CERT
     description: "Certificate (PEM) of the built-in device broker, e.g. /ssl/fullchain.pem. Empty: GroBro creates a self-signed certificate, enough for devices set to an IP address."

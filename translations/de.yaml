@@ -94,7 +94,7 @@ configuration:
     description: Wenn aktiviert, behalten Werte, die in den Gerätedaten fehlen (z. B. bei abgeklemmter Batterie), ihren letzten bekannten Wert, statt "unbekannt" anzuzeigen. Werte wie SoC und Status werden nach einem Neustart wiederhergestellt. Live-Werte wie die Leistung fallen auf 0, wenn das Gerät keine Daten mehr sendet, und werden nach einem Neustart nicht wiederhergestellt. Nicht vorhandene Temperatursensoren zeigen "unbekannt". Standard ist deaktiviert.
   DEVICE_BROKER:
     name: DEVICE_BROKER
-    description: "external: deine Geräte verbinden sich mit Mosquitto oder EMQX (SOURCE_*). builtin: GroBro öffnet den TLS-Port für deine Geräte selbst, experimentell. Setze dann auch einen Host-Port für 7006/tcp im Abschnitt Netzwerk. Standard ist external."
+    description: "external: deine Geräte verbinden sich mit Mosquitto oder EMQX (SOURCE_*). builtin: GroBro öffnet den TLS-Port für deine Geräte selbst. Setze dann auch einen Host-Port für 7006/tcp im Abschnitt Netzwerk. Standard ist external."
   DEVICE_BROKER_CERT:
     name: DEVICE_BROKER_CERT
     description: "Zertifikat (PEM) des eingebauten Geräte-Brokers, z. B. /ssl/fullchain.pem. Leer: GroBro erstellt ein selbstsigniertes Zertifikat, das reicht für Geräte, die auf eine IP-Adresse eingestellt sind."
