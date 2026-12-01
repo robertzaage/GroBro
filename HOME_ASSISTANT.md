@@ -19,7 +19,7 @@ Besides your Growatt devices GroBro adds a device called **GroBro**. Your Growat
 |---|---|
 | Version | The running GroBro version |
 | Device Broker | Whether GroBro is connected to the broker your devices send to, with the built-in device broker whether it listens |
-| Devices | How many devices sent data since GroBro started. Its attributes list each device with its detected type, inverter serial, last message and decoding errors |
+| Devices | How many devices sent data since GroBro started. Its attributes list each device with its detected type, inverter serial, last message and decoding errors. With the built-in device broker also `connected` and `connected_since`, so a device that is logged in but sends nothing shows up too |
 | Messages Received | Messages received from your devices since GroBro started |
 | Decode Errors | Messages GroBro could not process. If this keeps growing, please open an issue with a support bundle |
 | Started | When GroBro was started |
