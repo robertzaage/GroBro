@@ -40,7 +40,7 @@ All values and controls per device are listed in the [register maps](https://rob
 - Works without the Growatt Cloud, optionally forwards to it so the ShinePhone app keeps working
 - Runs as Home Assistant add-on or as container
 - No domain or open port needed: with the IP address of your broker, a self-signed certificate is enough
-- Optional built-in device broker: GroBro opens the TLS port for your devices itself, no Mosquitto or EMQX setup for them, and it accepts the dataloggers Mosquitto drops
+- Optional built-in device broker: GroBro opens the TLS port for your devices itself, no Mosquitto or EMQX setup for them
 - Optional TLS certificate verification for the MQTT connections
 
 **Home Assistant**
