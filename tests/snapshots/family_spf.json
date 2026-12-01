@@ -769,7 +769,7 @@ true
 ],
 [
 "homeassistant/device/HAQ000SNAP00001/config",
-"@e9df3ef04552",
+"@a6b6694306b1",
 true
 ],
 [
@@ -949,7 +949,7 @@ true
 ],
 [
 "homeassistant/device/HAQ000SNAP00001/config",
-"@e9df3ef04552",
+"@a6b6694306b1",
 true
 ],
 [
@@ -1150,17 +1150,7 @@ false
 "Status_Summary": "PV & Grid Supporting Loads – Battery voltage low (4) – Fan lock, Battery overcharged, Overload, Parallel version different, Host lost",
 "System_Status": "PV & Grid Supporting Loads"
 },
-"@c357c0de4a26": {
-"debug_logging": "OFF",
-"decode_errors": 0,
-"devices": 0,
-"last_support_bundle": null,
-"messages": 0,
-"source_connected": "OFF",
-"started": "1970-01-01T00:00:00+00:00",
-"version": "0.0.0-test"
-},
-"@e9df3ef04552": {
+"@a6b6694306b1": {
 "avty": [
 {
 "t": "homeassistant/grobro/HAQ000SNAP00001/availability"
@@ -1356,6 +1346,7 @@ false
 },
 "grobro_HAQ000SNAP00001_Battery_Charge_Today": {
 "device_class": "energy",
+"enabled_by_default": false,
 "icon": "mdi:battery-arrow-up",
 "name": "Battery charge energy today",
 "platform": "sensor",
@@ -1368,6 +1359,7 @@ false
 },
 "grobro_HAQ000SNAP00001_Battery_Charge_Total": {
 "device_class": "energy",
+"enabled_by_default": false,
 "icon": "mdi:battery-arrow-up",
 "name": "Battery charge energy total",
 "platform": "sensor",
@@ -2360,7 +2352,7 @@ false
 "command_topic": "homeassistant/config/grobro/HAQ000SNAP00001/31/set",
 "entity_category": "config",
 "icon": "mdi:clock-outline",
-"name": "Last Time Set",
+"name": "System Time",
 "platform": "text",
 "publish": true,
 "state_topic": "homeassistant/config/grobro/HAQ000SNAP00001/31/get",
@@ -2426,6 +2418,16 @@ false
 "sw": "0.0.0-test",
 "url": "https://github.com/robertzaage/GroBro"
 }
+},
+"@c357c0de4a26": {
+"debug_logging": "OFF",
+"decode_errors": 0,
+"devices": 0,
+"last_support_bundle": null,
+"messages": 0,
+"source_connected": "OFF",
+"started": "1970-01-01T00:00:00+00:00",
+"version": "0.0.0-test"
 }
 }
 }

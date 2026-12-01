@@ -73,7 +73,7 @@
       },
       "homeassistant": {
         "publish": true,
-        "name": "Last Time Set",
+        "name": "System Time",
         "type": "text",
         "icon": "mdi:clock-outline",
         "entity_category": "config"
@@ -2201,8 +2201,10 @@
         "state_class": "total_increasing",
         "device_class": "energy",
         "unit_of_measurement": "kWh",
-        "icon": "mdi:battery-arrow-up"
-      }
+        "icon": "mdi:battery-arrow-up",
+        "enabled_by_default": false
+      },
+      "note": "Protocol V0.26, an SPF 6000 ES PLUS sends other values here (#241)"
     },
     "Battery_Charge_Total": {
       "growatt": {
@@ -2225,8 +2227,10 @@
         "state_class": "total_increasing",
         "device_class": "energy",
         "unit_of_measurement": "kWh",
-        "icon": "mdi:battery-arrow-up"
-      }
+        "icon": "mdi:battery-arrow-up",
+        "enabled_by_default": false
+      },
+      "note": "Protocol V0.26, an SPF 6000 ES PLUS sends other values here (#241)"
     }
   }
 }
