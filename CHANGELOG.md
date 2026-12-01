@@ -1,3 +1,7 @@
+### Bug Fixes
++ The SPF `Float Charge Voltage` and `Bulk Charge Voltage` take 48.0–58.4 V like the manual, an SPF 6000 ES PLUS runs at 56.5 V float (#241)
++ The SPF sensors for the battery feed limits and the second output voltage are removed again, an SPF 6000 ES PLUS leaves these registers empty. Delete the leftover entities (#241)
+
 ## v3.4.0
 ### New Features
 + Built-in device broker: with `DEVICE_BROKER=builtin` GroBro opens the TLS port for your devices itself, no Mosquitto or EMQX setup for them. It accepts the dataloggers Mosquitto drops, creates a self-signed certificate for devices set to an IP address, and the `Devices` sensor shows which devices are connected. The default stays `external`

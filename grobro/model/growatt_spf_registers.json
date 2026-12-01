@@ -283,7 +283,7 @@
         "type": "number",
         "unit_of_measurement": "V",
         "device_class": "voltage",
-        "min": 50.0,
+        "min": 48.0,
         "max": 58.4,
         "step": 0.1,
         "icon": "mdi:battery-charging-high",
@@ -318,8 +318,8 @@
         "type": "number",
         "unit_of_measurement": "V",
         "device_class": "voltage",
-        "min": 50.0,
-        "max": 56.0,
+        "min": 48.0,
+        "max": 58.4,
         "step": 0.1,
         "icon": "mdi:battery-charging-medium",
         "entity_category": "config",
@@ -566,131 +566,6 @@
         "type": "sensor",
         "unit_of_measurement": "V",
         "icon": "mdi:battery-off-outline",
-        "entity_category": "diagnostic",
-        "device_class": "voltage"
-      }
-    },
-    "battery_feed_loss_voltage": {
-      "growatt": {
-        "position": {
-          "register_no": 121,
-          "offset": 0,
-          "size": 2
-        },
-        "data": {
-          "data_type": "FLOAT",
-          "float_options": {
-            "delta": 0.0,
-            "multiplier": 0.1
-          }
-        }
-      },
-      "homeassistant": {
-        "publish": true,
-        "name": "Battery Feed Stop Voltage",
-        "type": "sensor",
-        "unit_of_measurement": "V",
-        "icon": "mdi:transmission-tower-export",
-        "entity_category": "diagnostic",
-        "device_class": "voltage"
-      }
-    },
-    "battery_feed_back_voltage": {
-      "growatt": {
-        "position": {
-          "register_no": 122,
-          "offset": 0,
-          "size": 2
-        },
-        "data": {
-          "data_type": "FLOAT",
-          "float_options": {
-            "delta": 0.0,
-            "multiplier": 0.1
-          }
-        }
-      },
-      "homeassistant": {
-        "publish": true,
-        "name": "Battery Feed Resume Voltage",
-        "type": "sensor",
-        "unit_of_measurement": "V",
-        "icon": "mdi:transmission-tower-export",
-        "entity_category": "diagnostic",
-        "device_class": "voltage"
-      }
-    },
-    "battery_feed_loss_soc": {
-      "growatt": {
-        "position": {
-          "register_no": 123,
-          "offset": 0,
-          "size": 2
-        },
-        "data": {
-          "data_type": "FLOAT",
-          "float_options": {
-            "delta": 0.0,
-            "multiplier": 1.0
-          }
-        }
-      },
-      "homeassistant": {
-        "publish": true,
-        "name": "Battery Feed Stop SoC",
-        "type": "sensor",
-        "unit_of_measurement": "%",
-        "icon": "mdi:transmission-tower-export",
-        "entity_category": "diagnostic",
-        "device_class": "battery"
-      }
-    },
-    "battery_feed_back_soc": {
-      "growatt": {
-        "position": {
-          "register_no": 124,
-          "offset": 0,
-          "size": 2
-        },
-        "data": {
-          "data_type": "FLOAT",
-          "float_options": {
-            "delta": 0.0,
-            "multiplier": 1.0
-          }
-        }
-      },
-      "homeassistant": {
-        "publish": true,
-        "name": "Battery Feed Resume SoC",
-        "type": "sensor",
-        "unit_of_measurement": "%",
-        "icon": "mdi:transmission-tower-export",
-        "entity_category": "diagnostic",
-        "device_class": "battery"
-      }
-    },
-    "second_output_loss_voltage": {
-      "growatt": {
-        "position": {
-          "register_no": 148,
-          "offset": 0,
-          "size": 2
-        },
-        "data": {
-          "data_type": "FLOAT",
-          "float_options": {
-            "delta": 0.0,
-            "multiplier": 0.1
-          }
-        }
-      },
-      "homeassistant": {
-        "publish": true,
-        "name": "Second Output Off Voltage",
-        "type": "sensor",
-        "unit_of_measurement": "V",
-        "icon": "mdi:power-plug-off-outline",
         "entity_category": "diagnostic",
         "device_class": "voltage"
       }

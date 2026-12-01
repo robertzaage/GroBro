@@ -271,7 +271,7 @@ def test_unsupported_holding_register_is_not_published():
         gc = grobro.Client(MQTTConfig(host="localhost", port=1883), MQTTConfig(host="forward", port=7006))
     gc.on_holding_register_input = MagicMock()
     message = MagicMock()
-    unsupported = (83, 37, 121)
+    unsupported = (83, 37, 94)
     message.get_data.side_effect = lambda pos: b"\xff\xff" if pos.register_no in unsupported else (b"\x00\x1e" if pos.register_no == 38 else None)
     gc._publish_holding_registers("HAQ0000TEST0001", regs.KNOWN_SPF_REGISTERS, message)
     names = {value.name: value.value for value in gc.on_holding_register_input.call_args.args[0].payload}
@@ -283,7 +283,7 @@ def test_spf_battery_settings_are_published_in_their_unit():
     with patch("paho.mqtt.client.Client", return_value=MagicMock()):
         gc = grobro.Client(MQTTConfig(host="localhost", port=1883), MQTTConfig(host="forward", port=7006))
     gc.on_holding_register_input = MagicMock()
-    raw = {39: 3, 37: 350, 82: 460, 123: 20}
+    raw = {39: 3, 37: 350, 82: 460, 94: 420}
     message = MagicMock()
     message.get_data.side_effect = lambda pos: struct.pack(">H", raw[pos.register_no]) if pos.register_no in raw else None
     gc._publish_holding_registers("HAQ0000TEST0001", regs.KNOWN_SPF_REGISTERS, message)
@@ -292,7 +292,7 @@ def test_spf_battery_settings_are_published_in_their_unit():
     assert values["battery_to_grid_soc"] == pytest.approx(35.0)
     # The same register as a voltage, Home Assistant shows only the entity matching the battery type
     assert values["battery_cutoff_voltage"] == pytest.approx(46.0)
-    assert values["battery_feed_loss_soc"] == 20
+    assert values["low_dc_cutoff_voltage"] == pytest.approx(42.0)
 
 
 @pytest.mark.parametrize("family", ["XH2", "MOD"])
@@ -315,3 +315,16 @@ def test_neo_fault_codes_stay_raw():
 
     assert fault_text(regs.KNOWN_NEO_REGISTERS, 203) == "Code 203"
     assert warning_keys(regs.KNOWN_NEO_REGISTERS) == []
+
+
+def test_spf_charge_voltages_take_the_range_of_the_manual():
+    """An SPF 6000 ES PLUS runs at 56.5 V float, above the 56.0 V of the protocol (#241)."""
+    holding = regs.KNOWN_SPF_REGISTERS.holding_registers
+    for name in ("bulk_charge_voltage", "float_charge_voltage"):
+        assert (holding[name].homeassistant.min, holding[name].homeassistant.max) == (48.0, 58.4)
+
+
+def test_spf_has_no_registers_its_datalogger_leaves_empty():
+    """121-124 and 148 are only in protocol V0.26, an SPF 6000 ES PLUS sends 0 or nonsense there (#241)."""
+    used = {reg.growatt.position.register_no for reg in regs.KNOWN_SPF_REGISTERS.holding_registers.values()}
+    assert not used & {121, 122, 123, 124, 148}

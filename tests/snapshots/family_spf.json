@@ -398,56 +398,6 @@ true
 true
 ],
 [
-"homeassistant/sensor/grobro/HAQ000SNAP00001_battery_feed_loss_voltage/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
-"homeassistant/sensor/grobro/HAQ000SNAP00001_battery_feed_loss_voltage_read/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
-"homeassistant/sensor/grobro/HAQ000SNAP00001_battery_feed_back_voltage/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
-"homeassistant/sensor/grobro/HAQ000SNAP00001_battery_feed_back_voltage_read/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
-"homeassistant/sensor/grobro/HAQ000SNAP00001_battery_feed_loss_soc/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
-"homeassistant/sensor/grobro/HAQ000SNAP00001_battery_feed_loss_soc_read/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
-"homeassistant/sensor/grobro/HAQ000SNAP00001_battery_feed_back_soc/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
-"homeassistant/sensor/grobro/HAQ000SNAP00001_battery_feed_back_soc_read/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
-"homeassistant/sensor/grobro/HAQ000SNAP00001_second_output_loss_voltage/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
-"homeassistant/sensor/grobro/HAQ000SNAP00001_second_output_loss_voltage_read/config",
-"{\"migrate_discovery\": true}",
-true
-],
-[
 "homeassistant/sensor/grobro/HAQ000SNAP00001_System_Status/config",
 "{\"migrate_discovery\": true}",
 true
@@ -769,7 +719,7 @@ true
 ],
 [
 "homeassistant/device/HAQ000SNAP00001/config",
-"@a6b6694306b1",
+"@c8e2438a0457",
 true
 ],
 [
@@ -908,31 +858,6 @@ true
 true
 ],
 [
-"homeassistant/sensor/grobro/HAQ000SNAP00001/battery_feed_loss_voltage/get",
-112.5,
-true
-],
-[
-"homeassistant/sensor/grobro/HAQ000SNAP00001/battery_feed_back_voltage/get",
-6.5,
-true
-],
-[
-"homeassistant/sensor/grobro/HAQ000SNAP00001/battery_feed_loss_soc/get",
-13.5,
-true
-],
-[
-"homeassistant/sensor/grobro/HAQ000SNAP00001/battery_feed_back_soc/get",
-20.5,
-true
-],
-[
-"homeassistant/sensor/grobro/HAQ000SNAP00001/second_output_loss_voltage/get",
-27.5,
-true
-],
-[
 "homeassistant/device/grobro_bridge/config",
 "@469322aac574",
 true
@@ -949,7 +874,7 @@ true
 ],
 [
 "homeassistant/device/HAQ000SNAP00001/config",
-"@a6b6694306b1",
+"@c8e2438a0457",
 true
 ],
 [
@@ -1150,7 +1075,17 @@ false
 "Status_Summary": "PV & Grid Supporting Loads – Battery voltage low (4) – Fan lock, Battery overcharged, Overload, Parallel version different, Host lost",
 "System_Status": "PV & Grid Supporting Loads"
 },
-"@a6b6694306b1": {
+"@c357c0de4a26": {
+"debug_logging": "OFF",
+"decode_errors": 0,
+"devices": 0,
+"last_support_bundle": null,
+"messages": 0,
+"source_connected": "OFF",
+"started": "1970-01-01T00:00:00+00:00",
+"version": "0.0.0-test"
+},
+"@c8e2438a0457": {
 "avty": [
 {
 "t": "homeassistant/grobro/HAQ000SNAP00001/availability"
@@ -1966,54 +1901,6 @@ false
 "unique_id": "grobro_HAQ000SNAP00001_cmd_battery_cutoff_voltage",
 "unit_of_measurement": "V"
 },
-"grobro_HAQ000SNAP00001_cmd_battery_feed_back_soc": {
-"device_class": "battery",
-"entity_category": "diagnostic",
-"icon": "mdi:transmission-tower-export",
-"name": "Battery Feed Resume SoC",
-"platform": "sensor",
-"publish": true,
-"state_topic": "homeassistant/sensor/grobro/HAQ000SNAP00001/battery_feed_back_soc/get",
-"type": "sensor",
-"unique_id": "grobro_HAQ000SNAP00001_cmd_battery_feed_back_soc",
-"unit_of_measurement": "%"
-},
-"grobro_HAQ000SNAP00001_cmd_battery_feed_back_voltage": {
-"device_class": "voltage",
-"entity_category": "diagnostic",
-"icon": "mdi:transmission-tower-export",
-"name": "Battery Feed Resume Voltage",
-"platform": "sensor",
-"publish": true,
-"state_topic": "homeassistant/sensor/grobro/HAQ000SNAP00001/battery_feed_back_voltage/get",
-"type": "sensor",
-"unique_id": "grobro_HAQ000SNAP00001_cmd_battery_feed_back_voltage",
-"unit_of_measurement": "V"
-},
-"grobro_HAQ000SNAP00001_cmd_battery_feed_loss_soc": {
-"device_class": "battery",
-"entity_category": "diagnostic",
-"icon": "mdi:transmission-tower-export",
-"name": "Battery Feed Stop SoC",
-"platform": "sensor",
-"publish": true,
-"state_topic": "homeassistant/sensor/grobro/HAQ000SNAP00001/battery_feed_loss_soc/get",
-"type": "sensor",
-"unique_id": "grobro_HAQ000SNAP00001_cmd_battery_feed_loss_soc",
-"unit_of_measurement": "%"
-},
-"grobro_HAQ000SNAP00001_cmd_battery_feed_loss_voltage": {
-"device_class": "voltage",
-"entity_category": "diagnostic",
-"icon": "mdi:transmission-tower-export",
-"name": "Battery Feed Stop Voltage",
-"platform": "sensor",
-"publish": true,
-"state_topic": "homeassistant/sensor/grobro/HAQ000SNAP00001/battery_feed_loss_voltage/get",
-"type": "sensor",
-"unique_id": "grobro_HAQ000SNAP00001_cmd_battery_feed_loss_voltage",
-"unit_of_measurement": "V"
-},
 "grobro_HAQ000SNAP00001_cmd_battery_to_grid_soc": {
 "avty": [
 {
@@ -2101,7 +1988,7 @@ false
 "entity_category": "config",
 "icon": "mdi:battery-charging-high",
 "max": 58.4,
-"min": 50.0,
+"min": 48.0,
 "name": "Bulk Charge Voltage",
 "platform": "number",
 "publish": true,
@@ -2169,8 +2056,8 @@ false
 "device_class": "voltage",
 "entity_category": "config",
 "icon": "mdi:battery-charging-medium",
-"max": 56.0,
-"min": 50.0,
+"max": 58.4,
+"min": 48.0,
 "name": "Float Charge Voltage",
 "platform": "number",
 "publish": true,
@@ -2336,18 +2223,6 @@ false
 "platform": "button",
 "unique_id": "grobro_HAQ000SNAP00001_cmd_read_all"
 },
-"grobro_HAQ000SNAP00001_cmd_second_output_loss_voltage": {
-"device_class": "voltage",
-"entity_category": "diagnostic",
-"icon": "mdi:power-plug-off-outline",
-"name": "Second Output Off Voltage",
-"platform": "sensor",
-"publish": true,
-"state_topic": "homeassistant/sensor/grobro/HAQ000SNAP00001/second_output_loss_voltage/get",
-"type": "sensor",
-"unique_id": "grobro_HAQ000SNAP00001_cmd_second_output_loss_voltage",
-"unit_of_measurement": "V"
-},
 "grobro_HAQ000SNAP00001_cmd_system_time": {
 "command_topic": "homeassistant/config/grobro/HAQ000SNAP00001/31/set",
 "entity_category": "config",
@@ -2418,16 +2293,6 @@ false
 "sw": "0.0.0-test",
 "url": "https://github.com/robertzaage/GroBro"
 }
-},
-"@c357c0de4a26": {
-"debug_logging": "OFF",
-"decode_errors": 0,
-"devices": 0,
-"last_support_bundle": null,
-"messages": 0,
-"source_connected": "OFF",
-"started": "1970-01-01T00:00:00+00:00",
-"version": "0.0.0-test"
 }
 }
 }
