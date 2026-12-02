@@ -208,7 +208,7 @@ The ShinePhone app connects to the device via Bluetooth, so you need to be close
   2. Tap the datalogger and choose `Configure`. The app connects to it via Bluetooth.
   3. Leave the Wi-Fi as it is and tap `Advanced`.
   4. Open `Server settings` and tap the lock button.
-  5. Enter the password and tap `Unlock`.
+  5. Enter the password and tap `Unlock`. It's `growatt` followed by today's date, e.g. `growatt20261202`.
   6. Enter the address and port of your broker and tap `Save`.
 
   <table>
@@ -238,7 +238,7 @@ Click `All Devices` in the `My Photovoltaic Devices` section. After that select 
 
 ![Step 2](assets/config_menu.png)
 
-First enter the password. Only when entered correctly the settings can be modified. Select `Set Domain`, enter the hostname of your broker configured for TLS and save. Then select `Port`, enter the port and save again. Domain and port have to be saved separately, and it may take several attempts until the device picks up the new settings.
+First enter the password: `growatt` followed by today's date, e.g. `growatt20261202`. Only when entered correctly the settings can be modified. Select `Set Domain`, enter the hostname of your broker configured for TLS and save. Then select `Port`, enter the port and save again. Domain and port have to be saved separately, and it may take several attempts until the device picks up the new settings.
 
 Additionally: Block the device from accessing the internet after configuration to prevent it from reverting settings or syncing with the cloud.
 
