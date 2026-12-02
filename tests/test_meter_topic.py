@@ -65,7 +65,7 @@ def _readings(client):
     for call in client.on_command.call_args_list:
         command = call.args[0]
         assert command.function == GrowattModbusFunction.PRESET_MULTIPLE_REGISTER
-        export, imp, valid = struct.unpack(">3H", command.values)
+        export, imp, valid = struct.unpack(">3H", command.values[-6:])
         values.append(None if not valid else (imp if imp else -export))
     return values
 

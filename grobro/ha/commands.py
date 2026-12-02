@@ -69,12 +69,14 @@ def _to_register_value(reg, cmd_type: str, raw_value: str) -> int:
     return raw & 0xFFFF if raw < 0 else raw
 
 
-# Holding registers 310-312 take a smart meter reading (NOAH, NEXA), written the way the
-# Growatt Cloud writes it. Direction is carried by the register holding the magnitude:
-# 310 export, 311 import, 312 marks the reading as valid. All zero withdraws the reading.
-# The device drops a reading after about 120 s, so it has to be sent at least every minute.
+# Holding registers 310-312 take a smart meter reading (NOAH, NEXA). Direction is carried by the
+# register holding the magnitude: 310 export, 311 import, 312 marks the reading as valid. All zero
+# withdraws the reading. The device drops a reading after about 120 s, so it has to be sent at least
+# every minute. The NOAH gets it the way the Growatt Cloud writes it. The NEXA gets the block the
+# datalogger writes for a paired meter, 309-312 with 0 in 309, because it drops 310-312 (#258).
 METER_READING_START = 310
 METER_READING_END = 312
+NEXA_METER_READING_START = 309
 
 
 def supports_meter_reading(known_registers) -> bool:
@@ -83,17 +85,21 @@ def supports_meter_reading(known_registers) -> bool:
 
 def make_meter_reading_command(device_id: str, watts: int | None) -> GrowattModbusFunctionMultiple:
     """Build the write of a meter reading in watts (positive import, negative export), None withdraws it."""
+    values: tuple[int, ...]
     if watts is None:
         values = (0, 0, 0)
     else:
         magnitude = abs(watts)
         values = (magnitude if watts < 0 else 0, magnitude if watts >= 0 else 0, 1)
+    start = METER_READING_START
+    if get_known_registers(device_id) is KNOWN_NEXA_REGISTERS:
+        start, values = NEXA_METER_READING_START, (0, *values)
     return GrowattModbusFunctionMultiple(
         device_id=device_id,
         function=GrowattModbusFunction.PRESET_MULTIPLE_REGISTER,
-        start=METER_READING_START,
+        start=start,
         end=METER_READING_END,
-        values=struct.pack(">3H", *values),
+        values=struct.pack(f">{len(values)}H", *values),
     )
 
 

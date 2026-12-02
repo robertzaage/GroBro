@@ -1,4 +1,4 @@
-"""Smart meter readings supplied by Home Assistant to NOAH and NEXA (holding registers 310-312)."""
+"""Smart meter readings supplied by Home Assistant to NOAH (310-312) and NEXA (309-312)."""
 
 import json
 import struct
@@ -39,7 +39,12 @@ def client():
 
 
 def _values(cmd):
-    return struct.unpack(">3H", cmd.values)
+    """310-312, the NEXA block also has 309, always 0."""
+    values = struct.unpack(f">{len(cmd.values) // 2}H", cmd.values)
+    if cmd.start == 309:
+        assert values[0] == 0
+        return values[1:]
+    return values
 
 
 def test_supported_families():
@@ -57,11 +62,18 @@ def test_supported_families():
         (None, (0, 0, 0)),  # withdraws the reading
     ],
 )
-def test_meter_reading_registers(watts, expected):
-    cmd = make_meter_reading_command(NEXA_ID, watts)
+@pytest.mark.parametrize("device_id, start", [(NOAH_ID, 310), (NEXA_ID, 309)])
+def test_meter_reading_registers(watts, expected, device_id, start):
+    cmd = make_meter_reading_command(device_id, watts)
     assert cmd.function == GrowattModbusFunction.PRESET_MULTIPLE_REGISTER
-    assert (cmd.start, cmd.end) == (310, 312)
+    assert (cmd.start, cmd.end) == (start, 312)
     assert _values(cmd) == expected
+
+
+def test_nexa_gets_the_block_of_the_datalogger_258():
+    """A datalogger with a paired meter writes 309-312 with 0 in 309."""
+    cmd = make_meter_reading_command(NEXA_ID, -400)
+    assert struct.unpack(">4H", cmd.values) == (0, 400, 0, 1)
 
 
 def test_frame_matches_the_growatt_cloud():
