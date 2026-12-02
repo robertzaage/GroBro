@@ -1,4 +1,5 @@
 ### Bug Fixes
++ The NEXA gets meter readings the way a datalogger with a paired meter sends them, so it keeps the meter connected (#258)
 + The SPF `Float Charge Voltage` and `Bulk Charge Voltage` take 48.0–58.4 V like the manual, an SPF 6000 ES PLUS runs at 56.5 V float (#241)
 + The SPF sensors for the battery feed limits and the second output voltage are removed again, an SPF 6000 ES PLUS leaves these registers empty. Delete the leftover entities (#241)
 

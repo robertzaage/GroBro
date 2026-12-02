@@ -128,7 +128,8 @@ main codes 3105/3106, from the MOD TL3-XH manual). Codes without a known text ar
 The `Smart Meter Reading` number writes holding registers 310-312 with one `0x10` write
 (`make_meter_reading_command`), the way the Growatt Cloud does (fixture
 `NoahPresetMultiple_310-312.bin`): 310 holds the magnitude of an export, 311 of an import, 312 is 1
-for a valid reading. All zero withdraws it (`Clear Smart Meter Reading`). The commands are handled
+for a valid reading. The NEXA gets 309-312 with 0 in 309, the block a datalogger writes for a
+paired meter, because it dropped 310-312 (#258). All zero withdraws it (`Clear Smart Meter Reading`). The commands are handled
 before the holding register lookup in `_handle_command`, they have no state topic and no read-back.
 The device drops a reading after about 120 s and reports in input register 6 whether it holds one.
 The `Smart Meter Reading` control never repeats a reading by itself: only the sender of the
