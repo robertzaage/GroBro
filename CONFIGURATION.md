@@ -203,7 +203,27 @@ There are two ways to point your device to your own MQTT server. In both cases y
 
 The ShinePhone app connects to the device via Bluetooth, so you need to be close to it.
 
-- **NEO and NOAH:** Open the device settings, tap `Wifi configuration` -> `Configuration` -> `Connect device` and open the `Advanced` settings.
+- **NEO and NOAH:**
+  1. Open your plant and tap `My device list`.
+  2. Tap the datalogger and choose `Configure`. The app connects to it via Bluetooth.
+  3. Leave the Wi-Fi as it is and tap `Advanced`.
+  4. Open `Server settings` and tap the lock button.
+  5. Enter the password and tap `Unlock`.
+  6. Enter the address and port of your broker and tap `Save`.
+
+  <table>
+    <tr>
+      <td><img src="assets/shinephone/shinephone-1-plant.png" width="180" alt="Step 1: My device list"></td>
+      <td><img src="assets/shinephone/shinephone-2-configure.png" width="180" alt="Step 2: Configure"></td>
+      <td><img src="assets/shinephone/shinephone-3-advanced.png" width="180" alt="Step 3: Advanced"></td>
+    </tr>
+    <tr>
+      <td><img src="assets/shinephone/shinephone-4-unlock.png" width="180" alt="Step 4: lock button"></td>
+      <td><img src="assets/shinephone/shinephone-5-password.png" width="180" alt="Step 5: Unlock"></td>
+      <td><img src="assets/shinephone/shinephone-6-server.png" width="180" alt="Step 6: server and port, Save"></td>
+    </tr>
+  </table>
+
 - **NEXA:** Go to `Grohome`, tap `+` in the upper right corner -> `Add device` -> `Balcony storage` -> `Nexa` and select the device you want to reconfigure. Open the `Advanced` settings.
 
 Replace `mqtt.growatt.com` with the address of your broker configured for TLS and set the port. Use the hostname of your certificate, or with a self-signed certificate the IP address of the broker.
