@@ -195,52 +195,57 @@ docker run --detach \
 
 ## Point your device to the broker
 
-There are two ways to point your device to your own MQTT server. In both cases you need the password, which is based on the current date:
+Your device has to send its data to your broker instead of `mqtt.growatt.com`. You need:
 
-`growatt<YYYYMMDD>`
+- **Address:** the IP address of your broker, or of the GroBro host with the [built-in device broker](#built-in-device-broker). Set to an IP address, the device accepts any certificate. A hostname only works with a certificate from a public CA, see [Certificates](CERTIFICATES.md).
+- **Port:** the TLS port of your broker, usually `7006`. If you mapped it to another port on the host, use that one.
+- **Password:** `growatt` followed by today's date, e.g. `growatt20261202`.
 
 ### Option A: ShinePhone app (Bluetooth)
 
-The ShinePhone app connects to the device via Bluetooth, so you need to be close to it.
+The app connects to the device via Bluetooth, so you need to be close to it.
 
-- **NEO and NOAH:**
-  1. Open your plant and tap `My device list`.
-  2. Tap the datalogger and choose `Configure`. The app connects to it via Bluetooth.
-  3. Leave the Wi-Fi as it is and tap `Advanced`.
-  4. Open `Server settings` and tap the lock button.
-  5. Enter the password and tap `Unlock`. It's `growatt` followed by today's date, e.g. `growatt20261202`.
-  6. Enter the address and port of your broker and tap `Save`.
+**NEO and NOAH:**
 
-  <table>
-    <tr>
-      <td><img src="assets/shinephone/shinephone-1-plant.png" width="180" alt="Step 1: My device list"></td>
-      <td><img src="assets/shinephone/shinephone-2-configure.png" width="180" alt="Step 2: Configure"></td>
-      <td><img src="assets/shinephone/shinephone-3-advanced.png" width="180" alt="Step 3: Advanced"></td>
-    </tr>
-    <tr>
-      <td><img src="assets/shinephone/shinephone-4-unlock.png" width="180" alt="Step 4: lock button"></td>
-      <td><img src="assets/shinephone/shinephone-5-password.png" width="180" alt="Step 5: Unlock"></td>
-      <td><img src="assets/shinephone/shinephone-6-server.png" width="180" alt="Step 6: server and port, Save"></td>
-    </tr>
-  </table>
+1. Open your plant and tap `My device list`.
+2. Tap the datalogger and choose `Configure`.
+3. Leave the Wi-Fi as it is and tap `Advanced`.
+4. Open `Server settings` and tap the lock button.
+5. Enter the password and tap `Unlock`.
+6. Enter the address and port and tap `Save`.
 
-- **NEXA:** Go to `Grohome`, tap `+` in the upper right corner -> `Add device` -> `Balcony storage` -> `Nexa` and select the device you want to reconfigure. Open the `Advanced` settings.
+<table>
+  <tr>
+    <td><img src="assets/shinephone/shinephone-1-plant.png" width="180" alt="Step 1: My device list"></td>
+    <td><img src="assets/shinephone/shinephone-2-configure.png" width="180" alt="Step 2: Configure"></td>
+    <td><img src="assets/shinephone/shinephone-3-advanced.png" width="180" alt="Step 3: Advanced"></td>
+  </tr>
+  <tr>
+    <td><img src="assets/shinephone/shinephone-4-unlock.png" width="180" alt="Step 4: lock button"></td>
+    <td><img src="assets/shinephone/shinephone-5-password.png" width="180" alt="Step 5: password and Unlock"></td>
+    <td><img src="assets/shinephone/shinephone-6-server.png" width="180" alt="Step 6: address, port and Save"></td>
+  </tr>
+</table>
 
-Replace `mqtt.growatt.com` with the address of your broker configured for TLS and set the port. Use the hostname of your certificate, or with a self-signed certificate the IP address of the broker.
+**NEXA:** go to `Grohome`, tap `+` in the upper right corner, then `Add device` → `Balcony storage` → `Nexa` and select your device. Open `Advanced` and continue with steps 4 to 6.
 
 ### Option B: openapi.growatt.com
 
-Open the [openapi.growatt.com](https://openapi.growatt.com) dashboard. Configuration cannot be performed at night when the inverter is off and not connected to the internet.
+This works without being near the device, but only while it's online, so not at night.
 
 ![Step 1](assets/config_dashboard.png)
 
-Click `All Devices` in the `My Photovoltaic Devices` section. After that select the device you want to reconfigure and click `Datalogger Setting`.
+Open [openapi.growatt.com](https://openapi.growatt.com), click `All Devices` in the `My Photovoltaic Devices` section, select your device and click `Datalogger Setting`.
 
 ![Step 2](assets/config_menu.png)
 
-First enter the password: `growatt` followed by today's date, e.g. `growatt20261202`. Only when entered correctly the settings can be modified. Select `Set Domain`, enter the hostname of your broker configured for TLS and save. Then select `Port`, enter the port and save again. Domain and port have to be saved separately, and it may take several attempts until the device picks up the new settings.
+Enter the password. Then select `Set Domain`, enter the address and save, and select `Port`, enter the port and save again. Address and port have to be saved separately.
 
-Additionally: Block the device from accessing the internet after configuration to prevent it from reverting settings or syncing with the cloud.
+### After saving
+
+- The device switches within a few minutes, or after a restart of the datalogger. Until then it still shows `mqtt.growatt.com`, also if the change was accepted. It may take more than one attempt.
+- While the device still talks to the Growatt Cloud, the cloud can set the old server back. Block `mqtt.growatt.com` for the device (e.g. in your router or DNS filter) until it shows up in GroBro. After that, `GROWATT_CLOUD_CONFIG_FILTER` keeps the cloud from changing the settings, also with `GROWATT_CLOUD` on.
+- Check the GroBro device in Home Assistant: your device is listed under `Devices` after its first messages.
 
 ## Environment Variable Reference
 

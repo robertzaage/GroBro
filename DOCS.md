@@ -37,7 +37,7 @@ All other options are optional. Every option is explained in the [configuration 
 
 ## Point your device to the broker
 
-Set the MQTT server of your device to your hostname and port 7006 in the ShinePhone app, see [Point your device to the broker](https://github.com/robertzaage/GroBro/blob/main/CONFIGURATION.md#point-your-device-to-the-broker). With `GROWATT_CLOUD` on, the ShinePhone app keeps working.
+Set the MQTT server of your device to the IP address of your broker (or of your Home Assistant with the built-in device broker) and port 7006, in the ShinePhone app or on openapi.growatt.com, see [Point your device to the broker](https://github.com/robertzaage/GroBro/blob/main/CONFIGURATION.md#point-your-device-to-the-broker). With `GROWATT_CLOUD` on, the ShinePhone app keeps working.
 
 ## Check that it works
 
