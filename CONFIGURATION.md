@@ -239,7 +239,7 @@ Open [openapi.growatt.com](https://openapi.growatt.com), click `All Devices` in 
 
 ![Step 2](assets/config_menu.png)
 
-Enter the password. Then select `Set Domain`, enter the address and save, and select `Port`, enter the port and save again. Address and port have to be saved separately.
+Enter the password. Then select `Set IP` for an IP address or `Set Domain` for a hostname, enter the address and save, and select `Port`, enter the port and save again. Address and port have to be saved separately.
 
 ### After saving
 
