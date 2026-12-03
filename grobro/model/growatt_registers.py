@@ -286,8 +286,8 @@ INVERTER_PREFIXES: dict[str, tuple[str, GroBroRegisters]] = {
 }
 
 # Dataloggers used with different inverter families. Their devices are identified by the
-# inverter serial, the map in DEVICE_PREFIXES is only the fallback (ShineWiFi-X: MOD).
-GENERIC_DATALOGGER_PREFIXES = ("VWQ",)
+# inverter serial, the map in DEVICE_PREFIXES is only the fallback (ShineWiFi-X: MOD, ShineWiLan-X2: MIN-XH2).
+GENERIC_DATALOGGER_PREFIXES = ("VWQ", "ZGQ")
 
 # Devices identified by their inverter serial, keyed by the serial in the MQTT topic
 DETECTED_DEVICES: dict[str, tuple[str, GroBroRegisters]] = {}

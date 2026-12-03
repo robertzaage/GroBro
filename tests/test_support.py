@@ -157,6 +157,27 @@ def test_unknown_devices_are_recorded():
     assert "ZZZ0000000000" in stats.frames.frames()
 
 
+def test_unknown_messages_are_in_the_bundle_without_text_281():
+    """Messages GroBro doesn't decode, e.g. to find meter values, with every text masked."""
+    stats = BridgeStats()
+    _, gc = _clients(stats)
+    from grobro.grobro.builder import scramble
+    device_id = "ZGQ0000TEST0001"
+    body = device_id.encode().ljust(30, b"\x00") + b"MyWifi\x00secret123\x00" + bytes([0x00, 0x7B, 0x01, 0x02, 0x41, 0x42])
+    frame = b"\x00\x01\x00\x07" + len(body).to_bytes(2, "big") + b"\x01\x77" + body
+    gc._client.on_message(None, None, _msg(f"c/33/{device_id}", scramble(frame)))
+
+    bundle = support.build_bundle(stats, {}, {})
+    text = json.dumps(bundle)
+    (_, device), = bundle["devices"].items()
+    sent = bytes.fromhex(device["unknown_frames"][0]["hex"])
+    assert sent[:8] == frame[:8] and len(sent) == len(frame)
+    for secret in (device_id, "MyWifi", "secret123"):
+        assert secret.encode() not in sent and secret not in text and secret.encode().hex() not in text
+    # Short runs and numbers stay
+    assert sent.endswith(bytes([0x00, 0x7B, 0x01, 0x02, 0x41, 0x42]))
+
+
 def test_write_failure_is_reported(monkeypatch, tmp_path):
     blocker = tmp_path / "file"
     blocker.write_text("")

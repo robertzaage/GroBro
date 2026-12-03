@@ -158,6 +158,7 @@ class Client(ConfigMixin, ModbusMixin, CloudForwardMixin):
                 # NOAH: msg type 37 is the response when setting a register was successful,
                 # msg type 831 looks like published holding registers. Both aren't handled yet.
                 LOG.debug("Unknown message type %s from %s: %s", msg_type, device_id, unscrambled.hex())
+                self._stats.unknown_frames.record(device_id, unscrambled)
         except Exception as e:
             self._stats.decode_error(device_id)
             LOG.error("Processing the message of %s on %s failed: %s", device_id, msg.topic, e)

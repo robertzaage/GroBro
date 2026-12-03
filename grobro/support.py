@@ -1,7 +1,8 @@
 """Support bundle: one anonymized file with what is needed to analyze a device in an issue.
 
 Only Modbus register frames are kept, never the datalogger config (Wi-Fi, IP addresses,
-broker settings). With GROWATT_CLOUD, also the Modbus frames the cloud sent to the devices. Serials of devices, inverters and battery packs are masked in all values
+broker settings). With GROWATT_CLOUD, also the Modbus frames the cloud sent to the devices.
+Messages GroBro doesn't decode are kept with all text in them masked, they could hold anything. Serials of devices, inverters and battery packs are masked in all values
 and frames, keeping their first characters so the device family stays recognizable.
 """
 
@@ -27,6 +28,7 @@ from grobro.model.growatt_registers import (
 LOG = logging.getLogger(__name__)
 
 FRAMES_PER_DEVICE = 50
+UNKNOWN_FRAMES_PER_DEVICE = 20
 LOG_LINES = 300
 LOG_FORMAT = "%(asctime)s [%(levelname)s] %(message)s"
 IPV4 = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
@@ -35,6 +37,10 @@ VERSION_CONTEXT = re.compile(r"(?:^|[\s(])(?:sw_|fw_|hw_|datalogger_)?version\s*
 KEEP_PREFIX = 4
 # Serial-like ASCII runs in raw frames, e.g. battery serials the published state doesn't show
 SERIAL_RUN = re.compile(rb"[A-Za-z0-9]{8,}")
+# Any text in unknown messages: Wi-Fi names, passwords, hosts
+TEXT_RUN = re.compile(rb"[\x20-\x7e]{4,}")
+# Transaction id, protocol, length and msg type, the rest of an unknown message is masked
+HEADER_SIZE = 8
 
 # Options without secrets, hosts or serials
 SAFE_SETTINGS = (
@@ -162,6 +168,12 @@ class Anonymizer:
         return frame
 
 
+def _mask_text(frame: bytes) -> bytes:
+    """Replace all text after the msg type by X, serials included, numbers keep their place."""
+    body = TEXT_RUN.sub(lambda m: b"X" * len(m.group(0)), frame[HEADER_SIZE:])
+    return frame[:HEADER_SIZE] + body
+
+
 def iso(ts: float | None) -> str | None:
     return datetime.fromtimestamp(ts, UTC).isoformat(timespec="seconds") if ts else None
 
@@ -250,8 +262,11 @@ def build_bundle(
     broker_info = stats.device_broker_info() if getattr(stats, "device_broker_info", None) else {}
     frames = stats.frames.frames()
     cloud_frames = stats.cloud_frames.frames()
+    unknown_frames = stats.unknown_frames.frames()
     devices = stats.devices()
-    device_ids = sorted(set(devices) | set(frames) | set(cloud_frames) | set(device_details) | set(broker_info))
+    device_ids = sorted(
+        set(devices) | set(frames) | set(cloud_frames) | set(unknown_frames) | set(device_details) | set(broker_info)
+    )
 
     states: dict[str, dict] = {}
     for device_id in device_ids:
@@ -303,6 +318,10 @@ def build_bundle(
             "cloud_frames": [
                 {"time": ts, "hex": anonymizer.frame(frame).hex()}
                 for ts, frame in cloud_frames.get(device_id, [])
+            ],
+            "unknown_frames": [
+                {"time": ts, "hex": _mask_text(anonymizer.frame(frame)).hex()}
+                for ts, frame in unknown_frames.get(device_id, [])
             ],
         }
 

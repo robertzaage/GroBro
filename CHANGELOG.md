@@ -1,3 +1,7 @@
+### New Features
++ A MID or MOD behind a ShineWiLan-X2 is recognized by its inverter serial, and MOD and MID get the battery and status values of the MIN TL-XH. Battery voltages of a MID were 10 times too small (#281)
++ The support bundle also contains messages GroBro doesn't decode yet, with all text in them masked (#281)
+
 ## v3.4.1
 ### New Features
 + The configuration guide shows step by step with screenshots how to point a NEO, NOAH or NEXA to GroBro in the ShinePhone app (#277)
