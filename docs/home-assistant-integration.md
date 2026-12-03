@@ -176,7 +176,9 @@ certificates in `tests/data/certs` (test CA, EC server key) only exist for the t
 
 The grobro client records the last 50 register frames of every device (also unknown ones) before
 identifying it, and with `GROWATT_CLOUD` the last 50 Modbus frames the cloud sent to each device
-(`BridgeStats.cloud_frames`, recorded in `forward.py`). Config messages are never recorded. The `Create Support Bundle` button
+(`BridgeStats.cloud_frames`, recorded in `forward.py`). The last 20 messages GroBro doesn't decode go
+into `unknown_frames`, with every text run of 4 or more characters after the msg type replaced by `X`,
+because they could hold Wi-Fi names or passwords. Config messages are never recorded. The `Create Support Bundle` button
 (`<base>/button/grobro/grobro_bridge/support_bundle/set`) builds a JSON file in
 `<CONFIG_DIR>/support` with the safe options (`SAFE_SETTINGS`), the last states, holding values and
 frames per device, and the last 300 log lines from `support.LOG_RECORDER` (INFO and above; the

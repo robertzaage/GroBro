@@ -6,7 +6,7 @@ import time
 from collections.abc import Callable
 from threading import Lock
 
-from grobro.support import FrameRecorder
+from grobro.support import UNKNOWN_FRAMES_PER_DEVICE, FrameRecorder
 
 
 class BridgeStats:
@@ -23,6 +23,8 @@ class BridgeStats:
         self.frames = FrameRecorder()
         # Modbus frames the Growatt Cloud sent to the devices, to see what it changes (#194)
         self.cloud_frames = FrameRecorder()
+        # Messages GroBro doesn't decode, to find values it doesn't read yet (#281)
+        self.unknown_frames = FrameRecorder(UNKNOWN_FRAMES_PER_DEVICE)
         # Per device what the built-in device broker saw, set by its transport (DEVICE_BROKER=builtin)
         self.device_broker_info: Callable[[], dict[str, dict]] | None = None
         self.last_support_bundle: str | None = None

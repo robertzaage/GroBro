@@ -119,6 +119,33 @@ def test_shinewifi_x_with_unknown_inverter_stays_mod():
     assert regs.get_device_type_name("VWQ0000TEST0001") == "MOD"
 
 
+def test_shinewilan_x2_follows_the_inverter_serial_281():
+    # ZGQ (ShineWiLan-X2) falls back to MIN-XH2, a MID behind it gets the MOD map
+    assert regs.get_known_registers("ZGQ0000TEST0001") is regs.KNOWN_XH2_REGISTERS
+    assert regs.detect_device_by_inverter_serial("ZGQ0000TEST0001", "ZZZ0TEST01") is None
+    assert regs.get_device_type_name("ZGQ0000TEST0001") == "MIN-XH2"
+    assert regs.detect_device_by_inverter_serial("ZGQ0000TEST0001", "KLN0TEST01") is regs.KNOWN_MOD_REGISTERS
+    assert regs.get_device_type_name("ZGQ0000TEST0001") == "MID TL3-XH"
+
+
+def test_mid_battery_values_281():
+    """Raw values of a MID 15KTL3-XH with APX battery, ShinePhone showed 729.3 V and 387.8 V."""
+    frame = bytearray(unscramble(_frame_with_inverter_serial("KLN0TEST01")))
+    block_3125 = 79 + 125 * 2 + 4
+    for register, raw in ((3169, 7334), (3216, 3880), (3217, 0xFFCB), (3172, 7334)):
+        offset = block_3125 + (register - 3125) * 2
+        frame[offset : offset + 2] = struct.pack(">H", raw)
+    client = _client()
+    client._client.on_message(None, None, _msg("c/33/ZGQ0000TEST0001", scramble(bytes(frame))))
+
+    payload = client.on_input_register.call_args.args[0].payload
+    assert payload["Vbat"] == pytest.approx(733.4)
+    assert payload["BMS_BatteryVolt"] == pytest.approx(388.0)
+    assert payload["BMS_BatteryCurr"] == pytest.approx(-5.3)
+    assert payload["Vbus1"] == pytest.approx(733.4)
+    assert "BMS_SOC" in payload and "SysState_Mode" in payload
+
+
 @pytest.mark.parametrize(
     "type_code, name, registers",
     [
