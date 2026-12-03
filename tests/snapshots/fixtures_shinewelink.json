@@ -1068,7 +1068,7 @@ true
 ],
 [
 "homeassistant/grobro/PTQ0TEST01/state",
-"@099538423ad3",
+"@b2e1ddaafc51",
 false
 ],
 [
@@ -1083,7 +1083,7 @@ true
 ]
 ],
 "payloads": {
-"@099538423ad3": {
+"@b2e1ddaafc51": {
 "AFCI_Status": "Waiting",
 "BDC_OnOffState": "No BDC Connect",
 "DCI_R": 0.0,
@@ -1166,7 +1166,7 @@ true
 "Temp3": 36.7,
 "Temp4": 36.7,
 "Temp5": 0.0,
-"Time_total": "\u0001;4",
+"Time_total": 4052.594,
 "Vac1": 228.5,
 "Vac2": 0.0,
 "Vac3": 0.0,
@@ -1178,7 +1178,7 @@ true
 "Vpv3": 0.0,
 "Vpv4": 0.0,
 "Warning_code": 0.0,
-"inv_start_delay_time": "<"
+"inv_start_delay_time": 60
 },
 "@b571dd4b2c80": {
 "avty": [

@@ -910,15 +910,21 @@
           "size": 4
         },
         "data": {
-          "data_type": "STRING"
+          "data_type": "FLOAT",
+          "float_options": {
+            "delta": 0.0,
+            "multiplier": 0.0001388889
+          }
         }
       },
       "homeassistant": {
         "name": "Work time total",
         "publish": false,
-        "state_class": "measurement",
-        "unit_of_measurement": "s",
-        "icon": "mdi:information-outline"
+        "state_class": "total_increasing",
+        "device_class": "duration",
+        "unit_of_measurement": "h",
+        "icon": "mdi:timer-outline",
+        "entity_category": "diagnostic"
       }
     },
     "Eac_today": {
@@ -1926,7 +1932,7 @@
           "size": 2
         },
         "data": {
-          "data_type": "STRING"
+          "data_type": "INT"
         }
       },
       "homeassistant": {

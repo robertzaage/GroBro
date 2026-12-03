@@ -45,6 +45,14 @@ def test_parse_noah_message_unknown_type():
     assert result is None
 
 
+def test_parse_short_fe18_281():
+    """A ShineWiLan-X2 sends a 41 byte 0xFE18 every 5 minutes."""
+    data = b"\x00\x01\x00\x07\x00\x21\xfe\x18" + b"\x00" * 16 + b"\x00" * 17
+    result = parser.parse_noah_message(data)
+    assert result["message_type"] == 0xFE18
+    assert result["tlv_length"] == 0 and result["datetime"] == ""
+
+
 def test_parse_noah_fe19_payload_too_short():
     data = b"\x00\x01\x00\x07\x00\x10\xfe\x19" + b"\x00" * 16 + b"\x00" * 17
     result = parser.parse_noah_fe19(data)
