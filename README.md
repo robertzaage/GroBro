@@ -23,8 +23,8 @@ Join us at [#grobro:matrix.org](https://matrix.to/#/#grobro:matrix.org)
 | NEO (e.g. NEO 800M-X, NEO 2000) | Balcony inverter | `QMN` | ✅ | ✅ |
 | NOAH 2000 | Balcony battery | `0PVP` | ✅ | ✅, smart meter readings 🧪 |
 | NEXA 2000 | Balcony battery | `0HVR` | ✅ | ✅, weekdays and smart meter readings 🧪 |
-| SPF (Shine WiFi-X) | Off-grid inverter | `HAQ` | ✅ | 🧪 |
-| TL-XH2 | Hybrid inverter | `ZGQ` | ✅, battery values 🧪 | 🧪 |
+| SPF (Shine WiFi-X) | Off-grid inverter | `HAQ` | ✅ | ✅ charge currents and buzzer, others 🧪 |
+| ShineWiLan-X2 (e.g. MIN TL-XH, MID TL3-XH) | Hybrid inverter | `ZGQ` | ✅, battery values 🧪 | 🧪 |
 | ShineWiFi-X (e.g. MOD series) | Datalogger, the inverter is identified by its serial | `VWQ` | 🧪 | 🧪 |
 | ShineWeLink-X2 | Datalogger for LoRa inverters like the NEO 1000M-X | `RAQ` / `PTQ` | ✅ | ✅ |
 
