@@ -1958,7 +1958,7 @@ true
 ],
 [
 "homeassistant/device/VWQ000SNAP00001/config",
-"@f6ec0fb50f0c",
+"@fe3756a9e03f",
 true
 ],
 [
@@ -1993,7 +1993,7 @@ false
 ],
 [
 "homeassistant/grobro/VWQ000SNAP00001/state",
-"@ea630b812960",
+"@60398c848df6",
 false
 ],
 [
@@ -2298,7 +2298,7 @@ true
 ],
 [
 "homeassistant/device/VWQ000SNAP00001/config",
-"@f6ec0fb50f0c",
+"@fe3756a9e03f",
 true
 ],
 [
@@ -2428,17 +2428,7 @@ false
 "url": "https://github.com/robertzaage/GroBro"
 }
 },
-"@c357c0de4a26": {
-"debug_logging": "OFF",
-"decode_errors": 0,
-"devices": 0,
-"last_support_bundle": null,
-"messages": 0,
-"source_connected": "OFF",
-"started": "1970-01-01T00:00:00+00:00",
-"version": "0.0.0-test"
-},
-"@ea630b812960": {
+"@60398c848df6": {
 "AFCI_Status": "Waiting",
 "BDC_OnOffState": "No BDC Connect",
 "DCI_R": 18.5,
@@ -2532,7 +2522,7 @@ false
 "Temp3": 60.5,
 "Temp4": 67.5,
 "Temp5": 74.5,
-"Time_total": "S032",
+"Time_total": 111.5,
 "Vac1": 6.5,
 "Vac2": 27.5,
 "Vac3": 48.5,
@@ -2545,9 +2535,19 @@ false
 "Vpv3": 63.5,
 "Vpv4": 84.5,
 "Warning_code": 17.5,
-"inv_start_delay_time": "S076"
+"inv_start_delay_time": 80
 },
-"@f6ec0fb50f0c": {
+"@c357c0de4a26": {
+"debug_logging": "OFF",
+"decode_errors": 0,
+"devices": 0,
+"last_support_bundle": null,
+"messages": 0,
+"source_connected": "OFF",
+"started": "1970-01-01T00:00:00+00:00",
+"version": "0.0.0-test"
+},
+"@fe3756a9e03f": {
 "avty": [
 {
 "t": "homeassistant/grobro/VWQ000SNAP00001/availability"
@@ -3201,14 +3201,16 @@ false
 "value_template": "{{ value_json['Temp4'] }}"
 },
 "grobro_VWQ000SNAP00001_Time_total": {
-"device_class": null,
-"icon": "mdi:information-outline",
+"device_class": "duration",
+"entity_category": "diagnostic",
+"icon": "mdi:timer-outline",
 "name": "Total work time",
 "platform": "sensor",
-"state_class": "measurement",
+"state_class": "total_increasing",
 "state_topic": "homeassistant/grobro/VWQ000SNAP00001/state",
+"suggested_display_precision": 4,
 "unique_id": "grobro_VWQ000SNAP00001_Time_total",
-"unit_of_measurement": "s",
+"unit_of_measurement": "h",
 "value_template": "{{ value_json['Time_total'] }}"
 },
 "grobro_VWQ000SNAP00001_Vac1": {

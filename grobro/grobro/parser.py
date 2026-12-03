@@ -195,8 +195,9 @@ def parse_noah_fe18(data: bytes) -> dict:
              + field_1(2B) + field_2(2B) + ASCII_datetime(19B)}.
     """
     payload = data[24:]
-    sub_type = struct.unpack_from(">H", payload, 14)[0]
-    tlv_len = struct.unpack_from(">H", payload, 16)[0]
+    # A ShineWiLan-X2 sends a shorter one every 5 minutes (#281)
+    sub_type = struct.unpack_from(">H", payload, 14)[0] if len(payload) >= 16 else 0
+    tlv_len = struct.unpack_from(">H", payload, 16)[0] if len(payload) >= 18 else 0
     f1 = struct.unpack_from(">H", payload, 18)[0] if len(payload) >= 20 else 0
     f2 = struct.unpack_from(">H", payload, 20)[0] if len(payload) >= 22 else 0
     datetime_str = payload[22:41].decode("ascii", errors="replace") if len(payload) >= 41 else ""

@@ -2183,7 +2183,7 @@ true
 ],
 [
 "homeassistant/device/ZGQ000SNAP00001/config",
-"@9e60f93761db",
+"@70f0cfa58480",
 true
 ],
 [
@@ -2218,7 +2218,7 @@ false
 ],
 [
 "homeassistant/grobro/ZGQ000SNAP00001/state",
-"@e97200d6b410",
+"@c41c9ffed032",
 false
 ],
 [
@@ -2523,7 +2523,7 @@ true
 ],
 [
 "homeassistant/device/ZGQ000SNAP00001/config",
-"@9e60f93761db",
+"@70f0cfa58480",
 true
 ],
 [
@@ -2653,7 +2653,7 @@ false
 "url": "https://github.com/robertzaage/GroBro"
 }
 },
-"@9e60f93761db": {
+"@70f0cfa58480": {
 "avty": [
 {
 "t": "homeassistant/grobro/ZGQ000SNAP00001/availability"
@@ -3356,14 +3356,16 @@ false
 "value_template": "{{ value_json['Temp4'] }}"
 },
 "grobro_ZGQ000SNAP00001_Time_total": {
-"device_class": null,
-"icon": "mdi:information-outline",
+"device_class": "duration",
+"entity_category": "diagnostic",
+"icon": "mdi:timer-outline",
 "name": "Total work time",
 "platform": "sensor",
-"state_class": "measurement",
+"state_class": "total_increasing",
 "state_topic": "homeassistant/grobro/ZGQ000SNAP00001/state",
+"suggested_display_precision": 4,
 "unique_id": "grobro_ZGQ000SNAP00001_Time_total",
-"unit_of_measurement": "s",
+"unit_of_measurement": "h",
 "value_template": "{{ value_json['Time_total'] }}"
 },
 "grobro_ZGQ000SNAP00001_Vac1": {
@@ -4178,7 +4180,7 @@ false
 "started": "1970-01-01T00:00:00+00:00",
 "version": "0.0.0-test"
 },
-"@e97200d6b410": {
+"@c41c9ffed032": {
 "AFCI_Status": "Waiting",
 "BDC1_Flag": 0,
 "BDC_OnOffState": "No BDC Connect",
@@ -4313,7 +4315,7 @@ false
 "Temp5": 67.5,
 "TempA": 92.5,
 "TempB": 99.5,
-"Time_total": "S032",
+"Time_total": 111.5,
 "Vac1": 6.5,
 "Vac2": 27.5,
 "Vac3": 48.5,
@@ -4329,7 +4331,7 @@ false
 "Vpv4": 84.5,
 "WarnCode": 36.5,
 "Warning_code": 10.5,
-"inv_start_delay_time": "S075"
+"inv_start_delay_time": 73
 }
 }
 }

@@ -14,7 +14,11 @@ from grobro.model.mqtt_config import MQTTConfig
 DATA_DIR = Path(__file__).parent / "model" / "data"
 
 # NeoReadInputRegisters.bin carries the 3000-3124 and 3125-3249 blocks, see test_mod_registers.py
-BLOCK_3125 = 79 + 125 * 2 + 4
+BLOCK_3000 = 79
+BLOCK_3125 = BLOCK_3000 + 125 * 2 + 4
+
+# Total work time and start delay of a MID 15KTL3-XH (#281), registers 3047-3048 and 3115
+CAPTURE_3000 = {3047: [0x0567, 0x92E0], 3115: [30]}
 
 # Battery block of a MIN 6000TL-XH, read from a real device (registers 3164-3181 and 3189-3231)
 CAPTURE = {
@@ -27,6 +31,10 @@ CAPTURE = {
 @pytest.fixture
 def xh2_payload():
     frame = bytearray(unscramble((DATA_DIR / "NeoReadInputRegisters.bin").read_bytes()))
+    for start, words in CAPTURE_3000.items():
+        offset = BLOCK_3000 + (start - 3000) * 2
+        raw = struct.pack(f">{len(words)}H", *words)
+        frame[offset : offset + len(raw)] = raw
     for start, words in CAPTURE.items():
         offset = BLOCK_3125 + (start - 3125) * 2
         raw = struct.pack(f">{len(words)}H", *words)
@@ -48,6 +56,8 @@ def xh2_payload():
 @pytest.mark.parametrize(
     "key, expected",
     [
+        ("Time_total", 12593.6),  # hours, from 0.5 s steps
+        ("inv_start_delay_time", 30),
         ("SysState_Mode", "Discharging"),
         ("SysState_State", "Normal"),
         ("FaultCode", 0),
