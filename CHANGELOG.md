@@ -1,3 +1,7 @@
+## v3.4.1
+### New Features
++ The configuration guide shows step by step with screenshots how to point a NEO, NOAH or NEXA to GroBro in the ShinePhone app (#277)
+
 ### Bug Fixes
 + MIN, MOD and NEO show `Total work time` in hours and the start delay in seconds instead of unreadable text (#281)
 + No more error every 5 minutes for a short message some ShineWiLan-X2 dataloggers send (#281)
