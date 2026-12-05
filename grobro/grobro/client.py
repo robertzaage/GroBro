@@ -150,6 +150,8 @@ class Client(ConfigMixin, ModbusMixin, CloudForwardMixin):
                 LOG.info("%s accepted the write of config register %s", cfg["device_id"], cfg["register_no"])
             elif msg_type == 0x6F64:
                 self._handle_smart_meter(unscrambled)
+            elif msg_type == parser.METER_MSG_TYPE and self._handle_meter(device_id, unscrambled):
+                pass
             elif self._handle_noah_config(device_id, unscrambled):
                 pass
             elif self._handle_preset_response(device_id, unscrambled):

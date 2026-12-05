@@ -47,7 +47,7 @@ All values and controls per device are listed in the [register maps](https://rob
 - MQTT auto-discovery, sensors split into measurements, diagnostics and configuration
 - Combined `Status` sensor with the derating reason, fault and warning texts, e.g. `Normal – Grid voltage high`, and a `Fault` event for automations
 - Devices come back with their last values and settings right after a Home Assistant restart and become unavailable when GroBro stops
-- Smart meter readings reported by NOAH and NEXA (e.g. EcoTracker, Shelly) as sensors
+- Smart meter readings reported by NOAH and NEXA (e.g. EcoTracker, Shelly) as sensors, and the meter wired to an inverter behind a ShineWiLan-X2
 - Optionally keeps the last known values of disconnected batteries, also across restarts, and every stacked battery pack in its slot
 
 **Control**

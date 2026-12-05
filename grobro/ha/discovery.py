@@ -21,6 +21,7 @@ from grobro.ha.state import (
     _resolve_max_bat,
     has_fault_events,
     has_stacked_pv,
+    meter_state_topic,
 )
 from grobro.ha.time_sync import SWITCH_NAME as TIME_SYNC_SWITCH
 from grobro.ha.time_sync import supports_time_sync
@@ -28,6 +29,8 @@ from grobro.model.growatt_registers import (
     DETECTED_DEVICES,
     GENERIC_DATALOGGER_PREFIXES,
     INVERTER_SERIALS,
+    KNOWN_METER_REGISTERS,
+    METER_DEVICES,
     GroBroRegisters,
     get_device_type_name,
     get_known_registers,
@@ -266,6 +269,24 @@ class DiscoveryMixin(ClientState):
                 cmps[unique_id]["entity_category"] = state.homeassistant.entity_category
             if not state.homeassistant.enabled_by_default:
                 cmps[unique_id]["enabled_by_default"] = False
+
+        # Meter wired to the inverter, only once it sent values, as most inverters have none (#281)
+        if device_id in METER_DEVICES:
+            for name, register in KNOWN_METER_REGISTERS.input_registers.items():
+                ha = register.homeassistant
+                unique_id = f"grobro_{device_id}_{name}"
+                cmps[unique_id] = {
+                    "platform": "sensor",
+                    "name": ha.name,
+                    "state_topic": meter_state_topic(device_id),
+                    "value_template": f"{{{{ value_json['{name}'] }}}}",
+                    "unique_id": unique_id,
+                    "device_class": ha.device_class,
+                    "state_class": ha.state_class,
+                    "unit_of_measurement": ha.unit_of_measurement,
+                    "icon": ha.icon,
+                    "suggested_display_precision": display_precision(register.growatt.data),
+                }
 
         # Combined status text (status, derating reason and fault code)
         if _has_status_summary(known_registers):

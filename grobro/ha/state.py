@@ -5,12 +5,14 @@ from __future__ import annotations
 import json
 import logging
 import re
+import time
 
-from grobro import settings
+from grobro import detection, settings
 from grobro.ha.base import ClientState
 from grobro.ha.firmware import _COMBINED_FIRMWARE_PREFIXES, compose_combined_firmware
 from grobro.model.growatt_codes import fault_text, warning_keys, warning_texts
 from grobro.model.growatt_registers import (
+    METER_DEVICES,
     HomeAssistantHoldingRegisterInput,
     HomeAssistantInputRegister,
     get_known_registers,
@@ -92,6 +94,10 @@ def _resolve_max_bat(device_id: str, payload: dict | None = None) -> int:
 
 def _bat_count_known(device_id: str) -> bool:
     return isinstance(settings.MAX_BAT, int) or device_id in _MAX_BAT_CACHE
+
+
+def meter_state_topic(device_id: str) -> str:
+    return f"{settings.HA_BASE_TOPIC}/grobro/{device_id}/meter/state"
 
 
 def map_enum_value(reg, value):
@@ -365,6 +371,7 @@ class StateMixin(ClientState):
         self._publish_device_discovery(device_id, effective_max_bat)
         self._publish_availability(device_id, True)
         self._read_all_once_seen(device_id)
+        self._last_values_at[device_id] = time.time()
         if settings.DEVICE_TIMEOUT > 0:
             self._reset_device_timer(device_id)
 
@@ -407,6 +414,21 @@ class StateMixin(ClientState):
 
         state_str = json.dumps(payload, separators=(",", ":"))
         # Also used when Home Assistant restarts, see _republish_after_ha_restart
+        self._last_states[topic] = state_str
+        self._client.publish(topic, state_str, retain=settings.PUBLISH_SENSORS_RETAINED)
+
+    def publish_meter(self, device_id: str, values: dict):
+        """Values of the meter wired to the inverter. They come in their own message, so they
+        get their own topic and don't replace the inverter values."""
+        if not get_known_registers(device_id):
+            return
+        if device_id not in METER_DEVICES:
+            LOG.info("Found a meter at %s", device_id)
+            METER_DEVICES.add(device_id)
+            detection.save_if_changed()
+        self._publish_device_discovery(device_id)
+        topic = meter_state_topic(device_id)
+        state_str = json.dumps(values, separators=(",", ":"))
         self._last_states[topic] = state_str
         self._client.publish(topic, state_str, retain=settings.PUBLISH_SENSORS_RETAINED)
 

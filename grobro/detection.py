@@ -1,4 +1,4 @@
-"""Persists the devices identified behind unknown or generic dataloggers.
+"""Persists the devices identified behind unknown or generic dataloggers and which have a meter.
 
 Detection only happens with the first register message of a device. Without this file a
 restart would publish the discovery with the fallback map first and change it once the
@@ -20,6 +20,7 @@ from grobro.model.growatt_registers import (
     KNOWN_SPF_REGISTERS,
     KNOWN_SPH_REGISTERS,
     KNOWN_XH2_REGISTERS,
+    METER_DEVICES,
 )
 
 LOG = logging.getLogger(__name__)
@@ -51,6 +52,8 @@ def snapshot() -> dict:
             devices.setdefault(device_id, {}).update({"type": type_name, "map": map_name})
     for device_id, serial in list(INVERTER_SERIALS.items()):
         devices.setdefault(device_id, {})["inverter_serial"] = serial
+    for device_id in list(METER_DEVICES):
+        devices.setdefault(device_id, {})["meter"] = True
     return devices
 
 
@@ -75,6 +78,8 @@ def load() -> None:
             DETECTED_DEVICES.setdefault(device_id, (info["type"], registers))
         if isinstance(info.get("inverter_serial"), str):
             INVERTER_SERIALS.setdefault(device_id, info["inverter_serial"])
+        if info.get("meter") is True:
+            METER_DEVICES.add(device_id)
     with _lock:
         _saved = snapshot()
 

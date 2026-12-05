@@ -5,10 +5,12 @@ from __future__ import annotations
 import logging
 
 from grobro import detection
+from grobro.grobro import parser
 from grobro.grobro.base import DeviceClientState
 from grobro.model.growatt_registers import (
     DEVICE_TYPE_CODE_REGISTERS,
     GENERIC_DATALOGGER_PREFIXES,
+    KNOWN_METER_REGISTERS,
     GrowattRegisterPosition,
     HomeAssistantHoldingRegisterInput,
     HomeAssistantHoldingRegisterValue,
@@ -162,6 +164,31 @@ class ModbusMixin(DeviceClientState):
                 return
             state.payload[name] = value
         self._deliver(self.on_input_register, state)
+
+    def _handle_meter(self, device_id: str, unscrambled: bytes) -> bool:
+        """Values of the meter wired to the inverter (#281)."""
+        meter = parser.parse_meter(unscrambled)
+        if not meter:
+            return False
+        modbus_device_id = self._ptq_for_raq.get(device_id) or device_id
+        self._stats.frames.record(modbus_device_id, unscrambled)
+        block = GrowattModbusBlock(start=0, end=len(meter["values"]) // 2 - 1, values=meter["values"])
+        message = GrowattModbusMessage(
+            transaction_id=0,
+            metadata=None,
+            device_id=modbus_device_id,
+            function=GrowattModbusFunction.READ_INPUT_REGISTER,
+            register_blocks=[block],
+        )
+        values = {}
+        for name, register in KNOWN_METER_REGISTERS.input_registers.items():
+            value = register.growatt.data.parse(message.get_data(register.growatt.position))
+            if value is not None:
+                values[name] = value
+        LOG.debug("Meter values of %s: %s", modbus_device_id, values)
+        if values:
+            self._deliver(self.on_meter, modbus_device_id, values)
+        return True
 
     def _request_device_type_code(self, device_id: str):
         """Ask an unknown device once for its device type code (holding register 43)."""

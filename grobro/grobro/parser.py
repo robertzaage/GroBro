@@ -281,6 +281,34 @@ def parse_noah_6f64(data: bytes) -> dict:
     }
 
 
+METER_MSG_TYPE = 0x0120
+
+
+def parse_meter(data: bytes) -> dict | None:
+    """
+    Type 0x0120: values of the meter wired to the inverter, sent by a ShineWiLan-X2 every 5 minutes.
+    Structure:
+        [0:8]   - header (2B transaction, 2B const7, 2B len, 1B unit, 1B type 0x20)
+        [8:38]  - datalogger serial (30B ASCII, zero-padded)
+        [38:68] - inverter serial (30B ASCII, zero-padded)
+        [68:74] - timestamp (6B: year-2000, month, day, hour, minute, second)
+        [74:76] - length of the values (2B big-endian)
+        [76:]   - values, 32-bit words, see growatt_meter_registers.json
+        [-2:]   - checksum (ignored)
+    """
+    if len(data) < 76:
+        return None
+    values_len = struct.unpack_from(">H", data, 74)[0]
+    values = data[76:76 + values_len]
+    if len(values) != values_len:
+        return None
+    return {
+        "device_id": clean_serial(data[8:38]),
+        "inverter_serial": clean_serial(data[38:68]),
+        "values": values,
+    }
+
+
 NOAH_DECODERS = {
     0x0110: parse_noah_0110,
     0x0125: parse_noah_0125,

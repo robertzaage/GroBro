@@ -32,6 +32,7 @@ class DeviceClientState:
     on_input_register: Callable[[HomeAssistantInputRegister], None]
     on_holding_register_input: Callable[[HomeAssistantHoldingRegisterInput], None]
     on_config_read_response: Callable[[str, int, str | int], None] | None = None
+    on_meter: Callable[[str, dict], None]
 
     @staticmethod
     def _deliver(callback, *args):
