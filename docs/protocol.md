@@ -56,6 +56,7 @@ Dispatch priority in `_on_message`:
 | 5 | ShineWeLink config | 0x0129 (297) | ShineWeLink | `parser.parse_config_type` → `on_config(device_id, config)` |
 | 6 | Other NOAH subtypes | 0x0103–0xFE25 | NOAH / ShineWeLink | Dispatched to NOAH sub-parsers (see §2.7.2) |
 | 7 | Smart Meter JSON | 0x6F64 | NOAH, NEXA | Published to raw MQTT topic |
+| 7a | Inverter meter | 0x0120 | ShineWiLan-X2 | `parser.parse_meter` → `on_meter(device_id, values)` |
 | 8 | Generic modbus | 3, 4, 5, 6, 16, 100 | All | `GrowattModbusMessage.parse_grobro` → routed by function code |
 
 The `function` field at byte 7 determines the modbus function:
@@ -147,6 +148,17 @@ The payload always begins with 14 zero bytes.
 [38:40]  — NOAH subtype / message type (big-endian)
 [40:]    — type-specific payload
 ```
+
+#### Inverter meter (0x0120)
+
+A ShineWiLan-X2 sends the values of the meter wired to the inverter every 5 minutes (#281): the
+datalogger and inverter serials (30 bytes each), a 6 byte timestamp, the length of the values
+(2 bytes) and the values as 32-bit words. `growatt_meter_registers.json` maps them, its register
+numbers are positions in the values (word `n` is register `2n`). Checked against an SDM630 on a
+MID 15KTL3-XH: voltages, currents and phase powers in words 1-9, total power in 19, frequency in
+23, import and export energy in 27 and 28. Words 10-18 and 20-22 look like apparent and reactive
+power and power factors, 24-26 the line voltages, 29-33 more energy counters. These aren't
+published.
 
 #### NOAH subtype catalog
 

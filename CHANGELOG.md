@@ -1,3 +1,9 @@
+### New Features
++ Inverters behind a ShineWiLan-X2 show the values of their meter: voltage, current and power per phase, frequency and the import and export totals (#281)
+
+### Bug Fixes
++ Settings are no longer read every hour from devices that are off, like a NEO at night, which only logged warnings
+
 ## v3.5.0
 ### New Features
 + A MID or MOD behind a ShineWiLan-X2 is recognized by its inverter serial, and MOD and MID get the battery and status values of the MIN TL-XH. Battery voltages of a MID were 10 times too small (#281)

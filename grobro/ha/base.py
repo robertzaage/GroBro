@@ -62,6 +62,8 @@ class ClientState:
     _read_all_seen: set[str]
     # When the settings of a device were last read and its clock last set (time.time()), for the support bundle
     _last_read_all: dict[str, float]
+    # When each device last sent its values, so the hourly read skips devices that are off
+    _last_values_at: dict[str, float]
     _last_time_sync: dict[str, float]
     _read_all_timer: Timer | None
     _time_sync_timer: Timer | None

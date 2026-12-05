@@ -1,6 +1,7 @@
 """READ_ALL_INTERVAL: reading all values periodically."""
 
 import importlib
+import time
 from unittest.mock import MagicMock, patch
 
 import pytest
@@ -46,6 +47,7 @@ def test_off_with_zero(client, timers):
 def test_reads_all_devices_periodically(client, timers, monkeypatch):
     monkeypatch.setattr(settings, "READ_ALL_INTERVAL", 10)
     client._discovery_cache.append(NEO_ID)
+    client._last_values_at[NEO_ID] = time.time()
     client._schedule_read_all()
     (timer,) = timers
     assert timer.interval == 600
@@ -57,6 +59,26 @@ def test_reads_all_devices_periodically(client, timers, monkeypatch):
     # Config reads are queued and the timer is scheduled again
     assert client._config_read_queues[NEO_ID]
     assert len([t for t in timers if t.interval == 600]) == 2
+
+
+@pytest.mark.parametrize("age", [None, 2 * 3600])
+def test_devices_without_values_arent_read(client, timers, monkeypatch, age):
+    # A NEO is off at night, reading it only gave six timeouts every hour
+    monkeypatch.setattr(settings, "READ_ALL_INTERVAL", 60)
+    client._discovery_cache.append(NEO_ID)
+    if age:
+        client._last_values_at[NEO_ID] = time.time() - age
+    client.read_all_devices()
+    client.on_command.assert_not_called()
+    assert not client._config_read_queues.get(NEO_ID)
+
+
+def test_short_interval_still_reads_devices(client, timers, monkeypatch):
+    monkeypatch.setattr(settings, "READ_ALL_INTERVAL", 1)
+    client._discovery_cache.append(NEO_ID)
+    client._last_values_at[NEO_ID] = time.time() - 5 * 60
+    client.read_all_devices()
+    client.on_command.assert_called()
 
 
 def test_running_config_reads_arent_queued_twice(client, timers):
@@ -71,6 +93,7 @@ def test_running_config_reads_arent_queued_twice(client, timers):
 def test_errors_dont_stop_the_timer(client, timers, monkeypatch):
     monkeypatch.setattr(settings, "READ_ALL_INTERVAL", 10)
     client._discovery_cache.append(NEO_ID)
+    client._last_values_at[NEO_ID] = time.time()
     client.on_command.side_effect = RuntimeError("boom")
     client.read_all_devices(reschedule=True)
     assert [t.interval for t in timers] == [600]

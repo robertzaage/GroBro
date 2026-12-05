@@ -145,6 +145,15 @@ repeating once the last meter message is older than `METER_MAX_AGE` (60 s). On s
 the reading. Only one device (`METER_DEVICE`) receives the readings: two devices following the same
 reading would both correct the same difference and overshoot.
 
+### Meter wired to the inverter (ShineWiLan-X2)
+
+The meter values of msg type 0x0120 (see protocol.md) are published on their own topic
+`homeassistant/grobro/<device>/meter/state` by `publish_meter`, because they arrive in their own
+message and would otherwise replace the inverter values. Most inverters have no meter, so the meter
+sensors are only added to the discovery once a device sent meter values. `METER_DEVICES` keeps
+these devices in `detected_devices.json`, so the discovery doesn't change after a restart. Which
+sign of `meter_power` means export isn't confirmed yet.
+
 ### The GroBro device and the support bundle
 
 `BridgeMixin` publishes the discovery of the GroBro device (`<base>/device/grobro_bridge/config`,

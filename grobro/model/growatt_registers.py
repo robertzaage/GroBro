@@ -253,6 +253,11 @@ with resources.files(__package__).joinpath("growatt_mod_registers.json").open("r
 with resources.files(__package__).joinpath("growatt_sph_registers.json").open("rb") as f:
     KNOWN_SPH_REGISTERS = GroBroRegisters.model_validate(json.load(f))
 
+# Values of the meter wired to the inverter (msg type 0x0120, ShineWiLan-X2). The register
+# numbers are positions in that message, 32-bit words counted from the start of its data.
+with resources.files(__package__).joinpath("growatt_meter_registers.json").open("rb") as f:
+    KNOWN_METER_REGISTERS = GroBroRegisters.model_validate(json.load(f))
+
 
 # Device routing by the serial in the MQTT topic (datalogger or integrated inverter serial)
 DEVICE_PREFIXES: list[tuple[str, str, GroBroRegisters]] = [
@@ -294,6 +299,9 @@ DETECTED_DEVICES: dict[str, tuple[str, GroBroRegisters]] = {}
 
 # Serials of the inverters behind a datalogger, keyed by the serial in the MQTT topic
 INVERTER_SERIALS: dict[str, str] = {}
+
+# Devices that sent meter values, so their meter sensors stay in the discovery after a restart
+METER_DEVICES: set[str] = set()
 
 
 def remember_inverter_serial(device_id: str, inverter_serial: str | None) -> None:
