@@ -1,6 +1,6 @@
 name: "GroBro"
 description: "Growatt MQTT Message Broker"
-version: "3.5.0"
+version: "3.6.0"
 slug: "grobro"
 init: false
 url: https://github.com/robertzaage/GroBro
