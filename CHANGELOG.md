@@ -1,3 +1,4 @@
+## v3.6.0
 ### New Features
 + Inverters behind a ShineWiLan-X2 show the values of their meter: voltage, current and power per phase, frequency and the import and export totals (#281)
 
