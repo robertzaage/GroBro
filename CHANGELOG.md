@@ -1,3 +1,4 @@
+## v3.6.1
 ### Bug Fixes
 + GroBro waits for its brokers when they aren't reachable at startup, e.g. while they restart, instead of stopping
 + A device counts as off 15 minutes after its last data, so a NEO no longer logs warnings after sunset
