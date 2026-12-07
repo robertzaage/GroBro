@@ -1,6 +1,7 @@
 import logging
 import os
 import ssl
+import time
 
 import paho.mqtt.client as mqtt
 from pydantic import BaseModel
@@ -8,6 +9,9 @@ from pydantic import BaseModel
 from grobro import settings
 
 LOG = logging.getLogger(__name__)
+
+# Seconds between connection attempts at startup, the last one repeats
+CONNECT_RETRY_DELAYS = (5, 10, 30, 60)
 
 class MQTTConfig(BaseModel):
     host: str
@@ -34,6 +38,20 @@ class MQTTConfig(BaseModel):
             # Preserve the historical behavior unless verification is explicitly enabled.
             client.tls_set(cert_reqs=ssl.CERT_NONE)
             client.tls_insecure_set(True)
+
+    def connect(self, client: mqtt.Client, name: str) -> None:
+        """Connect, and wait for the broker while it isn't reachable, e.g. while it restarts.
+        Later disconnects are handled by the network loop of paho."""
+        attempt = 0
+        while True:
+            try:
+                client.connect(self.host, self.port, 60)
+                return
+            except OSError as e:
+                delay = CONNECT_RETRY_DELAYS[min(attempt, len(CONNECT_RETRY_DELAYS) - 1)]
+                LOG.warning("Connecting to the %s failed, retrying in %s seconds: %s", name, delay, e)
+                time.sleep(delay)
+                attempt += 1
 
     @staticmethod
     def from_env(prefix: str, defaults: "MQTTConfig") -> "MQTTConfig":
