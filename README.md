@@ -24,7 +24,7 @@ Join us at [#grobro:matrix.org](https://matrix.to/#/#grobro:matrix.org)
 | NOAH 2000 | Balcony battery | `0PVP` | ✅ | ✅, smart meter readings 🧪 |
 | NEXA 2000 | Balcony battery | `0HVR` | ✅ | ✅, weekdays and smart meter readings 🧪 |
 | SPF (Shine WiFi-X) | Off-grid inverter | `HAQ` | ✅ | ✅ charge currents and buzzer, others 🧪 |
-| ShineWiLan-X2 (e.g. MIN TL-XH, MID TL3-XH) | Hybrid inverter | `ZGQ` | ✅, battery values 🧪 | 🧪 |
+| ShineWiLan-X2 (e.g. MIN TL-XH, MID TL3-XH) | Hybrid inverter | `ZGQ` | ✅, also battery and meter | 🧪 |
 | ShineWiFi-X (e.g. MOD series) | Datalogger, the inverter is identified by its serial | `VWQ` | 🧪 | 🧪 |
 | ShineWeLink-X2 | Datalogger for LoRa inverters like the NEO 1000M-X | `RAQ` / `PTQ` | ✅ | ✅ |
 
@@ -52,7 +52,7 @@ All values and controls per device are listed in the [register maps](https://rob
 
 **Control**
 - Output power, charge and discharge limits, time slots, export limit, the inverter power switch and more. Battery controls for TL-XH, MOD, SPH and SPF are experimental
-- Reads all settings every hour, so controls always show the current value
+- Reads all settings every hour while a device is on, so controls always show the current value
 - Optional automatic clock sync, so daily energy also resets without the Growatt Cloud. It can be switched per device
 - Blueprints for zero export, smart meter readings and fault notifications, and dashboard examples
 - Smart Mode of NOAH and NEXA with the meter you already have: straight from MQTT (e.g. Shelly, Tasmota) or from Home Assistant (experimental)
