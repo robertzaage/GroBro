@@ -62,7 +62,7 @@ class Client(ConfigMixin, ModbusMixin, CloudForwardMixin):
             if grobro_mqtt.username and grobro_mqtt.password:
                 self._client.username_pw_set(grobro_mqtt.username, grobro_mqtt.password)
             grobro_mqtt.configure_tls(self._client)
-            self._client.connect(grobro_mqtt.host, grobro_mqtt.port, 60)
+            grobro_mqtt.connect(self._client, "device broker")
         self._client.on_message = self._on_message
         self._client.on_connect = self._on_connect
         self._client.on_disconnect = self._on_disconnect

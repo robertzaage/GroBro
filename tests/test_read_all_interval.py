@@ -61,9 +61,9 @@ def test_reads_all_devices_periodically(client, timers, monkeypatch):
     assert len([t for t in timers if t.interval == 600]) == 2
 
 
-@pytest.mark.parametrize("age", [None, 2 * 3600])
+@pytest.mark.parametrize("age", [None, 20 * 60, 2 * 3600])
 def test_devices_without_values_arent_read(client, timers, monkeypatch, age):
-    # A NEO is off at night, reading it only gave six timeouts every hour
+    # A NEO is off at night, reading it only gave six timeouts every hour. 20 minutes: after sunset
     monkeypatch.setattr(settings, "READ_ALL_INTERVAL", 60)
     client._discovery_cache.append(NEO_ID)
     if age:
@@ -73,8 +73,8 @@ def test_devices_without_values_arent_read(client, timers, monkeypatch, age):
     assert not client._config_read_queues.get(NEO_ID)
 
 
-def test_short_interval_still_reads_devices(client, timers, monkeypatch):
-    monkeypatch.setattr(settings, "READ_ALL_INTERVAL", 1)
+def test_devices_sending_values_are_read(client, timers, monkeypatch):
+    monkeypatch.setattr(settings, "READ_ALL_INTERVAL", 60)
     client._discovery_cache.append(NEO_ID)
     client._last_values_at[NEO_ID] = time.time() - 5 * 60
     client.read_all_devices()

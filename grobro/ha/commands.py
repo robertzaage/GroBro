@@ -26,8 +26,8 @@ from grobro.model.modbus_message import GrowattModbusFunction
 
 LOG = logging.getLogger(__name__)
 
-# Devices send their values every few minutes, a shorter READ_ALL_INTERVAL must not skip them
-MIN_VALUES_AGE = 15 * 60
+# Devices send their values every 5 minutes, after 15 minutes without any they are off
+DEVICE_OFF_AFTER = 15 * 60
 
 # Seconds between the reads of Read All Values
 READ_SPACING = 1.0
@@ -233,9 +233,8 @@ class CommandsMixin(ClientState):
             for device_id in list(self._discovery_cache):
                 # A NEO is off at night and would only time out on every read
                 last_values_at = self._last_values_at.get(device_id)
-                max_age = max(settings.READ_ALL_INTERVAL * 60, MIN_VALUES_AGE)
-                if last_values_at is None or time.time() - last_values_at > max_age:
-                    LOG.debug("No values from %s since the last read, skipping it", device_id)
+                if last_values_at is None or time.time() - last_values_at > DEVICE_OFF_AFTER:
+                    LOG.debug("No values from %s for a while, skipping it", device_id)
                     continue
                 known_registers = get_known_registers(device_id)
                 if known_registers and (known_registers.holding_registers or known_registers.config_registers):

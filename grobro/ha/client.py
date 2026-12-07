@@ -85,7 +85,7 @@ class Client(DiscoveryMixin, StateMixin, ValueCacheMixin, CommandsMixin, TimeSyn
         self._client.will_set(settings.BRIDGE_AVAILABILITY_TOPIC, "offline", retain=True)
         self._last_states: dict[str, str] = {}
         self._init_time_sync()
-        self._client.connect(mqtt_config.host, mqtt_config.port, 60)
+        mqtt_config.connect(self._client, "Home Assistant broker")
 
         # Subscriptions are (re)established in _on_connect so they survive
         # broker restarts and reconnects (clean session drops them).

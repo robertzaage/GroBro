@@ -119,3 +119,21 @@ def test_relative_ca_file_defaults_to_config(monkeypatch):
     monkeypatch.setattr('grobro.settings.CONFIG_DIR', '/config')
     target = MQTTConfig.from_env('TARGET', config())
     assert target.tls_ca_file == '/config/ca.pem'
+
+
+def test_connect_waits_for_the_broker(monkeypatch, caplog):
+    """The broker restarting while GroBro starts made it exit with a traceback."""
+    from grobro.model import mqtt_config
+
+    sleeps = []
+    monkeypatch.setattr(mqtt_config.time, "sleep", sleeps.append)
+    client = MagicMock()
+    client.connect.side_effect = [
+        ssl.SSLEOFError("EOF occurred in violation of protocol"),
+        ConnectionRefusedError("refused"),
+        None,
+    ]
+    MQTTConfig(host="broker", port=8883).connect(client, "device broker")
+    assert client.connect.call_count == 3
+    assert sleeps == [5, 10]
+    assert "Connecting to the device broker failed, retrying in 5 seconds" in caplog.text
