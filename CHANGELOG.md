@@ -1,3 +1,7 @@
+## v3.6.2
+### Bug Fixes
++ When a device doesn't answer the first setting of the hourly read, e.g. a NEO right after sunset, GroBro skips the rest instead of logging a warning for each one
+
 ## v3.6.1
 ### Bug Fixes
 + GroBro waits for its brokers when they aren't reachable at startup, e.g. while they restart, instead of stopping
