@@ -198,6 +198,7 @@ class CommandsMixin(ClientState):
                     return
                 for cfg in known_registers.config_registers.values():
                     q.append(cfg.growatt.register_no)
+                self._config_read_answered.discard(device_id)
 
             # give the datalogger time to answer modbus reads
             kickoff = Timer(3.0 + READ_SPACING * len(read_registers), self._kickoff_next_config_read, args=(device_id,))
@@ -420,10 +421,16 @@ class CommandsMixin(ClientState):
             if inflight != register_no:
                 return
 
-            LOG.warning("No answer from %s for config register %s", device_id, register_no)
-
             self._config_read_inflight.pop(device_id, None)
             self._config_read_timers.pop(device_id, None)
+
+            # A device that didn't answer at all has most likely just turned off, e.g. a NEO at sunset
+            queue = self._config_read_queues.get(device_id)
+            if device_id not in self._config_read_answered and queue:
+                LOG.warning("No answer from %s for config register %s, skipping its other settings", device_id, register_no)
+                queue.clear()
+            else:
+                LOG.warning("No answer from %s for config register %s", device_id, register_no)
 
         # continue with next queued register
         self._kickoff_next_config_read(device_id)
@@ -438,6 +445,7 @@ class CommandsMixin(ClientState):
                 return
 
             LOG.debug("Config read of register %s of %s completed", register_no, device_id)
+            self._config_read_answered.add(device_id)
 
             timer = self._config_read_timers.pop(device_id, None)
             if timer:

@@ -66,6 +66,7 @@ class Client(DiscoveryMixin, StateMixin, ValueCacheMixin, CommandsMixin, TimeSyn
         self._config_read_queues: dict[str, deque[int]] = {}
         self._config_read_inflight: dict[str, int] = {}
         self._config_read_timers: dict[str, Timer] = {}
+        self._config_read_answered: set[str] = set()
         self._config_read_lock = Lock()
 
         # Setup target MQTT client for publishing
