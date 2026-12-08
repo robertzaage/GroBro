@@ -58,6 +58,7 @@ class ClientState:
     _config_read_queues: dict[str, deque[int]]
     _config_read_inflight: dict[str, int]
     _config_read_timers: dict[str, Timer]
+    _config_read_answered: set[str]
     _config_read_lock: Lock
     _read_all_seen: set[str]
     # When the settings of a device were last read and its clock last set (time.time()), for the support bundle

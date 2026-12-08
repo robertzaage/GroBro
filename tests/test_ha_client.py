@@ -834,6 +834,31 @@ class TestClientConfigReadSequencing:
                 c._config_read_timeout("QMN000ABC1D2E3FG", 1280)
                 assert "QMN000ABC1D2E3FG" not in c._config_read_inflight
 
+    def test_timeout_of_the_first_read_skips_the_others(self):
+        from collections import deque
+        with patch("grobro.ha.client.mqtt.Client"):
+            with patch("grobro.ha.client.os.listdir", return_value=[]):
+                c = Client(MQTTConfig(host="localhost", port=1883))
+                c.on_config_read = MagicMock()
+                c._config_read_inflight["QMN000ABC1D2E3FG"] = 4
+                c._config_read_queues["QMN000ABC1D2E3FG"] = deque([17, 18])
+                c._config_read_timeout("QMN000ABC1D2E3FG", 4)
+                c.on_config_read.assert_not_called()
+                assert not c._config_read_queues["QMN000ABC1D2E3FG"]
+
+    def test_timeout_after_an_answer_continues(self):
+        from collections import deque
+        with patch("grobro.ha.client.mqtt.Client"):
+            with patch("grobro.ha.client.os.listdir", return_value=[]):
+                c = Client(MQTTConfig(host="localhost", port=1883))
+                c.on_config_read = MagicMock()
+                c._config_read_inflight["QMN000ABC1D2E3FG"] = 4
+                c._config_read_queues["QMN000ABC1D2E3FG"] = deque([17, 18])
+                with patch("grobro.ha.commands.Timer"):
+                    c.handle_config_read_response("QMN000ABC1D2E3FG", 4, "x")
+                    c._config_read_timeout("QMN000ABC1D2E3FG", 17)
+                assert [call.args[1] for call in c.on_config_read.call_args_list] == [17, 18]
+
     def test_config_read_timeout_wrong_register(self):
         with patch("grobro.ha.client.mqtt.Client"):
             with patch("grobro.ha.client.os.listdir", return_value=[]):
