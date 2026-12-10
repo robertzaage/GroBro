@@ -70,7 +70,7 @@ class MQTTConfig(BaseModel):
             tls_verify = verify_value == "true"
             tls_ca_file = os.getenv(f"{prefix}_MQTT_CA_FILE") or None
             # Relative paths point into the persisted config dir, which is
-            # the only folder mapped into the add-on (its addon_config).
+            # the only folder mapped into the add-on (its app_config).
             if tls_ca_file and not os.path.isabs(tls_ca_file):
                 tls_ca_file = os.path.join(settings.CONFIG_DIR, tls_ca_file)
 

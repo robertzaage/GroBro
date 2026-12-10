@@ -47,7 +47,7 @@ def parse_max_bat(raw: str) -> int | str:
 LOG_LEVEL = os.getenv("LOG_LEVEL", "ERROR").upper()
 MQTT_CLIENT_SUFFIX = os.getenv("MQTT_CLIENT_SUFFIX", "")
 # Persistent storage for device configs, the value cache and message dumps.
-# The HA add-on maps this via addon_config, plain Docker needs a volume.
+# The HA add-on maps this via app_config, plain Docker needs a volume.
 CONFIG_DIR = os.getenv("CONFIG_DIR", "/config")
 DUMP_MESSAGES = env_bool("DUMP_MESSAGES")
 DUMP_DIR = os.path.join(CONFIG_DIR, "dump")

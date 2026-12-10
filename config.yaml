@@ -16,7 +16,7 @@ arch:
 services:
   - mqtt:want
 map:
-  - type: addon_config
+  - type: app_config
     read_only: false
   # Certificates of Home Assistant, e.g. Let's Encrypt, for DEVICE_BROKER_CERT/KEY
   - type: ssl
