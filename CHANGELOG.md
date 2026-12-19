@@ -1,3 +1,6 @@
+### Bug Fixes
++ The `Inverter Power` switch of a NEO no longer drops to off while the inverter runs. Its datalogger sometimes reports the last written setting, such as the output power limit, in place of the on/off state. GroBro now ignores values other than on and off
+
 ## v3.6.2
 ### Bug Fixes
 + When a device doesn't answer the first setting of the hourly read, e.g. a NEO right after sunset, GroBro skips the rest instead of logging a warning for each one
