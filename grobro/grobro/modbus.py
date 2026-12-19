@@ -140,6 +140,12 @@ class ModbusMixin(DeviceClientState):
             if modbus_device_id.startswith("QMN") and name == "output_power_limit":
                 value = _normalize_neo_output_power_limit(value)
             if register.homeassistant.type == "switch":
+                if value not in (0, 1):
+                    # A NEO datalogger sometimes puts the last written register value into register 0
+                    # of its periodic holding register block, e.g. the output power limit 56. That is
+                    # no on/off state, so the switch keeps its state until a valid value arrives.
+                    LOG.debug("Ignoring %s value %s of %s, not 0 or 1", name, value, modbus_device_id)
+                    continue
                 value = "ON" if value == 1 else "OFF"
             state.payload.append(
                 HomeAssistantHoldingRegisterValue(

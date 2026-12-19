@@ -243,6 +243,31 @@ class TestClientOnMessage:
         assert state.payload[0].name == "output_power_limit"
         assert state.payload[0].value == 100
 
+    @pytest.mark.parametrize(("raw", "expected"), [(1, "ON"), (0, "OFF"), (0x38, None)])
+    def test_modbus_neo_inverter_power_only_takes_on_or_off(self, client, raw, expected):
+        # A NEO datalogger sometimes puts the last written value (here an output power limit
+        # of 56) into register 0 of its periodic block, the inverter keeps running
+        response = struct.pack(
+            ">HHHBB30sHHH",
+            1,
+            7,
+            38,
+            1,
+            5,
+            b"QMN000ABC1D2E3FG".ljust(30, b"\x00"),
+            0,
+            0,
+            raw,
+        ) + b"\x00\x00"
+        msg = _msg("c/33/QMN000ABC1D2E3FG", scramble(response))
+        client._client.on_message(None, None, msg)
+
+        if expected is None:
+            client.on_holding_register_input.assert_not_called()
+        else:
+            state = client.on_holding_register_input.call_args.args[0]
+            assert [(v.name, v.value) for v in state.payload] == [("inverter_power", expected)]
+
     def test_modbus_preset_single_neo_publishes_confirmed_value(self, client):
         response = struct.pack(
             ">HHHBB30sHBH",
