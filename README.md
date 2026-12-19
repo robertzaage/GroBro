@@ -21,7 +21,7 @@ Join us at [#grobro:matrix.org](https://matrix.to/#/#grobro:matrix.org)
 | Device | Type | Serial prefix | Values | Controls |
 |---|---|---|---|---|
 | NEO (e.g. NEO 800M-X, NEO 2000) | Balcony inverter | `QMN` | ✅ | ✅ |
-| NOAH 2000 | Balcony battery | `0PVP` | ✅ | ✅, smart meter readings 🧪 |
+| NOAH 2000 | Balcony battery | `0PVP` | ✅ | ✅ |
 | NEXA 2000 | Balcony battery | `0HVR` | ✅ | ✅, weekdays and smart meter readings 🧪 |
 | SPF (Shine WiFi-X) | Off-grid inverter | `HAQ` | ✅ | ✅ charge currents and buzzer, others 🧪 |
 | ShineWiLan-X2 (e.g. MIN TL-XH, MID TL3-XH) | Hybrid inverter | `ZGQ` | ✅, also battery and meter | 🧪 |
