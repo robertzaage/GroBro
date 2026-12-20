@@ -1,5 +1,7 @@
+## v3.6.3
 ### Bug Fixes
 + The `Inverter Power` switch of a NEO no longer drops to off while the inverter runs. Its datalogger sometimes reports the last written setting, such as the output power limit, in place of the on/off state. GroBro now ignores values other than on and off
++ The add-on maps its config folder as `app_config`, so the Supervisor no longer warns about the legacy `addon_config`. This needs Supervisor 2026.07.1 or newer
 
 ## v3.6.2
 ### Bug Fixes
