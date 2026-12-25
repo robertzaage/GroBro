@@ -125,6 +125,8 @@ Good to know:
 - To stop, switch the slot back to `Load First` and press `Clear Smart Meter Reading`.
 - If you only want to set a fixed output, use `Load First` and the slot power instead, see [Zero export](#zero-export).
 
+**Community example:** [Controlling two NEXA/NOAH stacks with Home Assistant and GroBro](https://github.com/robertzaage/GroBro/discussions/294) (German). Includes surplus charging, load balancing and automatic switching between operating modes.
+
 ## Controlling NOAH, NEXA and NEO safely
 
 ### Frequent writes are safe
